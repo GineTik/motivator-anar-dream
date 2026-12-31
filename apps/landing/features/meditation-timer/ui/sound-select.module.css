@@ -1,0 +1,49 @@
+.select {
+	appearance: none;
+	field-sizing: content;
+}
+
+/* Where the browser can style the open list, it matches the page; elsewhere it is the system's own. */
+@supports (appearance: base-select) {
+	.select,
+	.select::picker(select) {
+		appearance: base-select;
+	}
+
+	.select {
+		align-items: center;
+	}
+
+	.select::picker-icon {
+		display: none;
+	}
+
+	.select::picker(select) {
+		margin-top: 8px;
+		padding: 6px;
+		border: 0;
+		border-radius: 20px;
+		background: #fff;
+		color: var(--color-brand-primary);
+		box-shadow: 0 16px 48px -12px rgba(37, 10, 99, 0.35);
+	}
+
+	.select option {
+		min-width: 176px;
+		padding: 8px 14px;
+		border-radius: 14px;
+		cursor: pointer;
+	}
+
+	.select option::checkmark {
+		order: 1;
+		margin-left: auto;
+		color: var(--color-brand-purple);
+	}
+
+	.select option:hover,
+	.select option:focus-visible {
+		background: var(--color-brand-shadow-overlay-end);
+		outline: none;
+	}
+}
