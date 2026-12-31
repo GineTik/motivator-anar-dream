@@ -1,0 +1,362 @@
+{
+	"v": 1,
+	"title": "Blog and Timer",
+	"pages": [
+		{
+			"id": "page-1",
+			"name": "Timer"
+		},
+		{
+			"id": "page-2",
+			"name": "Blog"
+		},
+		{
+			"id": "page-3",
+			"name": "Current design"
+		},
+		{
+			"id": "page-4",
+			"name": "Timer, combined"
+		},
+		{
+			"id": "page-5",
+			"name": "Blog, illustrations"
+		}
+	],
+	"boards": [
+		{
+			"id": "board-1",
+			"page": "page-1",
+			"name": "A. Sun: first screen",
+			"x": 0,
+			"y": 0,
+			"w": 1440,
+			"h": 900,
+			"radius": 0,
+			"file": "a-sun-first-screen.html"
+		},
+		{
+			"id": "board-2",
+			"page": "page-1",
+			"name": "A. Sun: scrolled, timer running",
+			"x": 1540,
+			"y": 0,
+			"w": 1440,
+			"h": 900,
+			"radius": 0,
+			"file": "a-sun-scrolled-timer-running.html"
+		},
+		{
+			"id": "board-3",
+			"page": "page-1",
+			"name": "A. Sun: phone",
+			"x": 3080,
+			"y": 0,
+			"w": 390,
+			"h": 844,
+			"radius": 0,
+			"file": "a-sun-phone.html"
+		},
+		{
+			"id": "board-4",
+			"page": "page-1",
+			"name": "B. Bell: first screen",
+			"x": 0,
+			"y": 1060,
+			"w": 1440,
+			"h": 900,
+			"radius": 0,
+			"file": "b-bell-first-screen.html"
+		},
+		{
+			"id": "board-5",
+			"page": "page-1",
+			"name": "B. Bell: scrolled, timer running",
+			"x": 1540,
+			"y": 1060,
+			"w": 1440,
+			"h": 900,
+			"radius": 0,
+			"file": "b-bell-scrolled-timer-running.html"
+		},
+		{
+			"id": "board-6",
+			"page": "page-1",
+			"name": "B. Bell: phone",
+			"x": 3080,
+			"y": 1060,
+			"w": 390,
+			"h": 844,
+			"radius": 0,
+			"file": "b-bell-phone.html"
+		},
+		{
+			"id": "board-7",
+			"page": "page-1",
+			"name": "C. Scene: first screen",
+			"x": 0,
+			"y": 2120,
+			"w": 1440,
+			"h": 900,
+			"radius": 0,
+			"file": "c-scene-first-screen.html"
+		},
+		{
+			"id": "board-8",
+			"page": "page-1",
+			"name": "C. Scene: scrolled, timer running",
+			"x": 1540,
+			"y": 2120,
+			"w": 1440,
+			"h": 900,
+			"radius": 0,
+			"file": "c-scene-scrolled-timer-running.html"
+		},
+		{
+			"id": "board-9",
+			"page": "page-1",
+			"name": "C. Scene: phone",
+			"x": 3080,
+			"y": 2120,
+			"w": 390,
+			"h": 844,
+			"radius": 0,
+			"file": "c-scene-phone.html"
+		},
+		{
+			"id": "board-10",
+			"page": "page-2",
+			"name": "A. Night to dawn: whole page",
+			"x": 0,
+			"y": 0,
+			"w": 1440,
+			"h": 3240,
+			"radius": 0,
+			"file": "a-night-to-dawn-whole-page.html"
+		},
+		{
+			"id": "board-11",
+			"page": "page-2",
+			"name": "B. Five doors: whole page",
+			"x": 1540,
+			"y": 0,
+			"w": 1440,
+			"h": 1560,
+			"radius": 0,
+			"file": "b-five-doors-whole-page.html"
+		},
+		{
+			"id": "board-12",
+			"page": "page-2",
+			"name": "C. Changing picture: first screen",
+			"x": 3080,
+			"y": 0,
+			"w": 1440,
+			"h": 900,
+			"radius": 0,
+			"file": "c-changing-picture-first-screen.html"
+		},
+		{
+			"id": "board-13",
+			"page": "page-2",
+			"name": "C. Changing picture: scrolled to day 4",
+			"x": 3080,
+			"y": 1000,
+			"w": 1440,
+			"h": 900,
+			"radius": 0,
+			"file": "c-changing-picture-scrolled-to-day-4.html"
+		},
+		{
+			"id": "board-14",
+			"page": "page-3",
+			"name": "Current timer page",
+			"x": 0,
+			"y": 0,
+			"w": 1280,
+			"h": 2814,
+			"radius": 0,
+			"file": "current-timer-page.html"
+		},
+		{
+			"id": "board-15",
+			"page": "page-3",
+			"name": "Current blog page",
+			"x": 1380,
+			"y": 0,
+			"w": 1280,
+			"h": 2702,
+			"radius": 0,
+			"file": "current-blog-page.html"
+		},
+		{
+			"id": "board-16",
+			"page": "page-4",
+			"name": "D. First screen",
+			"x": 0,
+			"y": 0,
+			"w": 1440,
+			"h": 900,
+			"radius": 0,
+			"file": "d-first-screen.html"
+		},
+		{
+			"id": "board-17",
+			"page": "page-4",
+			"name": "D. Timer running",
+			"x": 1540,
+			"y": 0,
+			"w": 1440,
+			"h": 900,
+			"radius": 0,
+			"file": "d-timer-running.html"
+		},
+		{
+			"id": "board-18",
+			"page": "page-4",
+			"name": "D. Scrolled down",
+			"x": 0,
+			"y": 1040,
+			"w": 1440,
+			"h": 900,
+			"radius": 0,
+			"file": "d-scrolled-down.html"
+		},
+		{
+			"id": "board-19",
+			"page": "page-4",
+			"name": "D. Phone",
+			"x": 1540,
+			"y": 1040,
+			"w": 390,
+			"h": 844,
+			"radius": 0,
+			"file": "d-phone.html"
+		},
+		{
+			"id": "board-20",
+			"page": "page-4",
+			"name": "D. Phone, scrolled and running",
+			"x": 2030,
+			"y": 1040,
+			"w": 390,
+			"h": 844,
+			"radius": 0,
+			"file": "d-phone-scrolled-and-running.html"
+		},
+		{
+			"id": "board-21",
+			"page": "page-5",
+			"name": "1. Garden",
+			"x": 0,
+			"y": 0,
+			"w": 1440,
+			"h": 980,
+			"radius": 0,
+			"file": "1-garden.html"
+		},
+		{
+			"id": "board-22",
+			"page": "page-5",
+			"name": "1. Garden, every door open",
+			"x": 1540,
+			"y": 150,
+			"w": 2380,
+			"h": 680,
+			"radius": 0,
+			"file": "1-garden-every-door-open.html"
+		},
+		{
+			"id": "board-23",
+			"page": "page-5",
+			"name": "2. Landscape",
+			"x": 0,
+			"y": 1120,
+			"w": 1440,
+			"h": 980,
+			"radius": 0,
+			"file": "2-landscape.html"
+		},
+		{
+			"id": "board-24",
+			"page": "page-5",
+			"name": "2. Landscape, every door open",
+			"x": 1540,
+			"y": 1270,
+			"w": 2380,
+			"h": 680,
+			"radius": 0,
+			"file": "2-landscape-every-door-open.html"
+		},
+		{
+			"id": "board-25",
+			"page": "page-5",
+			"name": "3. Ornament",
+			"x": 0,
+			"y": 2240,
+			"w": 1440,
+			"h": 980,
+			"radius": 0,
+			"file": "3-ornament.html"
+		},
+		{
+			"id": "board-26",
+			"page": "page-5",
+			"name": "3. Ornament, every door open",
+			"x": 1540,
+			"y": 2390,
+			"w": 2380,
+			"h": 680,
+			"radius": 0,
+			"file": "3-ornament-every-door-open.html"
+		}
+	],
+	"tweaks": [
+		{
+			"id": "ink",
+			"label": "Drawing strength",
+			"page": "page-5",
+			"board": null,
+			"control": {
+				"kind": "number",
+				"min": 20,
+				"max": 100,
+				"step": 5,
+				"unit": ""
+			},
+			"initial": 100,
+			"value": 100
+		},
+		{
+			"id": "line",
+			"label": "Line thickness",
+			"page": "page-5",
+			"board": null,
+			"control": {
+				"kind": "number",
+				"min": 0.6,
+				"max": 2.6,
+				"step": 0.1,
+				"unit": ""
+			},
+			"initial": 1.4,
+			"value": 1.4
+		},
+		{
+			"id": "fade",
+			"label": "Fade lower or higher",
+			"page": "page-5",
+			"board": null,
+			"control": {
+				"kind": "number",
+				"min": -20,
+				"max": 30,
+				"step": 1,
+				"unit": ""
+			},
+			"initial": 0,
+			"value": 0
+		}
+	],
+	"background": null
+}
