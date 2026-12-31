@@ -21,6 +21,10 @@
 		{
 			"id": "page-5",
 			"name": "Blog, illustrations"
+		},
+		{
+			"id": "page-6",
+			"name": "Timer, sound control"
 		}
 	],
 	"boards": [
@@ -309,6 +313,138 @@
 			"h": 680,
 			"radius": 0,
 			"file": "3-ornament-every-door-open.html"
+		},
+		{
+			"id": "board-27",
+			"page": "page-6",
+			"name": "A. Above Start",
+			"x": 0,
+			"y": 0,
+			"w": 720,
+			"h": 900,
+			"radius": 0,
+			"file": "a-above-start.html"
+		},
+		{
+			"id": "board-28",
+			"page": "page-6",
+			"name": "B. Caption over the time",
+			"x": 800,
+			"y": 0,
+			"w": 720,
+			"h": 900,
+			"radius": 0,
+			"file": "b-caption-over-the-time.html"
+		},
+		{
+			"id": "board-29",
+			"page": "page-6",
+			"name": "C. Inside the Start button",
+			"x": 1600,
+			"y": 0,
+			"w": 720,
+			"h": 900,
+			"radius": 0,
+			"file": "c-inside-the-start-button.html"
+		},
+		{
+			"id": "board-30",
+			"page": "page-6",
+			"name": "D. A phrase",
+			"x": 2400,
+			"y": 0,
+			"w": 720,
+			"h": 900,
+			"radius": 0,
+			"file": "d-a-phrase.html"
+		},
+		{
+			"id": "board-31",
+			"page": "page-6",
+			"name": "A. List open",
+			"x": 0,
+			"y": 1000,
+			"w": 720,
+			"h": 900,
+			"radius": 0,
+			"file": "a-list-open.html"
+		},
+		{
+			"id": "board-32",
+			"page": "page-6",
+			"name": "B. List open",
+			"x": 800,
+			"y": 1000,
+			"w": 720,
+			"h": 900,
+			"radius": 0,
+			"file": "b-list-open.html"
+		},
+		{
+			"id": "board-33",
+			"page": "page-6",
+			"name": "C. List open",
+			"x": 1600,
+			"y": 1000,
+			"w": 720,
+			"h": 900,
+			"radius": 0,
+			"file": "c-list-open.html"
+		},
+		{
+			"id": "board-34",
+			"page": "page-6",
+			"name": "D. List open",
+			"x": 2400,
+			"y": 1000,
+			"w": 720,
+			"h": 900,
+			"radius": 0,
+			"file": "d-list-open.html"
+		},
+		{
+			"id": "board-35",
+			"page": "page-6",
+			"name": "A. Phone",
+			"x": 0,
+			"y": 2000,
+			"w": 390,
+			"h": 717,
+			"radius": 0,
+			"file": "a-phone.html"
+		},
+		{
+			"id": "board-36",
+			"page": "page-6",
+			"name": "B. Phone",
+			"x": 800,
+			"y": 2000,
+			"w": 390,
+			"h": 717,
+			"radius": 0,
+			"file": "b-phone.html"
+		},
+		{
+			"id": "board-37",
+			"page": "page-6",
+			"name": "C. Phone",
+			"x": 1600,
+			"y": 2000,
+			"w": 390,
+			"h": 717,
+			"radius": 0,
+			"file": "c-phone.html"
+		},
+		{
+			"id": "board-38",
+			"page": "page-6",
+			"name": "D. Phone",
+			"x": 2400,
+			"y": 2000,
+			"w": 390,
+			"h": 717,
+			"radius": 0,
+			"file": "d-phone-2.html"
 		}
 	],
 	"tweaks": [
