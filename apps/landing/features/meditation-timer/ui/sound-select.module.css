@@ -3,7 +3,12 @@
 	field-sizing: content;
 }
 
-/* Where the browser can style the open list, it matches the page; elsewhere it is the system's own. */
+.select option {
+	background: #fff;
+	color: var(--color-brand-primary);
+}
+
+/* Where the browser can style the open list, it matches the scene; elsewhere it is the system's own. */
 @supports (appearance: base-select) {
 	.select,
 	.select::picker(select) {
@@ -19,31 +24,49 @@
 	}
 
 	.select::picker(select) {
-		margin-top: 8px;
-		padding: 6px;
+		position-area: block-start span-inline-end;
+		margin: 0 0 4px -14px;
+		padding: 8px;
 		border: 0;
-		border-radius: 20px;
-		background: #fff;
-		color: var(--color-brand-primary);
-		box-shadow: 0 16px 48px -12px rgba(37, 10, 99, 0.35);
+		border-radius: 22px;
+		background: rgba(47, 22, 115, 0.92);
+		box-shadow: 0 20px 50px -12px rgba(37, 10, 99, 0.5);
+		font-size: 17px;
+		line-height: 24px;
 	}
 
 	.select option {
-		min-width: 176px;
+		min-width: 196px;
 		padding: 8px 14px;
 		border-radius: 14px;
+		background: none;
+		color: #fff;
 		cursor: pointer;
 	}
 
 	.select option::checkmark {
 		order: 1;
 		margin-left: auto;
-		color: var(--color-brand-purple);
 	}
 
 	.select option:hover,
-	.select option:focus-visible {
-		background: var(--color-brand-shadow-overlay-end);
+	.select option:focus-visible,
+	.select option:checked {
+		background: rgba(255, 255, 255, 0.14);
 		outline: none;
+	}
+
+	/* A line sets "no sound" apart from the sounds. */
+	.select option:last-child {
+		position: relative;
+		margin-top: 13px;
+	}
+
+	.select option:last-child::after {
+		content: "";
+		position: absolute;
+		inset: -7px 14px auto;
+		height: 1px;
+		background: rgba(255, 255, 255, 0.18);
 	}
 }

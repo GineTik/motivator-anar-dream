@@ -10,7 +10,7 @@ export interface Sound {
 }
 
 export const SOUNDS: Sound[] = [
-	{ id: "bowl", label: "Только чаша", url: null },
+	{ id: "bowl", label: "Чаша", url: null },
 	{ id: "birds", label: "Птицы", url: "/sounds/birds.mp3" },
 	{ id: "stream", label: "Ручей", url: "/sounds/stream.mp3" },
 	{ id: "drops", label: "Капли", url: "/sounds/drops.mp3" },

@@ -15,8 +15,8 @@ export function SoundSelect({ sound, onSelect }: SoundSelectProps) {
 	const SoundIcon = sound.isSilent ? VolumeOff : Volume2;
 
 	return (
-		<div className="relative inline-flex items-center text-brand-primary">
-			<SoundIcon aria-hidden className={cn(ICON, "left-4 size-[18px]")} />
+		<div className="relative inline-flex items-center lg:mb-1 text-white">
+			<SoundIcon aria-hidden className={cn(ICON, "left-0 size-5")} />
 			<select
 				aria-label="Звук"
 				value={sound.id}
@@ -26,7 +26,7 @@ export function SoundSelect({ sound, onSelect }: SoundSelectProps) {
 				}}
 				className={cn(
 					styles.select,
-					"h-11 pl-[42px] pr-10 rounded-full border border-brand-primary/35 bg-transparent text-base font-medium cursor-pointer transition-colors duration-200 hover:border-brand-primary/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary",
+					"h-11 pl-[30px] pr-6 rounded-lg bg-transparent text-xl font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white",
 				)}
 			>
 				{SOUNDS.map(({ id, label }) => (
@@ -35,7 +35,7 @@ export function SoundSelect({ sound, onSelect }: SoundSelectProps) {
 					</option>
 				))}
 			</select>
-			<ChevronDown aria-hidden className={cn(ICON, "right-3.5 size-4")} />
+			<ChevronDown aria-hidden className={cn(ICON, "right-0 size-[18px]")} />
 		</div>
 	);
 }

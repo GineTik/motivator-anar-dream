@@ -45,22 +45,20 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 			>
 				<div
 					aria-hidden
-					className="absolute inset-0 bg-[linear-gradient(#250a6300_40%,#250a63d1_92%)]"
+					className="absolute inset-0 bg-[linear-gradient(#250a6300_36%,#250a63d1_92%)]"
 				/>
-				<div className="absolute top-[108px] lg:top-[152px] left-6 sm:left-10 lg:left-[60px]">
-					<SoundSelect sound={sound} onSelect={selectSound} />
-				</div>
 				<div className="relative">
 					<div aria-live="polite" className="mb-2">
 						{status === "finished" && "Практика завершена"}
 					</div>
+					<SoundSelect sound={sound} onSelect={selectSound} />
 					<div
 						ref={controlsRef}
-						className="flex items-end justify-between gap-4 mb-5 lg:mb-[26px]"
+						className="flex items-end justify-between gap-2 sm:gap-4 mb-5 lg:mb-[26px]"
 					>
 						<div
 							role="timer"
-							className="-ml-1 text-[84px] sm:text-[120px] lg:text-[min(156px,10.8vw)] leading-none tabular-nums tracking-[-0.05em]"
+							className="-ml-1 text-[min(84px,calc(36vw-56px))] sm:text-[120px] lg:text-[min(156px,10.8vw)] leading-none tabular-nums tracking-[-0.05em]"
 						>
 							{formatTime(secondsLeft)}
 						</div>
