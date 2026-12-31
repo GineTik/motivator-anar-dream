@@ -25,6 +25,10 @@
 		{
 			"id": "page-6",
 			"name": "Timer, sound control"
+		},
+		{
+			"id": "page-7",
+			"name": "Blog, below the doors"
 		}
 	],
 	"boards": [
@@ -445,6 +449,50 @@
 			"h": 717,
 			"radius": 0,
 			"file": "d-phone-2.html"
+		},
+		{
+			"id": "board-39",
+			"page": "page-7",
+			"name": "A. Two columns",
+			"x": 0,
+			"y": 0,
+			"w": 1440,
+			"h": 2250,
+			"radius": 0,
+			"file": "a-two-columns.html"
+		},
+		{
+			"id": "board-40",
+			"page": "page-7",
+			"name": "A. Two columns, phone",
+			"x": 1520,
+			"y": 0,
+			"w": 390,
+			"h": 2710,
+			"radius": 0,
+			"file": "a-two-columns-phone.html"
+		},
+		{
+			"id": "board-41",
+			"page": "page-7",
+			"name": "B. A day in minutes",
+			"x": 2110,
+			"y": 0,
+			"w": 1440,
+			"h": 2852,
+			"radius": 0,
+			"file": "b-a-day-in-minutes.html"
+		},
+		{
+			"id": "board-42",
+			"page": "page-7",
+			"name": "B. A day in minutes, phone",
+			"x": 3630,
+			"y": 0,
+			"w": 390,
+			"h": 3157,
+			"radius": 0,
+			"file": "b-a-day-in-minutes-phone.html"
 		}
 	],
 	"tweaks": [
