@@ -1,3 +1,4 @@
+export const BOOK_URL = "https://omnethea.com/istina";
 const LESSONS_URL = "https://omnethea.com/m/istina";
 
 export const LESSONS = [

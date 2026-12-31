@@ -116,6 +116,7 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 						minutes={minutes}
 						minutesLeft={secondsLeft / 60}
 						isRunning={isRunning}
+						hasLabels={false}
 					/>
 				</div>
 			</div>

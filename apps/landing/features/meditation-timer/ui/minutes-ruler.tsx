@@ -14,15 +14,22 @@ interface MinutesRulerProps {
 	/** Where the marker stands: it slides to 0 as the session runs. */
 	minutesLeft: number;
 	isRunning: boolean;
-	/** Without it the ruler only shows the time left, with no numbers. */
+	/** Without it the ruler is only for show. */
 	onSelect?: (minutes: number) => void;
+	hasLabels?: boolean;
 }
 
-export function MinutesRuler({ minutes, minutesLeft, isRunning, onSelect }: MinutesRulerProps) {
+export function MinutesRuler({
+	minutes,
+	minutesLeft,
+	isRunning,
+	onSelect,
+	hasLabels = true,
+}: MinutesRulerProps) {
 	const isMarkerAtChoice = !isRunning && minutesLeft === minutes;
 
 	return (
-		<div className={cn("relative", onSelect ? "h-[72px]" : "h-10")}>
+		<div className={cn("relative", hasLabels ? "h-[72px]" : "h-10")}>
 			{onSelect && !isRunning && (
 				// The native thumb is 24px wide, so the input overhangs by half of it to line up.
 				<input
@@ -63,7 +70,7 @@ export function MinutesRuler({ minutes, minutesLeft, isRunning, onSelect }: Minu
 									isMajor ? "h-[22px]" : "h-3.5",
 								)}
 							/>
-							{onSelect && isMajor && (
+							{hasLabels && isMajor && (
 								<span
 									className={cn(
 										LABEL,
@@ -84,7 +91,7 @@ export function MinutesRuler({ minutes, minutesLeft, isRunning, onSelect }: Minu
 					)}
 				>
 					<div className="shrink-0 h-9 w-1 rounded-full bg-current" />
-					{onSelect && (
+					{hasLabels && (
 						<span className={cn(LABEL, "font-semibold", !isMarkerAtChoice && "opacity-0")}>
 							{minutes}
 						</span>
