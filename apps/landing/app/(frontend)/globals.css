@@ -66,6 +66,15 @@
 }
 
 @theme {
+    --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+    }
+
     --font-inter-tight: "Inter Tight", Arial, sans-serif;
 
     --color-background: var(--background);

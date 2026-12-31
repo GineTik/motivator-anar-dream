@@ -2,15 +2,16 @@
 
 import { type ReactNode, useRef } from "react";
 
+import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { formatTime } from "../lib/format-time";
 import { minuteForm, minutesInWords } from "../lib/minutes-in-words";
 import { useIsOnScreen } from "../model/use-is-on-screen";
 import { useMeditationTimer } from "../model/use-meditation-timer";
 import { MinutesRuler } from "./minutes-ruler";
-import { SessionRuler } from "./session-ruler";
 import { SessionTimeline } from "./session-timeline";
 import { SoundSelect } from "./sound-select";
+import { TimerScene } from "./timer-scene";
 
 const ACTION_LABELS = { idle: "Начать", running: "Стоп", finished: "Ещё раз" };
 
@@ -36,20 +37,24 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 	const isRunning = status === "running";
 	const elapsedSeconds = minutes * 60 - secondsLeft;
 	const toggle = isRunning ? stop : start;
+	const isPinned = status !== "idle" && !areControlsOnScreen;
 
 	return (
 		<div className="grid lg:grid-cols-2 bg-[#f5f2ff] text-lg leading-7">
 			<section
 				aria-label="Таймер для медитации"
-				className="relative lg:sticky lg:top-0 h-[85svh] min-h-[560px] lg:h-svh flex flex-col justify-end px-6 pb-5 sm:px-10 lg:px-[60px] lg:pb-14 text-white bg-[#8a7cc4] bg-[url(/meditation-scene.webp)] bg-[length:auto_114%] bg-[position:50%_96%] lg:bg-[length:auto_152%] lg:bg-[position:49%_70%]"
+				className="relative lg:sticky lg:top-0 h-[85svh] min-h-[560px] lg:h-svh flex flex-col justify-end px-6 pb-5 sm:px-10 lg:px-[60px] lg:pb-14 text-white overflow-hidden"
 			>
-				<div
-					aria-hidden
-					className="absolute inset-0 bg-[linear-gradient(#250a6300_36%,#250a63d1_92%)]"
-				/>
-				<div className="relative">
-					<div aria-live="polite" className="mb-2">
-						{status === "finished" && "Практика завершена"}
+				<TimerScene isRunning={isRunning} />
+				<div className="relative animate-rise motion-reduce:animate-none">
+					<div
+						aria-live="polite"
+						className={cn(
+							"mb-2 transition-[opacity,visibility,translate] duration-700 ease-out",
+							status !== "finished" && "invisible opacity-0 translate-y-2",
+						)}
+					>
+						Практика завершена
 					</div>
 					<SoundSelect sound={sound} onSelect={selectSound} />
 					<div
@@ -68,44 +73,55 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 							className="h-[58px] min-w-[116px] sm:min-w-[150px] shrink-0 text-lg"
 							onClick={toggle}
 						>
-							{ACTION_LABELS[status]}
+							<span
+								key={status}
+								className="transition-opacity duration-500 starting:opacity-0"
+							>
+								{ACTION_LABELS[status]}
+							</span>
 						</Button>
 					</div>
-					{isRunning ? (
-						<SessionRuler minutes={minutes} elapsedSeconds={elapsedSeconds} />
-					) : (
-						<MinutesRuler minutes={minutes} onSelect={selectMinutes} />
-					)}
+					<MinutesRuler
+						minutes={minutes}
+						minutesLeft={secondsLeft / 60}
+						isRunning={isRunning}
+						onSelect={selectMinutes}
+					/>
 				</div>
 			</section>
 
-			{status !== "idle" && !areControlsOnScreen && (
-				<div className="lg:hidden fixed z-20 inset-x-0 top-0 h-[132px] px-6 pt-3 text-white bg-[linear-gradient(#250a6340,#250a63d9),url(/meditation-scene.webp)] bg-cover bg-[position:50%_40%]">
-					<div className="flex items-start justify-between">
-						<div className="-ml-0.5 text-[56px] leading-none tabular-nums tracking-[-0.05em]">
-							{formatTime(secondsLeft)}
-						</div>
-						<Button
-							type="button"
-							variant="white"
-							className="h-[46px] text-lg"
-							onClick={toggle}
-						>
-							{ACTION_LABELS[status]}
-						</Button>
+			<div
+				aria-hidden={!isPinned}
+				inert={!isPinned}
+				className={cn(
+					"lg:hidden fixed z-20 inset-x-0 top-0 h-[132px] px-6 pt-3 text-white bg-[linear-gradient(#250a6340,#250a63d9),url(/meditation-scene.webp)] bg-cover bg-[position:50%_40%] transition-[translate,visibility] duration-500 ease-out motion-reduce:transition-none",
+					!isPinned && "invisible -translate-y-full",
+				)}
+			>
+				<div className="flex items-start justify-between">
+					<div className="-ml-0.5 text-[56px] leading-none tabular-nums tracking-[-0.05em]">
+						{formatTime(secondsLeft)}
 					</div>
-					<div className="mt-3">
-						<SessionRuler
-							minutes={minutes}
-							elapsedSeconds={elapsedSeconds}
-							hasLabels={false}
-						/>
-					</div>
+					<Button
+						type="button"
+						variant="white"
+						className="h-[46px] text-lg"
+						onClick={toggle}
+					>
+						{ACTION_LABELS[status]}
+					</Button>
 				</div>
-			)}
+				<div className="mt-3">
+					<MinutesRuler
+						minutes={minutes}
+						minutesLeft={secondsLeft / 60}
+						isRunning={isRunning}
+					/>
+				</div>
+			</div>
 
 			<div className="px-6 sm:px-10 lg:px-[min(80px,5.5vw)] pt-7 lg:pt-[148px] pb-16 lg:pb-24">
-				<div className="max-w-[520px] flex flex-col gap-14">
+				<div className="max-w-[520px] flex flex-col gap-14 animate-rise [animation-delay:150ms] motion-reduce:animate-none">
 					<section>
 						<h1 className="m-0 mb-3.5 text-4xl leading-[39px] lg:text-[60px] lg:leading-[62px] font-medium tracking-[-0.03em] text-balance">
 							{minuteForm(minutes) === "минута" ? "Как проходит" : "Как проходят"}{" "}
@@ -117,6 +133,7 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 						<SessionTimeline
 							totalSeconds={minutes * 60}
 							elapsedSeconds={elapsedSeconds}
+							isRunning={isRunning}
 						/>
 						<p className="mt-9 mb-0 text-brand-primary-alpha">
 							Не закрывай страницу во время практики: на заблокированном телефоне

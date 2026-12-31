@@ -39,9 +39,14 @@ const MOMENTS: TimelineEvent[] = [
 interface SessionTimelineProps {
 	totalSeconds: number;
 	elapsedSeconds: number;
+	isRunning: boolean;
 }
 
-export function SessionTimeline({ totalSeconds, elapsedSeconds }: SessionTimelineProps) {
+export function SessionTimeline({
+	totalSeconds,
+	elapsedSeconds,
+	isRunning,
+}: SessionTimelineProps) {
 	const events: TimelineEvent[] = [
 		...MOMENTS,
 		{
@@ -62,6 +67,7 @@ export function SessionTimeline({ totalSeconds, elapsedSeconds }: SessionTimelin
 						{next && (
 							<Segment
 								progress={Math.min(1, Math.max(0, (elapsedSeconds - at) / (next.at - at)))}
+								isRunning={isRunning}
 							/>
 						)}
 						<time className="absolute left-0 top-0.5 w-10 lg:w-[50px] text-right text-base lg:text-lg leading-7 font-medium tabular-nums text-brand-purple">
@@ -86,7 +92,7 @@ export function SessionTimeline({ totalSeconds, elapsedSeconds }: SessionTimelin
 }
 
 /** The line from one event's dot to the next, filled up to the current moment. */
-function Segment({ progress }: { progress: number }) {
+function Segment({ progress, isRunning }: { progress: number; isRunning: boolean }) {
 	return (
 		<div
 			aria-hidden
@@ -94,11 +100,17 @@ function Segment({ progress }: { progress: number }) {
 		>
 			<div
 				style={{ height: `${progress * 100}%` }}
-				className="relative bg-brand-purple transition-[height] duration-1000 ease-linear motion-reduce:transition-none"
-			>
-				{progress > 0 && progress < 1 && (
-					<div className="absolute z-10 -bottom-2.5 -left-[9px] size-5 rounded-full bg-brand-purple border-4 border-white shadow-[0_0_0_2px_#594bec,0_0_0_9px_#594bec2e]" />
+				className={cn(
+					"relative bg-brand-purple transition-[height] motion-reduce:transition-none",
+					isRunning ? "duration-1000 ease-linear" : "duration-300 ease-out",
 				)}
+			>
+				<div
+					className={cn(
+						"absolute z-10 -bottom-2.5 -left-[9px] size-5 rounded-full bg-brand-purple border-4 border-white shadow-[0_0_0_2px_#594bec,0_0_0_9px_#594bec2e] transition-[opacity,scale] duration-500",
+						(progress === 0 || progress === 1) && "opacity-0 scale-50",
+					)}
+				/>
 			</div>
 		</div>
 	);

@@ -1,62 +1,95 @@
+import { cn } from "@/shared/lib/utils";
 import { minuteForm } from "../lib/minutes-in-words";
 import { MAX_MINUTES, MIN_MINUTES } from "../model/use-meditation-timer";
-import { RulerTick } from "./ruler-tick";
 
-const MINUTES = Array.from(
-	{ length: MAX_MINUTES - MIN_MINUTES + 1 },
-	(_, index) => MIN_MINUTES + index,
-);
+const TICKS = Array.from({ length: MAX_MINUTES + 1 }, (_, minute) => minute);
 
-const isMajor = (minute: number) => minute === MIN_MINUTES || minute % 5 === 0;
+const LABEL = "absolute top-12 text-base leading-6 tabular-nums transition-opacity duration-300";
+
+const toLeft = (minute: number) => `${(minute / MAX_MINUTES) * 100}%`;
 
 interface MinutesRulerProps {
+	/** How long the session is. */
 	minutes: number;
-	onSelect: (minutes: number) => void;
+	/** Where the marker stands: it slides to 0 as the session runs. */
+	minutesLeft: number;
+	isRunning: boolean;
+	/** Without it the ruler only shows the time left, with no numbers. */
+	onSelect?: (minutes: number) => void;
 }
 
-export function MinutesRuler({ minutes, onSelect }: MinutesRulerProps) {
+export function MinutesRuler({ minutes, minutesLeft, isRunning, onSelect }: MinutesRulerProps) {
+	const isMarkerAtChoice = !isRunning && minutesLeft === minutes;
+
 	return (
-		<div className="relative h-[72px]">
-			{/* The native thumb is 24px wide, so the input overhangs by half of it to line up. */}
-			<input
-				type="range"
-				aria-label="Минуты"
-				aria-valuetext={`${minutes} ${minuteForm(minutes)}`}
-				min={MIN_MINUTES}
-				max={MAX_MINUTES}
-				value={minutes}
-				onChange={(event) => onSelect(Number(event.target.value))}
-				className="peer absolute z-10 -left-3 w-[calc(100%+24px)] h-full m-0 opacity-0 cursor-pointer touch-pan-y [&::-webkit-slider-thumb]:w-6 [&::-moz-range-thumb]:w-6"
-			/>
+		<div className={cn("relative", onSelect ? "h-[72px]" : "h-10")}>
+			{onSelect && !isRunning && (
+				// The native thumb is 24px wide, so the input overhangs by half of it to line up.
+				<input
+					type="range"
+					aria-label="Минуты"
+					aria-valuetext={`${minutes} ${minuteForm(minutes)}`}
+					min={MIN_MINUTES}
+					max={MAX_MINUTES}
+					value={minutes}
+					onChange={(event) => onSelect(Number(event.target.value))}
+					// After a session the same minutes can be chosen again, which is not a change.
+					onClick={(event) => onSelect(Number(event.currentTarget.value))}
+					style={{ left: `calc(${toLeft(MIN_MINUTES)} - 12px)` }}
+					className="peer absolute z-10 right-[-12px] h-full m-0 opacity-0 cursor-pointer touch-pan-y [&::-webkit-slider-thumb]:w-6 [&::-moz-range-thumb]:w-6"
+				/>
+			)}
 			<div
 				aria-hidden
 				className="h-full rounded-lg outline-offset-8 peer-focus-visible:outline-2 peer-focus-visible:outline-white"
 			>
-				{MINUTES.map((minute) => {
-					const isSelected = minute === minutes;
-					const at = (minute - MIN_MINUTES) / (MAX_MINUTES - MIN_MINUTES);
-					const size = isSelected ? "marker" : isMajor(minute) ? "major" : "minor";
+				{TICKS.map((minute) => {
+					const isMajor = minute % 5 === 0;
+					const isUnused = isRunning && minute > minutesLeft;
 
 					return (
-						<RulerTick
+						<div
 							key={minute}
-							at={at}
-							size={size}
-							label={
-								isSelected || (isMajor(minute) && Math.abs(minute - minutes) > 1)
-									? String(minute)
-									: null
-							}
-							className={
-								isSelected
-									? "font-semibold"
-									: isMajor(minute)
-										? "text-white/85"
-										: "text-white/45"
-							}
-						/>
+							style={{ left: toLeft(minute) }}
+							className={cn(
+								"absolute top-0 h-10 w-0 flex items-end justify-center transition-opacity duration-1000",
+								isMajor ? "opacity-85" : "opacity-45",
+								isUnused && (isMajor ? "opacity-40" : "opacity-20"),
+							)}
+						>
+							<div
+								className={cn(
+									"shrink-0 w-0.5 rounded-full bg-current",
+									isMajor ? "h-[22px]" : "h-3.5",
+								)}
+							/>
+							{onSelect && isMajor && (
+								<span
+									className={cn(
+										LABEL,
+										isMarkerAtChoice && Math.abs(minute - minutes) <= 1 && "opacity-0",
+									)}
+								>
+									{minute}
+								</span>
+							)}
+						</div>
 					);
 				})}
+				<div
+					style={{ left: toLeft(minutesLeft) }}
+					className={cn(
+						"absolute top-0 h-10 w-0 flex items-end justify-center transition-[left] motion-reduce:transition-none",
+						isRunning ? "duration-1000 ease-linear" : "duration-300 ease-out",
+					)}
+				>
+					<div className="shrink-0 h-9 w-1 rounded-full bg-current" />
+					{onSelect && (
+						<span className={cn(LABEL, "font-semibold", !isMarkerAtChoice && "opacity-0")}>
+							{minutes}
+						</span>
+					)}
+				</div>
 			</div>
 		</div>
 	);

@@ -19,8 +19,9 @@ export function LessonDoors() {
 				return (
 					<li
 						key={url}
+						style={{ animationDelay: `${index * 90}ms` }}
 						className={cn(
-							"shrink-0 snap-start w-[300px] sm:w-[360px] xl:shrink xl:min-w-0 xl:transition-[width] xl:duration-500 xl:ease-out motion-reduce:transition-none",
+							"animate-rise motion-reduce:animate-none shrink-0 snap-start w-[300px] sm:w-[360px] xl:shrink xl:min-w-0 xl:transition-[width] xl:duration-500 xl:ease-out motion-reduce:transition-none",
 							isOpen ? "xl:w-[440px]" : "xl:w-[175px]",
 						)}
 					>
@@ -69,7 +70,7 @@ export function LessonDoors() {
 								</span>
 							</div>
 							{!isOpen && (
-								<div className="hidden xl:block absolute left-5 right-3 bottom-9">
+								<div className="hidden xl:block absolute left-5 right-3 bottom-9 transition-opacity duration-300 delay-200 starting:opacity-0">
 									<div>День {index + 1}</div>
 									<div className="mt-1 text-[23px] leading-[27px] font-medium tracking-[-0.02em]">
 										{title}

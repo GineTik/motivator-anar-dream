@@ -109,7 +109,7 @@ describe("MeditationTimer", () => {
 		expect(screen.getByRole("timer").textContent).toBe("0:45");
 
 		await pass(45);
-		expect(screen.getByText("Практика завершена")).toBeTruthy();
+		expect(screen.getByRole("button", { name: "Ещё раз" })).toBeTruthy();
 		expect(bellTimes()).toHaveLength(3);
 	});
 
@@ -127,6 +127,8 @@ describe("MeditationTimer", () => {
 		await press("Стоп");
 
 		audio.sources.forEach(({ stop }) => expect(stop).toHaveBeenCalled());
+		expect(screen.getByRole("timer").textContent).toBe("4:30");
+		await pass(1);
 		expect(screen.getByRole("timer").textContent).toBe("5:00");
 	});
 
@@ -158,7 +160,7 @@ describe("MeditationTimer", () => {
 		expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
 			"Как проходят двадцать две минуты",
 		);
-		expect(screen.getAllByText("22:00")).toHaveLength(2);
+		expect(screen.getByText("22:00", { selector: "time" })).toBeTruthy();
 
 		choose(1);
 		expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
