@@ -29,6 +29,8 @@ export default async function RootLayout({
 							precedence="default"
 							href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap"
 						/>
+						{/* The menu's background; without this it would appear late on the first opening */}
+						<link rel="preload" as="image" href="/sky.avif" />
 						<MinimalHeader data={headerData} />
 					</>
 				) : (

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useRef } from "react";
+import { type CSSProperties, type ReactNode, useRef } from "react";
 
 import type { Header } from "@/payload-types";
 import { buttonVariants } from "@/shared/ui/button";
@@ -9,6 +9,7 @@ import { SmartLink } from "@/shared/ui/smart-link";
 
 import { resolveHref } from "../lib/resolve-href";
 import { MenuDoor } from "./menu-door";
+import styles from "./minimal-header.module.css";
 import { SiteLogo } from "./site-logo";
 
 interface MinimalHeaderProps {
@@ -31,7 +32,17 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 		// Otherwise the browser focuses the logo and Safari outlines it
 		menuRef.current?.focus();
 	};
-	const closeMenu = () => menuRef.current?.close();
+	const closeMenu = async () => {
+		const menu = menuRef.current;
+		if (!menu) return;
+
+		menu.dataset.closing = "";
+		await Promise.allSettled(
+			menu.getAnimations({ subtree: true }).map(({ finished }) => finished),
+		);
+		menu.close();
+		delete menu.dataset.closing;
+	};
 
 	return (
 		<header className={cn("z-10 absolute w-full", fontClassName)}>
@@ -54,85 +65,94 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 				ref={menuRef}
 				tabIndex={-1}
 				aria-label="Menu"
+				onCancel={(event) => {
+					event.preventDefault();
+					closeMenu();
+				}}
 				className={cn(
 					fontClassName,
-					"group/menu fixed inset-0 m-0 size-full max-w-none max-h-none border-none p-0 outline-none overflow-y-auto overscroll-contain",
+					styles.menu,
+					"fixed inset-0 m-0 size-full max-w-none max-h-none border-none p-0 outline-none overflow-y-auto overscroll-contain",
 					"bg-[#eaf1fc] bg-[url(/sky.avif)] bg-cover bg-center backdrop:bg-transparent",
-					"opacity-0 open:opacity-100 starting:open:opacity-0 transition-[opacity,display,overlay] transition-discrete duration-300 ease-out motion-reduce:transition-none",
 				)}
 			>
-				<HeaderBar logo={data.logo} onLogoClick={closeMenu}>
-					<button
-						type="button"
-						className={menuButtonClassName}
-						onClick={closeMenu}
-					>
-						Close
-						<svg
-							aria-hidden
-							width="22"
-							height="22"
-							viewBox="0 0 22 22"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="2"
-							strokeLinecap="round"
+				<div className="min-h-full flex flex-col">
+					<HeaderBar logo={data.logo} onLogoClick={closeMenu}>
+						<button
+							type="button"
+							className={menuButtonClassName}
+							onClick={closeMenu}
 						>
-							<path d="M4 4l14 14M18 4L4 18" />
-						</svg>
-					</button>
-				</HeaderBar>
+							Close
+							<svg
+								aria-hidden
+								width="22"
+								height="22"
+								viewBox="0 0 22 22"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="2"
+								strokeLinecap="round"
+							>
+								<path d="M4 4l14 14M18 4L4 18" />
+							</svg>
+						</button>
+					</HeaderBar>
 
-				<nav className="mx-auto max-w-[1240px] px-4 sm:px-5 pt-6 lg:pt-10 pb-8 flex flex-col lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[1fr_auto] gap-x-10 gap-y-6">
-					<ul className="list-none m-0 p-0 lg:pt-6 flex flex-col gap-2 lg:gap-3.5">
-						{navLinks
-							.filter(({ url }) => !DOOR_URLS.includes(resolveHref(url)))
-							.map(({ id, label, url }, index) => (
-								<li
-									key={id}
-									style={{ animationDelay: `${index * 60}ms` }}
-									className="group-open/menu:animate-rise motion-reduce:animate-none!"
-								>
-									<SmartLink
-										href={resolveHref(url)}
-										onClick={closeMenu}
-										className="inline-block lowercase first-letter:uppercase text-[42px] leading-12 lg:text-[64px] lg:leading-[72px] tracking-[-0.03em] text-inherit no-underline transition-[color,translate] duration-300 hover:text-brand-purple lg:hover:translate-x-2"
+					{/* The bottom padding is as tall as the bar above, so the content sits in the middle of the screen */}
+					<nav className="my-auto mx-auto w-full max-w-[1240px] px-4 sm:px-5 pb-20 md:pb-[104px] flex flex-col lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[1fr_auto] gap-x-10 gap-y-6">
+						<ul className="list-none m-0 p-0 lg:pt-6 flex flex-col gap-2 lg:gap-3.5">
+							{navLinks
+								.filter(({ url }) => !DOOR_URLS.includes(resolveHref(url)))
+								.map(({ id, label, url }, index) => (
+									<li
+										key={id}
+										style={{ "--order": index } as CSSProperties}
+										className={styles.item}
 									>
-										{label}
-									</SmartLink>
-								</li>
-							))}
-					</ul>
+										<SmartLink
+											href={resolveHref(url)}
+											onClick={closeMenu}
+											className="inline-block lowercase first-letter:uppercase text-[42px] leading-12 lg:text-[64px] lg:leading-[72px] tracking-[-0.03em] text-inherit no-underline transition-[color,translate] duration-300 hover:text-brand-purple lg:hover:translate-x-2"
+										>
+											{label}
+										</SmartLink>
+									</li>
+								))}
+						</ul>
 
-					<ul className="list-none m-0 p-0 lg:row-span-2 flex gap-3 lg:gap-5">
-						{navLinks
-							.filter(({ url }) => DOOR_URLS.includes(resolveHref(url)))
-							.map(({ id, label, url }, index) => (
-								<li
-									key={id}
-									style={{ animationDelay: `${120 + index * 90}ms` }}
-									className="flex-1 lg:flex-none lg:w-[300px] group-open/menu:animate-rise motion-reduce:animate-none!"
-								>
-									<MenuDoor
-										label={label}
-										url={resolveHref(url)}
-										onClick={closeMenu}
-									/>
-								</li>
-							))}
-					</ul>
+						<ul className="list-none m-0 p-0 lg:row-span-2 flex gap-3 lg:gap-5">
+							{navLinks
+								.filter(({ url }) => DOOR_URLS.includes(resolveHref(url)))
+								.map(({ id, label, url }, index) => (
+									<li
+										key={id}
+										style={{ "--order": index + 2 } as CSSProperties}
+										className={cn(styles.item, "flex-1 lg:flex-none lg:w-[300px]")}
+									>
+										<MenuDoor
+											label={label}
+											url={resolveHref(url)}
+											onClick={closeMenu}
+										/>
+									</li>
+								))}
+						</ul>
 
-					<SmartLink
-						href={resolveHref(data.url)}
-						onClick={closeMenu}
-						className={cn(
-							buttonVariants({ variant: "solid" }),
-							"rounded-full max-[479px]:py-4 lg:justify-self-start",
-						)}
-					>
-						{data.ctaText}
-					</SmartLink>
-				</nav>
+						<div className={styles.item} style={{ "--order": 4 } as CSSProperties}>
+							<SmartLink
+								href={resolveHref(data.url)}
+								onClick={closeMenu}
+								className={cn(
+									buttonVariants({ variant: "solid" }),
+									"rounded-full max-[479px]:py-4 w-full lg:w-auto",
+								)}
+							>
+								{data.ctaText}
+							</SmartLink>
+						</div>
+					</nav>
+				</div>
 			</dialog>
 		</header>
 	);
@@ -147,7 +167,7 @@ interface HeaderBarProps {
 /** Drawn on the page and again in the open menu, at the same place. */
 function HeaderBar({ logo, onLogoClick, children }: HeaderBarProps) {
 	return (
-		<div className="mx-auto max-w-[1240px] py-5 md:py-8 px-4 sm:px-5 flex items-center justify-between gap-6">
+		<div className="mx-auto w-full max-w-[1240px] py-5 md:py-8 px-4 sm:px-5 flex items-center justify-between gap-6">
 			<SiteLogo logo={logo} hasName onClick={onLogoClick} />
 			{children}
 		</div>

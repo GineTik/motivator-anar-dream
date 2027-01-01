@@ -1,0 +1,52 @@
+/* Opening: the sky covers the page first, then the content comes in. Closing plays it back. */
+.menu {
+	--sky: 0.35s;
+	animation: fade var(--sky) ease-out backwards;
+}
+
+.item {
+	animation: come-in 0.7s calc(var(--sky) * 0.8 + var(--order) * 60ms) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.menu[data-closing] {
+	animation: fade-away var(--sky) 0.2s ease-in both;
+}
+
+.menu[data-closing] .item {
+	animation: go-out 0.25s ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.menu,
+	.menu .item,
+	.menu[data-closing],
+	.menu[data-closing] .item {
+		animation: none;
+	}
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes fade-away {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes come-in {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+}
+
+@keyframes go-out {
+	to {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+}

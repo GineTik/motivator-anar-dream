@@ -43,7 +43,7 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 		<div className="grid lg:grid-cols-2 bg-[#f5f2ff] text-lg leading-7">
 			<section
 				aria-label="Таймер для медитации"
-				className="relative lg:sticky lg:top-0 has-[[aria-expanded=true]]:z-50 h-[85svh] min-h-[560px] lg:h-svh flex flex-col justify-end px-6 pb-5 sm:px-10 lg:px-[60px] lg:pb-14 text-white overflow-hidden"
+				className="relative lg:sticky lg:top-0 h-[85svh] min-h-[560px] lg:h-svh flex flex-col justify-end px-6 pb-5 sm:px-10 lg:px-[60px] lg:pb-14 text-white overflow-hidden"
 			>
 				<TimerScene isRunning={isRunning} />
 				<div className="relative animate-rise motion-reduce:animate-none">
