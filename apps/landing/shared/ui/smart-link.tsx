@@ -6,12 +6,10 @@ import { isExternalHref } from "@/shared/lib/utils";
 type SmartLinkProps = ComponentProps<"a"> & {
 	href: string;
 	openInNewTab?: boolean;
-	/** Loads the whole page in advance, for links that must open at once. */
-	prefetch?: boolean;
 };
 
 export const SmartLink = forwardRef<HTMLAnchorElement, SmartLinkProps>(
-	({ href, openInNewTab, prefetch, children, ...rest }, ref) => {
+	({ href, openInNewTab, children, ...rest }, ref) => {
 		const isExternal = isExternalHref(href);
 		const targetProps =
 			isExternal || openInNewTab
@@ -26,8 +24,9 @@ export const SmartLink = forwardRef<HTMLAnchorElement, SmartLinkProps>(
 			);
 		}
 
+		// Loads the whole page in advance, so it opens at once
 		return (
-			<Link ref={ref} href={href} prefetch={prefetch} {...targetProps} {...rest}>
+			<Link ref={ref} href={href} prefetch {...targetProps} {...rest}>
 				{children}
 			</Link>
 		);

@@ -128,7 +128,6 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 									>
 										<SmartLink
 											href={resolveHref(url)}
-											prefetch
 											onClick={closeIfStaying}
 											className="inline-block lowercase first-letter:uppercase text-[42px] leading-12 lg:text-[64px] lg:leading-[72px] tracking-[-0.03em] text-inherit no-underline transition-[color,translate] duration-300 hover:text-brand-purple lg:hover:translate-x-2"
 										>
@@ -159,7 +158,6 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 						<div className={styles.item} style={{ "--order": 4 } as CSSProperties}>
 							<SmartLink
 								href={resolveHref(data.url)}
-								prefetch
 								onClick={closeIfStaying}
 								className={cn(
 									buttonVariants({ variant: "solid" }),
@@ -185,7 +183,10 @@ interface HeaderBarProps {
 /** Drawn on the page and again in the open menu, at the same place. */
 function HeaderBar({ logo, onLogoClick, children }: HeaderBarProps) {
 	return (
-		<div className="mx-auto w-full max-w-[1240px] py-5 md:py-8 px-4 sm:px-5 flex items-center justify-between gap-6">
+		<div
+			data-site-bar
+			className="mx-auto w-full max-w-[1240px] py-5 md:py-8 px-4 sm:px-5 flex items-center justify-between gap-6"
+		>
 			<SiteLogo logo={logo} hasName onClick={onLogoClick} />
 			{children}
 		</div>

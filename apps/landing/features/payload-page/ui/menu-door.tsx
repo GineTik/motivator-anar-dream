@@ -15,7 +15,6 @@ export function MenuDoor({ label, url, onClick }: MenuDoorProps) {
 	return (
 		<SmartLink
 			href={url}
-			prefetch
 			onClick={onClick}
 			className={cn(
 				"group relative block overflow-hidden text-center text-white no-underline",
