@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/shared/lib/utils";
 import { useScrollAnimation, fadeClass } from "../lib/use-scroll-animation";
+import { SectionHeading } from "./section-heading";
 
 interface GalleryBlockProps {
 	block: GalleryBlockType;
@@ -136,7 +137,7 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 					{/* Header */}
 					<div
 						ref={headerRef}
-						className="flex flex-col justify-start items-center max-w-[657px] mx-auto"
+						className="flex flex-col justify-start items-center max-w-[820px] mx-auto"
 					>
 						{/* Badge */}
 						<div
@@ -172,10 +173,8 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 							className={`flex flex-col gap-5 justify-start items-center w-full mt-5 ${fadeClass(isHeaderVisible)}`}
 							style={{ transitionDelay: "100ms" }}
 						>
-							<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[52px] font-medium leading-[60px] text-center max-md:text-5xl max-md:leading-[56px] max-sm:text-4xl max-sm:leading-[44px]">
-								{block.heading}
-							</h2>
-							<p className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">
+							<SectionHeading>{block.heading}</SectionHeading>
+							<p className="max-w-[657px] text-brand-primary mb-0 text-base font-normal leading-6 text-center">
 								{block.subtitle}
 							</p>
 						</div>

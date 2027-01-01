@@ -14,6 +14,7 @@ import { cn } from "@/shared/lib/utils";
 import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
 import { resolveHref } from "../lib/resolve-href";
+import { SectionHeading } from "./section-heading";
 
 const TEXTS = {
 	en: { monthly: "Monthly", yearly: "Yearly" },
@@ -86,9 +87,7 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 							style={{ transitionDelay: "100ms" }}
 						>
 							<div>
-								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[40px] xl:text-[44px] md:leading-[60px] font-medium text-center">
-									{block.heading}
-								</h2>
+								<SectionHeading>{block.heading}</SectionHeading>
 							</div>
 							<div>
 								<div className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">

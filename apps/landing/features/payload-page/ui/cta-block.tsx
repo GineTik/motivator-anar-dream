@@ -7,6 +7,7 @@ import { useScrollAnimation, fadeClass } from "../lib/use-scroll-animation";
 import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
 import { resolveHref } from "../lib/resolve-href";
+import { SectionHeading } from "./section-heading";
 
 interface CtaBlockProps {
 	block: CtaBlockType;
@@ -68,9 +69,7 @@ export function CtaBlock({ block }: CtaBlockProps) {
 						style={{ transitionDelay: "100ms" }}
 					>
 						<div className="max-w-[697px] mx-auto">
-							<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[42px] leading-[50px] sm:text-[52px] sm:leading-[60px] lg:text-[56px] lg:leading-[64px] xl:text-[62px] xl:leading-[70px] font-medium text-center">
-								{block.heading}
-							</h2>
+							<SectionHeading>{block.heading}</SectionHeading>
 						</div>
 						<div className="max-w-[600px] mx-auto mt-4 sm:mt-5">
 							<div className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">

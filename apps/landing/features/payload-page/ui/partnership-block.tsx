@@ -4,6 +4,7 @@ import type { PartnershipBlock as PartnershipBlockType } from "@/payload-types";
 import { CircleCheck, Handshake } from "lucide-react";
 import { useScrollAnimation, fadeClass } from "../lib/use-scroll-animation";
 import { Button } from "@/shared/ui/button";
+import { SectionHeading } from "./section-heading";
 
 interface PartnershipBlockProps {
 	block: PartnershipBlockType;
@@ -65,9 +66,7 @@ export function PartnershipBlock({ block }: PartnershipBlockProps) {
 							className={`mt-4 sm:mt-5 ${fadeClass(isHeaderVisible)}`}
 							style={{ transitionDelay: "100ms" }}
 						>
-							<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[52px] md:leading-[60px] font-medium">
-								{block.heading}
-							</h2>
+							<SectionHeading className="text-left">{block.heading}</SectionHeading>
 							{block.subtitle && (
 								<div className="text-brand-primary-alpha mt-4 sm:mt-5 mb-0 text-base font-normal leading-6">
 									{block.subtitle}

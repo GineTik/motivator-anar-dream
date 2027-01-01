@@ -1774,6 +1774,10 @@ export interface Header {
    */
   logo?: (number | null) | Media;
   /**
+   * Назва сайту біля логотипа. Залиште порожнім, щоб показувати лише логотип. На телефоні та в стилі «Дефолт» текст видно, тільки якщо логотипа немає
+   */
+  logoText?: string | null;
+  /**
    * Пункти меню у верхній частині сайту (від 1 до 8)
    */
   navLinks?:
@@ -1856,6 +1860,7 @@ export interface Seo {
 export interface HeaderSelect<T extends boolean = true> {
   style?: T;
   logo?: T;
+  logoText?: T;
   navLinks?:
     | T
     | {

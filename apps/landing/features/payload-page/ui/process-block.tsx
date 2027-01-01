@@ -11,6 +11,7 @@ import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
 import { resolveHref } from "../lib/resolve-href";
 import { TabSymbol } from "./tab-symbol";
+import { SectionHeading } from "./section-heading";
 
 interface ProcessBlockProps {
 	block: ProcessBlockType;
@@ -41,7 +42,7 @@ export function ProcessBlock({ block }: ProcessBlockProps) {
 					{/* Header Content */}
 					<div
 						ref={headerRef}
-						className="flex flex-col justify-start items-center max-w-[503px] mx-auto mb-8 md:mb-10 lg:mb-12"
+						className="flex flex-col justify-start items-center max-w-[820px] mx-auto mb-8 md:mb-10 lg:mb-12"
 					>
 						{/* Badge */}
 						<div
@@ -78,12 +79,10 @@ export function ProcessBlock({ block }: ProcessBlockProps) {
 							style={{ transitionDelay: "100ms" }}
 						>
 							<div>
-								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl md:text-5xl lg:text-[52px] font-medium leading-[44px] md:leading-[56px] lg:leading-[60px] text-center">
-									{block.heading}
-								</h2>
+								<SectionHeading>{block.heading}</SectionHeading>
 							</div>
 							<div>
-								<div className="text-brand-testimonial-tagline mb-0 text-base leading-6 text-center">
+								<div className="max-w-[503px] text-brand-testimonial-tagline mb-0 text-base leading-6 text-center">
 									{block.subtitle}
 								</div>
 							</div>

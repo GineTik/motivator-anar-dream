@@ -1,9 +1,9 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { MeditationTimer } from "./meditation-timer";
+import { LocaleProvider } from "@/shared/lib/i18n/use-locale";
 
-vi.mock("next/navigation", () => ({ useParams: () => ({ locale: "ru" }) }));
+import { MeditationTimer } from "./meditation-timer";
 
 interface FakeSource {
 	buffer: string | null;
@@ -91,7 +91,9 @@ describe("MeditationTimer", () => {
 		audio.currentTime = 0;
 		audio.sources = [];
 		audio.volumes = [];
-		render(<MeditationTimer />);
+		render(<MeditationTimer />, {
+			wrapper: ({ children }) => <LocaleProvider locale="ru">{children}</LocaleProvider>,
+		});
 	});
 
 	afterEach(() => {

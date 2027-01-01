@@ -69,7 +69,7 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 
 	return (
 		<header className={cn("z-10 absolute w-full", fontClassName)}>
-			<HeaderBar logo={data.logo}>
+			<HeaderBar logo={data.logo} logoText={data.logoText}>
 				<button
 					type="button"
 					aria-haspopup="dialog"
@@ -100,7 +100,11 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 				)}
 			>
 				<div className="min-h-full flex flex-col">
-					<HeaderBar logo={data.logo} onLogoClick={closeIfStaying}>
+					<HeaderBar
+						logo={data.logo}
+						logoText={data.logoText}
+						onLogoClick={closeIfStaying}
+					>
 						<button
 							type="button"
 							className={menuButtonClassName}
@@ -183,18 +187,19 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 
 interface HeaderBarProps {
 	logo: Header["logo"];
+	logoText: Header["logoText"];
 	onLogoClick?: MouseEventHandler<HTMLAnchorElement>;
 	children: ReactNode;
 }
 
 /** Drawn on the page and again in the open menu, at the same place. */
-function HeaderBar({ logo, onLogoClick, children }: HeaderBarProps) {
+function HeaderBar({ logo, logoText, onLogoClick, children }: HeaderBarProps) {
 	return (
 		<div
 			data-site-bar
 			className="mx-auto w-full max-w-[1240px] py-5 md:py-8 px-4 sm:px-5 flex items-center justify-between gap-3 sm:gap-6"
 		>
-			<SiteLogo logo={logo} hasName onClick={onLogoClick} />
+			<SiteLogo logo={logo} text={logoText} hasTextBesideLogo onClick={onLogoClick} />
 			<div className="flex items-center min-[360px]:gap-3 sm:gap-6">
 				<LanguageSelect />
 				{children}

@@ -1,17 +1,22 @@
 "use client";
 
+import { Sunrise } from "lucide-react";
+
 import type { HeroBlock as HeroBlockType } from "@/payload-types";
 import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
 import { useScrollAnimation, fadeInUp } from "../lib/use-scroll-animation";
 import { resolveHref } from "../lib/resolve-href";
 import styles from "./hero-block.module.css";
+import { SectionHeading } from "./section-heading";
 
 interface HeroBlockProps {
 	block: HeroBlockType;
+	/** At the top of the page its title is the title of the page; lower it is a section like the others. */
+	isFirst: boolean;
 }
 
-export function HeroBlock({ block }: HeroBlockProps) {
+export function HeroBlock({ block, isFirst }: HeroBlockProps) {
 	const badgeIconUrl =
 		typeof block.badge?.icon === "object" && block.badge.icon?.url
 			? block.badge.icon.url
@@ -46,7 +51,7 @@ export function HeroBlock({ block }: HeroBlockProps) {
 														className={styles.sectionBadgeIcon}
 													/>
 												) : (
-													<div className={styles.iconFallback}>!</div>
+													<Sunrise aria-hidden className="size-5 text-brand-purple" />
 												)}
 											</div>
 											<div className={styles.sectionBadgeOutline}></div>
@@ -66,7 +71,11 @@ export function HeroBlock({ block }: HeroBlockProps) {
 									style={{ transitionDelay: "100ms" }}
 								>
 									<div className={styles.heroHeadingWrap}>
-										<h1 className={styles.h1}>{block.heading}</h1>
+										{isFirst ? (
+											<h1 className={styles.h1}>{block.heading}</h1>
+										) : (
+											<SectionHeading className="min-[992px]:text-left">{block.heading}</SectionHeading>
+										)}
 									</div>
 								</div>
 								<div

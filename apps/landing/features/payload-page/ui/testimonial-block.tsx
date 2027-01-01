@@ -5,6 +5,7 @@ import { Heart } from "lucide-react";
 import type { TestimonialBlock as TestimonialBlockType } from "@/payload-types";
 import { useEffect, useRef, useState } from "react";
 import { useScrollAnimation, fadeClass } from "../lib/use-scroll-animation";
+import { SectionHeading } from "./section-heading";
 
 interface TestimonialBlockProps {
 	block: TestimonialBlockType;
@@ -91,9 +92,7 @@ export function TestimonialBlock({ block }: TestimonialBlockProps) {
 							style={{ transitionDelay: "100ms" }}
 						>
 							<div>
-								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[52px] font-medium leading-[60px] text-center max-md:text-5xl max-md:leading-[56px] max-sm:text-4xl max-sm:leading-[44px]">
-									{block.heading}
-								</h2>
+								<SectionHeading>{block.heading}</SectionHeading>
 							</div>
 							<div>
 								<div className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">
