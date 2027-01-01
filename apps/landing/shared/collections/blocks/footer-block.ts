@@ -10,14 +10,29 @@ export const FooterBlock: Block = {
 	},
 	fields: [
 		{
+			name: "variant",
+			type: "select",
+			label: "Вигляд футера",
+			required: true,
+			defaultValue: "sky",
+			options: [
+				{ label: "Небо (новий)", value: "sky" },
+				{ label: "Класичний (старий)", value: "classic" },
+			],
+			admin: {
+				description:
+					"Тексти й посилання спільні для обох, тож перемикати можна будь-коли",
+			},
+		},
+		{
 			name: "logo",
 			type: "upload",
 			label: "Логотип",
 			relationTo: "media",
 			required: false,
 			admin: {
-				description:
-					"Логотип у нижній частині сайту (рекомендується світла версія)",
+				description: "Показується лише у класичному футері",
+				condition: (_, block) => block?.variant === "classic",
 			},
 		},
 		{
@@ -29,7 +44,7 @@ export const FooterBlock: Block = {
 			admin: {
 				initCollapsed: true,
 				description:
-					"Колонки з посиланнями в нижній частині сайту",
+					"Посилання в нижній частині сайту. Назву групи видно лише у класичному футері",
 			},
 			defaultValue: [
 				{
@@ -93,7 +108,7 @@ export const FooterBlock: Block = {
 		{
 			name: "newsletter",
 			type: "group",
-			label: "Розсилка",
+			label: "Запрошення",
 			fields: [
 				{
 					name: "heading",
@@ -129,6 +144,7 @@ export const FooterBlock: Block = {
 			label: "Авторське право",
 			required: false,
 			localized: true,
+			admin: { description: "Без «©» і року: сайт додає їх сам" },
 			defaultValue: "All rights reserved, Anara Dreams",
 		},
 		{
@@ -148,6 +164,10 @@ export const FooterBlock: Block = {
 					label: "Іконка",
 					relationTo: "media",
 					required: false,
+					admin: {
+						description:
+							"У футері «Небо» іконки Instagram, Facebook і TikTok сайт малює сам",
+					},
 				},
 				{
 					name: "href",

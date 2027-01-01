@@ -687,11 +687,15 @@ export interface BlogBlock {
  */
 export interface FooterBlock {
   /**
-   * Логотип у нижній частині сайту (рекомендується світла версія)
+   * Тексти й посилання спільні для обох, тож перемикати можна будь-коли
+   */
+  variant: 'sky' | 'classic';
+  /**
+   * Показується лише у класичному футері
    */
   logo?: (number | null) | Media;
   /**
-   * Колонки з посиланнями в нижній частині сайту
+   * Посилання в нижній частині сайту. Назву групи видно лише у класичному футері
    */
   menuGroups?:
     | {
@@ -718,12 +722,18 @@ export interface FooterBlock {
      */
     url?: string | null;
   };
+  /**
+   * Без «©» і року: сайт додає їх сам
+   */
   copyright?: string | null;
   /**
    * Посилання на соціальні мережі (іконки внизу сторінки)
    */
   socialLinks?:
     | {
+        /**
+         * У футері «Небо» іконки Instagram, Facebook і TikTok сайт малює сам
+         */
         icon?: (number | null) | Media;
         href: string;
         /**
@@ -1506,6 +1516,7 @@ export interface BlogBlockSelect<T extends boolean = true> {
  * via the `definition` "FooterBlock_select".
  */
 export interface FooterBlockSelect<T extends boolean = true> {
+  variant?: T;
   logo?: T;
   menuGroups?:
     | T
