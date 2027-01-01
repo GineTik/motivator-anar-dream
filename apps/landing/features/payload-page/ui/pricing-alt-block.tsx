@@ -7,13 +7,20 @@ import {
 	useStaggerAnimation,
 	fadeClass,
 } from "../lib/use-scroll-animation";
+import { useLocale } from "@/shared/lib/i18n/use-locale";
 import { Button } from "@/shared/ui/button";
+
+const TEXTS = {
+	en: { monthly: "Monthly", yearly: "Yearly" },
+	ru: { monthly: "В месяц", yearly: "В год" },
+};
 
 interface PricingAltBlockProps {
 	block: PricingAltBlockType;
 }
 
 export function PricingAltBlock({ block }: PricingAltBlockProps) {
+	const texts = TEXTS[useLocale()];
 	const [isYearly, setIsYearly] = useState(false);
 
 	const badgeIconUrl =
@@ -107,7 +114,7 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 											!isYearly ? "text-white" : "text-brand-primary"
 										}`}
 									>
-										Monthly
+										{texts.monthly}
 									</span>
 								</button>
 								<button
@@ -121,7 +128,7 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 											isYearly ? "text-white" : "text-brand-primary"
 										}`}
 									>
-										Yearly
+										{texts.yearly}
 									</span>
 									{block.discountLabel && (
 										<span

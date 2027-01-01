@@ -122,9 +122,9 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 						</button>
 					</HeaderBar>
 
-					{/* The bottom padding is as tall as the bar above, so the content sits in the middle of the screen */}
-					<nav className="my-auto mx-auto w-full max-w-[1240px] px-4 sm:px-5 pb-20 md:pb-[104px] flex flex-col lg:grid lg:grid-cols-[1fr_auto] lg:grid-rows-[1fr_auto] gap-x-10 gap-y-6">
-						<ul className="list-none m-0 p-0 lg:pt-6 flex flex-col gap-2 lg:gap-3.5">
+					{/* Phones: the content fills the whole screen. Wider: two columns in the middle, the bottom padding is as tall as the bar above. */}
+					<nav className="max-sm:flex-1 sm:my-auto mx-auto w-full max-w-[1240px] px-4 sm:px-5 pt-2 sm:pt-0 pb-5 sm:[@media(min-height:700px)]:pb-[104px] flex flex-col sm:grid sm:grid-cols-[1fr_auto] sm:grid-rows-[1fr_auto] gap-x-6 lg:gap-x-10 gap-y-6">
+						<ul className="list-none m-0 p-0 lg:pt-6 flex flex-col gap-[clamp(0px,1svh,8px)] lg:gap-3.5">
 							{navLinks
 								.filter(({ url }) => !DOOR_URLS.includes(resolveHref(url)))
 								.map(({ id, label, url }, index) => (
@@ -136,7 +136,7 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 										<SmartLink
 											href={resolveHref(url)}
 											onClick={closeIfStaying}
-											className="inline-block lowercase first-letter:uppercase text-[42px] leading-12 lg:text-[64px] lg:leading-[72px] tracking-[-0.03em] text-inherit no-underline transition-[color,translate] duration-300 hover:text-brand-purple lg:hover:translate-x-2"
+											className="inline-block lowercase first-letter:uppercase text-[clamp(36px,6.4svh,54px)] sm:text-[clamp(36px,6svh,48px)] leading-[1.17] lg:text-[64px] lg:leading-[72px] tracking-[-0.03em] text-inherit no-underline transition-[color,translate] duration-300 hover:text-brand-purple lg:hover:translate-x-2"
 										>
 											{label}
 										</SmartLink>
@@ -144,14 +144,14 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 								))}
 						</ul>
 
-						<ul className="list-none m-0 p-0 lg:row-span-2 flex gap-3 lg:gap-5">
+						<ul className="list-none m-0 p-0 max-sm:flex-1 max-sm:min-h-[190px] sm:row-span-2 flex gap-3 lg:gap-5">
 							{navLinks
 								.filter(({ url }) => DOOR_URLS.includes(resolveHref(url)))
 								.map(({ id, label, url }, index) => (
 									<li
 										key={id}
 										style={{ "--order": index + 2 } as CSSProperties}
-										className={cn(styles.item, "flex-1 lg:flex-none lg:w-[300px]")}
+										className={cn(styles.item, "@container flex-1 sm:flex-none sm:w-[180px] md:w-[230px] lg:w-[300px]")}
 									>
 										<MenuDoor
 											label={label}
@@ -168,7 +168,7 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 								onClick={closeIfStaying}
 								className={cn(
 									buttonVariants({ variant: "solid" }),
-									"rounded-full max-[479px]:py-4 w-full lg:w-auto",
+									"rounded-full max-[479px]:py-4 w-full sm:w-auto",
 								)}
 							>
 								{data.ctaText}

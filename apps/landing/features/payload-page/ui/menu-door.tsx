@@ -6,7 +6,7 @@ import { SmartLink } from "@/shared/ui/smart-link";
 
 const CAPTIONS = {
 	en: { blog: "Five free lessons", timer: "Sit in silence" },
-	ru: { blog: "Пять бесплатных уроков", timer: "Посиди в тишине" },
+	ru: { blog: "Пять уроков", timer: "Посиди в тишине" },
 };
 
 interface MenuDoorProps {
@@ -25,8 +25,9 @@ export function MenuDoor({ label, url, onClick }: MenuDoorProps) {
 			onClick={onClick}
 			className={cn(
 				"group relative block overflow-hidden text-center text-white no-underline",
-				"h-[270px] sm:h-[360px] lg:h-[clamp(340px,calc(100svh-230px),500px)]",
-				"rounded-t-[86px] sm:rounded-t-[150px] rounded-b-[20px] outline-offset-4 focus-visible:outline-3 focus-visible:outline-brand-purple",
+				"h-full sm:h-[clamp(240px,calc(100svh-230px),360px)] md:h-[clamp(240px,calc(100svh-230px),440px)] lg:h-[clamp(340px,calc(100svh-230px),500px)]",
+				// Half of the card's width, so the top is a full arch at every size.
+				"rounded-t-[50cqw] rounded-b-[20px] outline-offset-4 focus-visible:outline-3 focus-visible:outline-brand-purple",
 				!isTimer && "bg-linear-to-b from-brand-primary to-[#4f37c4]",
 			)}
 		>
