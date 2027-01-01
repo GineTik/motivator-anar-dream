@@ -35,6 +35,16 @@ export const Header: GlobalConfig = {
 			},
 		},
 		{
+			name: "logoText",
+			type: "text",
+			label: "Текст біля логотипа",
+			defaultValue: "Anara Dreams",
+			admin: {
+				description:
+					"Назва сайту біля логотипа. Залиште порожнім, щоб показувати лише логотип. На телефоні та в стилі «Дефолт» текст видно, тільки якщо логотипа немає",
+			},
+		},
+		{
 			name: "navLinks",
 			type: "array",
 			label: "Посилання навігації",

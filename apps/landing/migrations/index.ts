@@ -20,6 +20,7 @@ import * as migration_20270101_144202_add_sky_hero_block from './20270101_144202
 import * as migration_20270101_163149_add_articles_and_seo from './20270101_163149_add_articles_and_seo';
 import * as migration_20270101_170433_add_footer_variant from './20270101_170433_add_footer_variant';
 import * as migration_20270101_171618_add_tab_symbol from './20270101_171618_add_tab_symbol';
+import * as migration_20270101_195236_add_header_logo_text from './20270101_195236_add_header_logo_text';
 
 export const migrations = [
   {
@@ -130,6 +131,11 @@ export const migrations = [
   {
     up: migration_20270101_171618_add_tab_symbol.up,
     down: migration_20270101_171618_add_tab_symbol.down,
-    name: '20270101_171618_add_tab_symbol'
+    name: '20270101_171618_add_tab_symbol',
+  },
+  {
+    up: migration_20270101_195236_add_header_logo_text.up,
+    down: migration_20270101_195236_add_header_logo_text.down,
+    name: '20270101_195236_add_header_logo_text'
   },
 ];

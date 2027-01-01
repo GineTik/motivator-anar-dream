@@ -46,7 +46,7 @@ export function SiteHeader({ data }: SiteHeaderProps) {
 			<div className="max-w-[1200px] w-full mx-auto">
 				<div className="bg-white rounded-2xl ring-4 ring-white/50 px-5 sm:px-8 md:px-10 py-4 sm:py-5 flex items-center justify-between">
 					{/* Left — Logo */}
-					<SiteLogo logo={data.logo} />
+					<SiteLogo logo={data.logo} text={data.logoText} />
 
 					{/* Center — Desktop Navigation */}
 					<nav className="hidden lg:flex">

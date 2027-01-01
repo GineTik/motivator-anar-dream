@@ -6,12 +6,13 @@ import { SmartLink } from "@/shared/ui/smart-link";
 
 interface SiteLogoProps {
 	logo: Header["logo"];
-	/** Shows the site's name beside the logo image on wide screens. */
-	hasName?: boolean;
+	text: Header["logoText"];
+	/** Shows the text beside the logo image on wide screens. */
+	hasTextBesideLogo?: boolean;
 	onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
-export function SiteLogo({ logo, hasName, onClick }: SiteLogoProps) {
+export function SiteLogo({ logo, text, hasTextBesideLogo, onClick }: SiteLogoProps) {
 	const logoUrl = typeof logo === "object" && logo?.url;
 
 	return (
@@ -29,7 +30,7 @@ export function SiteLogo({ logo, hasName, onClick }: SiteLogoProps) {
 					className="h-8 sm:h-9 w-auto"
 				/>
 			)}
-			{(!logoUrl || hasName) && (
+			{text && (!logoUrl || hasTextBesideLogo) && (
 				<span
 					className={cn(
 						"text-brand-primary tracking-[-0.02em]",
@@ -38,7 +39,7 @@ export function SiteLogo({ logo, hasName, onClick }: SiteLogoProps) {
 							: "text-lg min-[360px]:text-xl sm:text-2xl font-bold",
 					)}
 				>
-					Anara Dreams
+					{text}
 				</span>
 			)}
 		</SmartLink>
