@@ -4,6 +4,15 @@ import path from "path";
 
 const nextConfig: NextConfig = {
     outputFileTracingRoot: path.resolve(__dirname, "../.."),
+    // The English pages live in [locale] like the others, but their addresses have no prefix.
+    redirects: async () => [
+        { source: "/en", destination: "/", permanent: true },
+        { source: "/en/:path*", destination: "/:path*", permanent: true },
+    ],
+    rewrites: async () => [
+        { source: "/", destination: "/en" },
+        { source: "/:page(blog|timer)", destination: "/en/:page" },
+    ],
 };
 
 export default withPayload(nextConfig);

@@ -2,23 +2,27 @@
 
 import { useState } from "react";
 
+import { useLocale } from "@/shared/lib/i18n/use-locale";
 import { cn } from "@/shared/lib/utils";
 import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
-import { LESSONS } from "../model/lessons";
+import { LESSONS, lessonUrl } from "../model/lessons";
+
+const DAY = { en: "Day", ru: "День" };
 
 /** Wide screens open one door at a time; smaller ones swipe through open doors. */
 export function LessonDoors() {
+	const locale = useLocale();
 	const [openIndex, setOpenIndex] = useState(0);
 
 	return (
 		<ol className="list-none mt-9 sm:mt-11 mb-0 -mx-4 sm:-mx-5 px-4 sm:px-5 xl:mx-0 xl:px-0 flex gap-3 xl:gap-[15px] overflow-x-auto xl:overflow-visible snap-x snap-mandatory scroll-px-4 sm:scroll-px-5 [scrollbar-width:none]">
-			{LESSONS.map(({ title, text, linkText, url, doorClass }, index) => {
+			{LESSONS.map(({ slug, doorClass, [locale]: { title, text, linkText } }, index) => {
 				const isOpen = index === openIndex;
 
 				return (
 					<li
-						key={url}
+						key={slug}
 						style={{ animationDelay: `${index * 90}ms` }}
 						className={cn(
 							"animate-rise motion-reduce:animate-none shrink-0 snap-start w-[300px] sm:w-[360px] xl:shrink xl:min-w-0 xl:transition-[width] xl:duration-500 xl:ease-out motion-reduce:transition-none",
@@ -26,7 +30,7 @@ export function LessonDoors() {
 						)}
 					>
 						<SmartLink
-							href={url}
+							href={lessonUrl(locale, slug)}
 							onMouseEnter={() => setOpenIndex(index)}
 							onFocus={() => setOpenIndex(index)}
 							className={cn(
@@ -52,7 +56,9 @@ export function LessonDoors() {
 									!isOpen && "xl:hidden",
 								)}
 							>
-								<div>День {index + 1}</div>
+								<div>
+									{DAY[locale]} {index + 1}
+								</div>
 								<h2 className="mt-0.5 mb-2 text-[32px] leading-9 xl:text-[40px] xl:leading-[44px] font-medium tracking-[-0.03em] text-balance">
 									{title}
 								</h2>
@@ -71,7 +77,9 @@ export function LessonDoors() {
 							</div>
 							{!isOpen && (
 								<div className="hidden xl:block absolute left-5 right-3 bottom-9 transition-opacity duration-300 delay-200 starting:opacity-0">
-									<div>День {index + 1}</div>
+									<div>
+									{DAY[locale]} {index + 1}
+								</div>
 									<div className="mt-1 text-[23px] leading-[27px] font-medium tracking-[-0.02em]">
 										{title}
 									</div>

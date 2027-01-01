@@ -1,10 +1,13 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect } from "react";
 
 /** How long the rising words of the new page wait for its picture. */
 const WORDS_DELAY_MS = 420;
+
+/** Outside the component: another language brings a new layout, and a new component with it. */
+let showNewPage = () => {};
 
 const holdWords = () => {
 	for (const animation of document.getAnimations()) {
@@ -24,9 +27,8 @@ const findHeaderBar = () =>
 export function PageTransition() {
 	const router = useRouter();
 	const pathname = usePathname();
-	const showNewPage = useRef<() => void>(undefined);
 
-	useLayoutEffect(() => showNewPage.current?.(), [pathname]);
+	useLayoutEffect(() => showNewPage(), [pathname]);
 
 	useEffect(() => {
 		const onClick = (event: MouseEvent) => {
@@ -45,7 +47,7 @@ export function PageTransition() {
 					new Promise<void>((resolve) => {
 						// Only the old header is a layer of its own; Safari does not draw the new one
 						headerBar?.style.removeProperty("view-transition-name");
-						showNewPage.current = resolve;
+						showNewPage = resolve;
 						router.push(link.pathname + link.search + link.hash);
 					}),
 			);

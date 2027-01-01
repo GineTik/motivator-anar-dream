@@ -38,7 +38,7 @@ export function FooterBlock({ block }: FooterBlockProps) {
 					>
 						{/* Logo */}
 						<div className="w-full sm:w-auto flex max-sm:justify-center">
-							<a href="/" className="inline-block">
+							<SmartLink href="/" className="inline-block">
 								{logoUrl ? (
 									<img
 										src={logoUrl}
@@ -51,7 +51,7 @@ export function FooterBlock({ block }: FooterBlockProps) {
 										Anara Dreams
 									</span>
 								)}
-							</a>
+							</SmartLink>
 						</div>
 
 						{/* Menu Groups — accordion on mobile, flex columns on sm+ */}

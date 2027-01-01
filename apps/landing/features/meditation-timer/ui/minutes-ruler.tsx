@@ -1,8 +1,11 @@
+import { useLocale } from "@/shared/lib/i18n/use-locale";
 import { cn } from "@/shared/lib/utils";
 import { minuteForm } from "../lib/minutes-in-words";
 import { MAX_MINUTES, MIN_MINUTES } from "../model/use-meditation-timer";
 
 const TICKS = Array.from({ length: MAX_MINUTES + 1 }, (_, minute) => minute);
+
+const SLIDER_LABELS = { en: "Minutes", ru: "Минуты" };
 
 const LABEL = "absolute top-12 text-base leading-6 tabular-nums transition-opacity duration-300";
 
@@ -26,6 +29,7 @@ export function MinutesRuler({
 	onSelect,
 	hasLabels = true,
 }: MinutesRulerProps) {
+	const locale = useLocale();
 	const isMarkerAtChoice = !isRunning && minutesLeft === minutes;
 
 	return (
@@ -34,8 +38,8 @@ export function MinutesRuler({
 				// The native thumb is 24px wide, so the input overhangs by half of it to line up.
 				<input
 					type="range"
-					aria-label="Минуты"
-					aria-valuetext={`${minutes} ${minuteForm(minutes)}`}
+					aria-label={SLIDER_LABELS[locale]}
+					aria-valuetext={`${minutes} ${minuteForm(minutes, locale)}`}
 					min={MIN_MINUTES}
 					max={MAX_MINUTES}
 					value={minutes}

@@ -1,7 +1,13 @@
 import type { MouseEventHandler } from "react";
 
+import { useLocale } from "@/shared/lib/i18n/use-locale";
 import { cn } from "@/shared/lib/utils";
 import { SmartLink } from "@/shared/ui/smart-link";
+
+const CAPTIONS = {
+	en: { blog: "Five free lessons", timer: "Sit in silence" },
+	ru: { blog: "Пять бесплатных уроков", timer: "Посиди в тишине" },
+};
 
 interface MenuDoorProps {
 	label: string;
@@ -11,6 +17,7 @@ interface MenuDoorProps {
 
 export function MenuDoor({ label, url, onClick }: MenuDoorProps) {
 	const isTimer = url === "/timer";
+	const captions = CAPTIONS[useLocale()];
 
 	return (
 		<SmartLink
@@ -41,7 +48,7 @@ export function MenuDoor({ label, url, onClick }: MenuDoorProps) {
 					{label}
 				</span>
 				<span className="block mt-1 text-sm sm:text-base font-normal opacity-90">
-					{isTimer ? "Sit in silence" : "Five free lessons"}
+					{isTimer ? captions.timer : captions.blog}
 				</span>
 			</span>
 		</SmartLink>

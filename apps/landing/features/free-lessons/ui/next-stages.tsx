@@ -1,28 +1,42 @@
+import type { Locale } from "@/shared/lib/i18n/locales";
 import { cn } from "@/shared/lib/utils";
 import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
-import { BOOK_URL } from "../model/lessons";
+import { bookUrl } from "../model/lessons";
 
 const STAGES = Array.from({ length: 10 }, (_, index) => index + 1);
 
+const TEXTS = {
+	en: {
+		heading: ["Nine more stages", "lie ahead"],
+		text: "These five days are only the first stage of “Truth”. After it you can stay with what you have already seen, or go further: nine more stages, four steps each. They are paid.",
+		link: "About the book “Truth”",
+	},
+	ru: {
+		heading: ["Впереди ещё", "девять этапов"],
+		text: "Эти пять дней — только первый этап «Истины». После него можно остановиться на том, что уже увидено, или идти дальше: ещё девять этапов по четыре шага. Они платные.",
+		link: "О книге «Истина»",
+	},
+};
+
 /** The free days are the first stage of the book; the other nine wait behind closed doors. */
-export function NextStages() {
+export function NextStages({ locale }: { locale: Locale }) {
+	const { heading, text, link } = TEXTS[locale];
+
 	return (
 		<section className="animate-reveal">
 			<div className="grid md:grid-cols-2 gap-4 md:gap-10 lg:gap-20">
 				<h2 className="m-0 text-4xl leading-[39px] lg:text-[52px] lg:leading-[55px] font-medium tracking-[-0.03em]">
-					Впереди ещё
+					{heading[0]}
 					<br />
-					девять этапов
+					{heading[1]}
 				</h2>
 				<div>
 					<p className="mt-0 mb-6 text-brand-primary-alpha text-pretty">
-						Эти пять дней — только первый этап «Истины». После него можно
-						остановиться на том, что уже увидено, или идти дальше: ещё девять
-						этапов по четыре шага. Они платные.
+						{text}
 					</p>
-					<SmartLink href={BOOK_URL} className={buttonVariants({ className: "text-lg" })}>
-						О книге «Истина»
+					<SmartLink href={bookUrl(locale)} className={buttonVariants({ className: "text-lg" })}>
+						{link}
 					</SmartLink>
 				</div>
 			</div>
