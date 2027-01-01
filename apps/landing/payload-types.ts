@@ -363,6 +363,10 @@ export interface ProcessBlock {
   tabs?:
     | {
         /**
+         * Показується, коли не завантажено свою іконку
+         */
+        symbol?: ('anxiety' | 'feelings' | 'thoughts' | 'tension' | 'zest' | 'clarity') | null;
+        /**
          * Невелика іконка (рекомендовано 16×16)
          */
         icon?: (number | null) | Media;
@@ -1264,6 +1268,7 @@ export interface ProcessBlockSelect<T extends boolean = true> {
   tabs?:
     | T
     | {
+        symbol?: T;
         icon?: T;
         iconActive?: T;
         title?: T;

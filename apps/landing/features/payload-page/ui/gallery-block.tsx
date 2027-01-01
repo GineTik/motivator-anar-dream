@@ -1,7 +1,11 @@
 "use client";
 
+import { Sunrise } from "lucide-react";
+
 import type { GalleryBlock as GalleryBlockType } from "@/payload-types";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { cn } from "@/shared/lib/utils";
 import { useScrollAnimation, fadeClass } from "../lib/use-scroll-animation";
 
 interface GalleryBlockProps {
@@ -11,6 +15,8 @@ interface GalleryBlockProps {
 interface GalleryImage {
 	url: string;
 	alt: string;
+	width: number;
+	height: number;
 }
 
 export function GalleryBlock({ block }: GalleryBlockProps) {
@@ -31,11 +37,15 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 
 	const images: GalleryImage[] = (block.images || [])
 		.map((item) => {
-			const url =
-				typeof item.image === "object" && item.image?.url
-					? item.image.url
-					: null;
-			return url ? { url, alt: item.alt || "Gallery image" } : null;
+			if (typeof item.image !== "object" || !item.image?.url) return null;
+
+			const { url, width, height } = item.image;
+			return {
+				url,
+				alt: item.alt || "Gallery image",
+				width: width ?? 1200,
+				height: height ?? 1080,
+			};
 		})
 		.filter((img): img is GalleryImage => img !== null);
 
@@ -62,11 +72,13 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 	}, [images.length]);
 
 	const FALLBACK_BG =
-		"https://cdn.prod.website-files.com/6828ea881872740b3f4a766c/682f0e4c4ee9e7987f606b8a_Process%2002%20Bg.avif";
+		"/backgrounds/clouds.avif";
 
 	const fallbackImages: GalleryImage[] = Array.from({ length: 6 }, (_, i) => ({
 		url: "",
 		alt: `Visual representation ${i + 1}`,
+		width: 0,
+		height: 0,
 	}));
 
 	const displayImages = images.length > 0 ? images : fallbackImages;
@@ -141,9 +153,7 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 												className="relative z-[2] w-auto h-auto drop-shadow-[0_4.53px_7px_rgba(97,83,238,0.31)]"
 											/>
 										) : (
-											<div className="text-xl font-bold text-brand-purple">
-												✦
-											</div>
+											<Sunrise aria-hidden className="size-4 text-brand-purple" />
 										)}
 									</div>
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
@@ -206,10 +216,12 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 												</div>
 											</div>
 										) : (
-											<img
+											<Image
 												src={image.url}
 												alt={image.alt}
-												loading="lazy"
+												width={image.width}
+												height={image.height}
+												sizes="(min-width: 1024px) 348px, (min-width: 640px) 50vw, 100vw"
 												className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
 											/>
 										)}
@@ -345,12 +357,14 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 							${lightboxVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"}
 						`}
 						style={{ transitionDelay: "50ms" }}
-						onClick={(e) => e.stopPropagation()}
 					>
 						{/* Previous image peek — mostly off-screen */}
 						<div
 							className="absolute left-0 top-1/2 -translate-y-1/2 w-[18%] max-sm:w-[14%] -translate-x-[75%] cursor-pointer rounded-xl overflow-hidden transition-all duration-500 hover:brightness-75"
-							onClick={goPrev}
+							onClick={(e) => {
+								e.stopPropagation();
+								goPrev();
+							}}
 						>
 							<div className="relative">
 								{isFallback ? (
@@ -363,9 +377,13 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 										</div>
 									</div>
 								) : (
-									<img
+									<Image
 										src={displayImages[prevIndex].url}
 										alt={displayImages[prevIndex].alt}
+										width={displayImages[prevIndex].width}
+										height={displayImages[prevIndex].height}
+										sizes="(min-width: 640px) 65vw, 80vw"
+										loading="eager"
 										className="w-full h-[70vh] object-cover"
 									/>
 								)}
@@ -374,7 +392,13 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 						</div>
 
 						{/* Active image — centered */}
-						<div className="w-[65%] max-sm:w-[80%] mx-auto rounded-2xl overflow-hidden shadow-2xl transition-all duration-500">
+						<div
+							className={cn(
+								"mx-auto rounded-2xl overflow-hidden shadow-[0_30px_90px_-10px_rgba(6,0,32,0.7)]",
+								isFallback ? "w-[65%] max-sm:w-[80%]" : "w-fit",
+							)}
+							onClick={(e) => e.stopPropagation()}
+						>
 							{isFallback ? (
 								<div
 									className="w-full h-[70vh] bg-cover bg-center flex items-center justify-center"
@@ -385,10 +409,15 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 									</div>
 								</div>
 							) : (
-								<img
+								<Image
+									key={activeIndex}
 									src={displayImages[activeIndex].url}
 									alt={displayImages[activeIndex].alt}
-									className="w-full h-[70vh] object-contain"
+									width={displayImages[activeIndex].width}
+									height={displayImages[activeIndex].height}
+									sizes="(min-width: 640px) 65vw, 80vw"
+									loading="eager"
+									className="block w-auto h-auto max-w-[80vw] sm:max-w-[65vw] max-h-[75svh]"
 								/>
 							)}
 						</div>
@@ -396,7 +425,10 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 						{/* Next image peek — mostly off-screen */}
 						<div
 							className="absolute right-0 top-1/2 -translate-y-1/2 w-[18%] max-sm:w-[14%] translate-x-[75%] cursor-pointer rounded-xl overflow-hidden transition-all duration-500 hover:brightness-75"
-							onClick={goNext}
+							onClick={(e) => {
+								e.stopPropagation();
+								goNext();
+							}}
 						>
 							<div className="relative">
 								{isFallback ? (
@@ -409,9 +441,13 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 										</div>
 									</div>
 								) : (
-									<img
+									<Image
 										src={displayImages[nextIndex].url}
 										alt={displayImages[nextIndex].alt}
+										width={displayImages[nextIndex].width}
+										height={displayImages[nextIndex].height}
+										sizes="(min-width: 640px) 65vw, 80vw"
+										loading="eager"
 										className="w-full h-[70vh] object-cover"
 									/>
 								)}

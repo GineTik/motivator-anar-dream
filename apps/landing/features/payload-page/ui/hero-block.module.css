@@ -1,6 +1,6 @@
 /* Hero Section Styles */
 .hero {
-    background-image: url("https://cdn.prod.website-files.com/6828ea881872740b3f4a766c/682f029607a5c49fc7bea352_Hero%2001%20Bg.avif");
+    background-image: url("/backgrounds/hero.avif");
     background-position: 50%;
     background-repeat: no-repeat;
     background-size: cover;

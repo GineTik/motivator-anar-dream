@@ -5,14 +5,13 @@ import { type ComponentProps, forwardRef } from "react";
 
 import { localizeHref } from "@/shared/lib/i18n/locales";
 import { useLocale } from "@/shared/lib/i18n/use-locale";
+import { isPartnerHref, localizePartnerHref } from "@/shared/lib/partner-href";
 import { isExternalHref } from "@/shared/lib/utils";
 
 type SmartLinkProps = ComponentProps<"a"> & {
 	href: string;
 	openInNewTab?: boolean;
 };
-
-const PARTNER = /^https:\/\/(www\.)?omnethea\.com(\/|$)/;
 
 /** Inside the site it keeps the visitor in their language. */
 export const SmartLink = forwardRef<HTMLAnchorElement, SmartLinkProps>(
@@ -28,10 +27,10 @@ export const SmartLink = forwardRef<HTMLAnchorElement, SmartLinkProps>(
 			return (
 				<a
 					ref={ref}
-					href={href}
+					href={localizePartnerHref(href, locale)}
 					{...targetProps}
 					// Google asks to mark the links of an affiliate site to its partner.
-					rel={PARTNER.test(href) ? "sponsored noopener" : targetProps.rel}
+					rel={isPartnerHref(href) ? "sponsored noopener" : targetProps.rel}
 					{...rest}
 				>
 					{children}

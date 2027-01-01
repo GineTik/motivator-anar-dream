@@ -4,6 +4,10 @@ import path from "path";
 
 const nextConfig: NextConfig = {
     outputFileTracingRoot: path.resolve(__dirname, "../.."),
+    images: {
+        formats: ["image/avif", "image/webp"],
+        minimumCacheTTL: 60 * 60 * 24 * 30,
+    },
     // The English pages live in [locale] like the others, but their addresses have no prefix.
     redirects: async () => [
         { source: "/en", destination: "/", permanent: true },

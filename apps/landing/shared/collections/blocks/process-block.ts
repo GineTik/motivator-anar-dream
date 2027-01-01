@@ -90,6 +90,22 @@ export const ProcessBlock: Block = {
             ],
             fields: [
                 {
+                    name: "symbol",
+                    type: "select",
+                    label: "Намальована іконка",
+                    options: [
+                        { label: "Тривога", value: "anxiety" },
+                        { label: "Почуття", value: "feelings" },
+                        { label: "Думки", value: "thoughts" },
+                        { label: "Напруга в тілі", value: "tension" },
+                        { label: "Смак життя", value: "zest" },
+                        { label: "Ясність", value: "clarity" },
+                    ],
+                    admin: {
+                        description: "Показується, коли не завантажено свою іконку",
+                    },
+                },
+                {
                     name: "icon",
                     type: "upload",
                     label: "Іконка вкладки",

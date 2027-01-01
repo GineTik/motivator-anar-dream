@@ -1,7 +1,7 @@
 "use client";
 
 import type { PricingBlock as PricingBlockType } from "@/payload-types";
-import { CircleCheck } from "lucide-react";
+import { CircleCheck, Tag } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/shared/ui/button";
 
@@ -161,7 +161,7 @@ export function PricingBlock({ block }: PricingBlockProps) {
 			className="relative py-[100px] bg-cover bg-center bg-no-repeat"
 			style={{
 				backgroundImage:
-					"url('https://cdn.prod.website-files.com/6828ea881872740b3f4a766c/682cd44f3a882ae331b4c263_Pricing%2001%20Bg.avif')",
+					"url('/backgrounds/pricing.avif')",
 			}}
 		>
 			<div className="relative z-[1] max-w-[1240px] mx-auto px-5">
@@ -182,9 +182,7 @@ export function PricingBlock({ block }: PricingBlockProps) {
 													className="relative z-[2] w-auto h-auto md:w-[15px] lg:w-auto drop-shadow-[0_4.53px_7px_rgba(97,83,238,0.31)]"
 												/>
 											) : (
-												<div className="text-xl font-bold text-brand-purple">
-													!
-												</div>
+												<Tag aria-hidden className="size-4 text-brand-purple" />
 											)}
 										</div>
 										<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>

@@ -1,7 +1,7 @@
 "use client";
 
 import type { PartnershipBlock as PartnershipBlockType } from "@/payload-types";
-import { CircleCheck } from "lucide-react";
+import { CircleCheck, Handshake } from "lucide-react";
 import { useScrollAnimation, fadeClass } from "../lib/use-scroll-animation";
 import { Button } from "@/shared/ui/button";
 
@@ -46,9 +46,7 @@ export function PartnershipBlock({ block }: PartnershipBlockProps) {
 												className="relative z-[2] w-auto h-auto drop-shadow-[0_4.53px_7px_rgba(97,83,238,0.31)] max-md:w-[15px] max-sm:w-auto"
 											/>
 										) : (
-											<div className="text-xl font-bold text-brand-purple">
-												&#10022;
-											</div>
+											<Handshake aria-hidden className="size-4 text-brand-purple" />
 										)}
 									</div>
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
