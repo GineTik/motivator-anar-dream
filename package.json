@@ -26,5 +26,10 @@
     ],
     "author": "",
     "license": "MIT",
-    "packageManager": "pnpm@10.17.1"
+    "packageManager": "pnpm@10.17.1",
+    "pnpm": {
+        "overrides": {
+            "@payloadcms/plugin-mcp>@modelcontextprotocol/sdk": "1.26.0"
+        }
+    }
 }

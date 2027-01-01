@@ -25,6 +25,7 @@
     "dependencies": {
         "@payloadcms/db-postgres": "^3.75.0",
         "@payloadcms/next": "^3.75.0",
+        "@payloadcms/plugin-mcp": "3.75.0",
         "@payloadcms/richtext-lexical": "^3.75.0",
         "@payloadcms/storage-s3": "^3.75.0",
         "@payloadcms/ui": "^3.75.0",
@@ -39,7 +40,8 @@
         "react": "^19.2.4",
         "react-dom": "^19.2.4",
         "sharp": "^0.34.5",
-        "tailwind-merge": "^3.4.0"
+        "tailwind-merge": "^3.4.0",
+        "zod": "^3.25.76"
     },
     "devDependencies": {
         "@payloadcms/graphql": "^3.75.0",
