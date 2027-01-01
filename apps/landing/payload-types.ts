@@ -686,9 +686,16 @@ export interface BlogBlock {
  * via the `definition` "FooterBlock".
  */
 export interface FooterBlock {
+  /**
+   * Тексти й посилання спільні для обох, тож перемикати можна будь-коли
+   */
+  variant: 'sky' | 'classic';
+  /**
+   * Показується лише у класичному футері
+   */
   logo?: (number | null) | Media;
   /**
-   * Посилання в нижній частині сайту. Назву групи чують лише читачі з екранним диктором
+   * Посилання в нижній частині сайту. Назву групи видно лише у класичному футері
    */
   menuGroups?:
     | {
@@ -725,7 +732,7 @@ export interface FooterBlock {
   socialLinks?:
     | {
         /**
-         * Для Instagram, Facebook і TikTok не потрібна: сайт малює їх сам
+         * У футері «Небо» іконки Instagram, Facebook і TikTok сайт малює сам
          */
         icon?: (number | null) | Media;
         href: string;
@@ -1509,6 +1516,7 @@ export interface BlogBlockSelect<T extends boolean = true> {
  * via the `definition` "FooterBlock_select".
  */
 export interface FooterBlockSelect<T extends boolean = true> {
+  variant?: T;
   logo?: T;
   menuGroups?:
     | T

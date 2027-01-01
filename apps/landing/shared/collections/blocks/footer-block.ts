@@ -10,13 +10,30 @@ export const FooterBlock: Block = {
 	},
 	fields: [
 		{
+			name: "variant",
+			type: "select",
+			label: "Вигляд футера",
+			required: true,
+			defaultValue: "sky",
+			options: [
+				{ label: "Небо (новий)", value: "sky" },
+				{ label: "Класичний (старий)", value: "classic" },
+			],
+			admin: {
+				description:
+					"Тексти й посилання спільні для обох, тож перемикати можна будь-коли",
+			},
+		},
+		{
 			name: "logo",
 			type: "upload",
 			label: "Логотип",
 			relationTo: "media",
 			required: false,
-			// The footer shows no logo any more; the column stays, so the old footer can come back.
-			admin: { hidden: true },
+			admin: {
+				description: "Показується лише у класичному футері",
+				condition: (_, block) => block?.variant === "classic",
+			},
 		},
 		{
 			name: "menuGroups",
@@ -27,7 +44,7 @@ export const FooterBlock: Block = {
 			admin: {
 				initCollapsed: true,
 				description:
-					"Посилання в нижній частині сайту. Назву групи чують лише читачі з екранним диктором",
+					"Посилання в нижній частині сайту. Назву групи видно лише у класичному футері",
 			},
 			defaultValue: [
 				{
@@ -91,7 +108,7 @@ export const FooterBlock: Block = {
 		{
 			name: "newsletter",
 			type: "group",
-			label: "Запрошення над хмарами",
+			label: "Запрошення",
 			fields: [
 				{
 					name: "heading",
@@ -149,7 +166,7 @@ export const FooterBlock: Block = {
 					required: false,
 					admin: {
 						description:
-							"Для Instagram, Facebook і TikTok не потрібна: сайт малює їх сам",
+							"У футері «Небо» іконки Instagram, Facebook і TikTok сайт малює сам",
 					},
 				},
 				{
