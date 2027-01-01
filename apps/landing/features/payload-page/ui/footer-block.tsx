@@ -1,200 +1,126 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import type { FooterBlock as FooterBlockType } from "@/payload-types";
-import { useScrollAnimation, fadeClass } from "../lib/use-scroll-animation";
-import { buttonVariants } from "@/shared/ui/button";
+import { localizeHref } from "@/shared/lib/i18n/locales";
+import { useLocale } from "@/shared/lib/i18n/use-locale";
 import { cn } from "@/shared/lib/utils";
+import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
+
 import { resolveHref } from "../lib/resolve-href";
+import { fadeClass, useScrollAnimation } from "../lib/use-scroll-animation";
+import styles from "./footer-block.module.css";
+import { findNetwork, SocialIcon } from "./social-icon";
 
 interface FooterBlockProps {
 	block: FooterBlockType;
 }
 
+const focusClassName =
+	"outline-offset-4 focus-visible:outline-2 focus-visible:outline-white";
+
 export function FooterBlock({ block }: FooterBlockProps) {
-	const logoUrl =
-		typeof block.logo === "object" && block.logo?.url
-			? block.logo.url
-			: null;
-
-	const menuGroups = block.menuGroups || [];
-	const socialLinks = block.socialLinks || [];
-
-	const { ref: topRef, isVisible: isTopVisible } =
-		useScrollAnimation<HTMLDivElement>();
-	const { ref: newsletterRef, isVisible: isNewsletterVisible } =
-		useScrollAnimation<HTMLDivElement>();
-	const { ref: bottomRef, isVisible: isBottomVisible } =
-		useScrollAnimation<HTMLDivElement>();
+	const { ref, isVisible } = useScrollAnimation<HTMLDivElement>();
+	const invitationHref = localizeHref(
+		resolveHref(block.newsletter.url),
+		useLocale(),
+	);
+	// The timer page does not invite to the timer
+	const isInviting = usePathname() !== invitationHref;
 
 	return (
-		<footer className="bg-gradient-to-b from-white from-60% to-brand-footer-gradient-to pt-16 sm:pt-[72px] lg:pt-20 xl:pt-[87px] pb-6 sm:pb-8 lg:pb-9 xl:pb-10">
-			<div className="relative z-[1] max-w-[1160px] mx-auto px-4 sm:px-5">
-				<div className="w-full">
-					{/* Top: Logo + Menu Groups */}
-					<div
-						ref={topRef}
-						className={`flex flex-wrap justify-between items-start gap-6 sm:gap-7 md:gap-8 ${fadeClass(isTopVisible)}`}
+		<footer
+			data-quiet={isInviting ? undefined : ""}
+			className={cn(
+				styles.footer,
+				"relative isolate flex flex-col overflow-hidden text-white antialiased",
+				isInviting ? "min-h-[860px] md:min-h-[800px]" : "min-h-[600px]",
+			)}
+		>
+			<img
+				src="/hero/clouds.webp"
+				alt=""
+				loading="lazy"
+				className={cn(styles.photo, "-z-10")}
+			/>
+			<div aria-hidden className={cn(styles.fade, "-z-10")} />
+			{isInviting && (
+				<div
+					ref={ref}
+					className={cn(
+						"px-4 pt-[140px] md:pt-[170px] pb-16 text-center text-brand-primary",
+						fadeClass(isVisible),
+					)}
+				>
+					<h2 className="m-0 text-[40px] leading-[43px] md:text-[64px] md:leading-[68px] font-medium tracking-[-0.03em] text-balance">
+						{block.newsletter.heading}
+					</h2>
+					<p className="mx-auto mt-3.5 mb-6 md:mb-7 max-w-[460px] text-xl leading-7 text-balance">
+						{block.newsletter.subtitle}
+					</p>
+					<SmartLink
+						href={resolveHref(block.newsletter.url)}
+						className={cn(
+							buttonVariants({ variant: "solid" }),
+							"h-[60px] px-[30px] rounded-full text-[19px] font-medium",
+						)}
 					>
-						{/* Logo */}
-						<div className="w-full sm:w-auto flex max-sm:justify-center">
-							<SmartLink href="/" className="inline-block">
-								{logoUrl ? (
-									<img
-										src={logoUrl}
-										loading="lazy"
-										alt=""
-										className="w-auto max-w-50"
-									/>
-								) : (
-									<span className="text-brand-primary text-xl font-semibold">
-										Anara Dreams
-									</span>
-								)}
-							</SmartLink>
-						</div>
-
-						{/* Menu Groups — accordion on mobile, flex columns on sm+ */}
-						<div className="w-full sm:w-auto flex-1 lg:pl-50 md:pl-15">
-							{/* Desktop: flex layout */}
-							<div className="hidden sm:flex gap-5 md:gap-8 justify-between">
-								{menuGroups.map((group, index) => (
-									<div key={index}>
-										<h5 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-xl leading-[30px] font-medium">
-											{group.title}
-										</h5>
-										<div className="flex flex-col gap-3.5 md:gap-4 mt-5 md:mt-6">
-											{(group.links || []).map(
-												(link, linkIndex) => (
-													<SmartLink
-														key={linkIndex}
-														href={resolveHref(
-															link?.url,
-														)}
-														className="text-brand-primary text-base font-normal leading-6 no-underline transition-colors duration-300 hover:text-brand-purple"
-													>
-														{link.label}
-													</SmartLink>
-												),
-											)}
-										</div>
-									</div>
-								))}
-							</div>
-							{/* Mobile: accordion */}
-							<div className="sm:hidden">
-								{menuGroups.map((group, index) => (
-									<details
-										key={index}
-										className="border-b border-brand-footer-border group"
-									>
-										<summary className="flex justify-between items-center py-3.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-											<span className="text-brand-primary tracking-[-0.02em] text-lg leading-7 font-medium">
-												{group.title}
-											</span>
-											<span className="text-brand-purple text-xl leading-none transition-transform duration-200 group-open:rotate-45">
-												+
-											</span>
-										</summary>
-										<div className="flex flex-col gap-3 pb-3.5">
-											{(group.links || []).map(
-												(link, linkIndex) => (
-													<SmartLink
-														key={linkIndex}
-														href={resolveHref(
-															link?.url,
-														)}
-														className="text-brand-primary text-base font-normal leading-6 no-underline transition-colors duration-300 hover:text-brand-purple"
-													>
-														{link.label}
-													</SmartLink>
-												),
-											)}
-										</div>
-									</details>
-								))}
-							</div>
-						</div>
-					</div>
-
-					{/* Center: Newsletter */}
-					<div
-						ref={newsletterRef}
-						className={`flex flex-col md:flex-row gap-5 sm:gap-6 md:gap-8 justify-between items-start md:items-center mt-8 sm:mt-10 md:mt-[60px] lg:mt-[100px] ${fadeClass(isNewsletterVisible)}`}
+						{block.newsletter.buttonText}
+					</SmartLink>
+				</div>
+			)}
+			<div className="mt-auto mx-auto w-full max-w-[1240px] px-4 sm:px-5 pb-7 md:pb-9">
+				{block.menuGroups?.map(({ id, title, links }) => (
+					<nav
+						key={id}
+						aria-label={title}
+						className="mx-auto mb-4 flex max-w-[300px] md:max-w-none flex-wrap justify-center gap-x-[26px] md:gap-x-11"
 					>
-						<div className="w-full md:w-[405px] max-w-full">
-							<div className="flex flex-col gap-2.5 sm:gap-3 md:gap-3.5 items-start">
-								<h4 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-2xl font-medium leading-8 max-md:text-[22px] max-md:leading-[30px] max-sm:text-xl max-sm:leading-7">
-									{block.newsletter?.heading}
-								</h4>
-								<div className="text-brand-primary-alpha text-base font-normal leading-6">
-									{block.newsletter?.subtitle}
-								</div>
-							</div>
-						</div>
-						<div className="w-full md:w-auto md:ml-auto">
+						{links?.map((link) => (
 							<SmartLink
-								href={resolveHref(block.newsletter?.url)}
+								key={link.id}
+								href={resolveHref(link.url)}
 								className={cn(
-									buttonVariants({ variant: "secondary" }),
-									"h-[50px] px-5 sm:px-[30px]",
+									focusClassName,
+									"py-2 text-xl md:text-[22px] leading-7 text-white no-underline underline-offset-[6px] decoration-1 hover:underline",
 								)}
 							>
-								{block.newsletter?.buttonText}
+								{link.label}
 							</SmartLink>
-						</div>
-					</div>
+						))}
+					</nav>
+				))}
+				<div className="mt-6 flex flex-col lg:flex-row items-center justify-between gap-[22px]">
+					<p className="m-0 max-w-[420px] lg:max-w-none text-base leading-6 text-center text-balance text-white/80">
+						&copy; {new Date().getFullYear()} {block.copyright}
+					</p>
+					<ul className="m-0 flex list-none gap-2.5 p-0">
+						{block.socialLinks?.map(({ id, href, label, icon }) => {
+							const network = findNetwork(href);
 
-					{/* Bottom: Copyright + Social */}
-					<div
-						ref={bottomRef}
-						className={`flex flex-col sm:flex-row flex-wrap justify-between items-center gap-4 sm:gap-6 md:gap-10 border-t border-brand-footer-border mt-10 sm:mt-12 md:mt-[52px] lg:mt-[95px] pt-6 sm:pt-[25px] ${fadeClass(isBottomVisible)}`}
-					>
-						<div className="w-full sm:w-auto max-md:mx-auto">
-							<div className="text-brand-primary text-base font-normal leading-6 max-sm:text-sm max-sm:leading-[22px] max-sm:text-center max-md:text-center">
-								&copy; {new Date().getFullYear()} -{" "}
-								{block.copyright}
-							</div>
-						</div>
-						{socialLinks.length > 0 && (
-							<div className="w-auto max-md:w-full max-md:flex max-md:justify-center">
-								<div className="flex gap-5 sm:gap-5 md:gap-6 justify-end">
-									{socialLinks.map((social, index) => {
-										const iconUrl =
-											typeof social.icon === "object" &&
-											social.icon?.url
-												? social.icon.url
-												: null;
-
-										return (
-											<a
-												key={index}
-												href={social.href}
-												target="_blank"
-												rel="noopener noreferrer"
-												aria-label={
-													social.label ||
-													"Social link"
-												}
-												className="w-5 sm:w-6 h-5 sm:h-6 transition-opacity duration-300 hover:opacity-70"
-											>
-												{iconUrl ? (
-													<img
-														src={iconUrl}
-														loading="lazy"
-														alt=""
-														className="w-full"
-													/>
-												) : (
-													<div className="w-full h-full bg-brand-primary rounded-full"></div>
-												)}
-											</a>
-										);
-									})}
-								</div>
-							</div>
-						)}
-					</div>
+							return (
+								<li key={id}>
+									<a
+										href={href.trim()}
+										target="_blank"
+										rel="noopener noreferrer"
+										aria-label={network?.name ?? label ?? href}
+										className={cn(
+											focusClassName,
+											"grid size-12 place-items-center rounded-full border-[1.5px] border-white/35 text-white transition-colors duration-300 hover:bg-white hover:text-brand-primary",
+										)}
+									>
+										{network && <SocialIcon>{network.drawing}</SocialIcon>}
+										{!network && typeof icon === "object" && icon?.url && (
+											<img src={icon.url} alt="" className="size-[22px]" />
+										)}
+									</a>
+								</li>
+							);
+						})}
+					</ul>
 				</div>
 			</div>
 		</footer>

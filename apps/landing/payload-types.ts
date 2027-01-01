@@ -686,12 +686,9 @@ export interface BlogBlock {
  * via the `definition` "FooterBlock".
  */
 export interface FooterBlock {
-  /**
-   * Логотип у нижній частині сайту (рекомендується світла версія)
-   */
   logo?: (number | null) | Media;
   /**
-   * Колонки з посиланнями в нижній частині сайту
+   * Посилання в нижній частині сайту. Назву групи чують лише читачі з екранним диктором
    */
   menuGroups?:
     | {
@@ -718,12 +715,18 @@ export interface FooterBlock {
      */
     url?: string | null;
   };
+  /**
+   * Без «©» і року: сайт додає їх сам
+   */
   copyright?: string | null;
   /**
    * Посилання на соціальні мережі (іконки внизу сторінки)
    */
   socialLinks?:
     | {
+        /**
+         * Для Instagram, Facebook і TikTok не потрібна: сайт малює їх сам
+         */
         icon?: (number | null) | Media;
         href: string;
         /**

@@ -15,10 +15,8 @@ export const FooterBlock: Block = {
 			label: "Логотип",
 			relationTo: "media",
 			required: false,
-			admin: {
-				description:
-					"Логотип у нижній частині сайту (рекомендується світла версія)",
-			},
+			// The footer shows no logo any more; the column stays, so the old footer can come back.
+			admin: { hidden: true },
 		},
 		{
 			name: "menuGroups",
@@ -29,7 +27,7 @@ export const FooterBlock: Block = {
 			admin: {
 				initCollapsed: true,
 				description:
-					"Колонки з посиланнями в нижній частині сайту",
+					"Посилання в нижній частині сайту. Назву групи чують лише читачі з екранним диктором",
 			},
 			defaultValue: [
 				{
@@ -93,7 +91,7 @@ export const FooterBlock: Block = {
 		{
 			name: "newsletter",
 			type: "group",
-			label: "Розсилка",
+			label: "Запрошення над хмарами",
 			fields: [
 				{
 					name: "heading",
@@ -129,6 +127,7 @@ export const FooterBlock: Block = {
 			label: "Авторське право",
 			required: false,
 			localized: true,
+			admin: { description: "Без «©» і року: сайт додає їх сам" },
 			defaultValue: "All rights reserved, Anara Dreams",
 		},
 		{
@@ -148,6 +147,10 @@ export const FooterBlock: Block = {
 					label: "Іконка",
 					relationTo: "media",
 					required: false,
+					admin: {
+						description:
+							"Для Instagram, Facebook і TikTok не потрібна: сайт малює їх сам",
+					},
 				},
 				{
 					name: "href",
