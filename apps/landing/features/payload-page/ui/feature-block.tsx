@@ -1,5 +1,7 @@
 "use client";
 
+import { Sparkles } from "lucide-react";
+
 import type { FeatureBlock as FeatureBlockType } from "@/payload-types";
 import { useEffect, useRef, useState } from "react";
 import { useScrollAnimation, fadeClass } from "../lib/use-scroll-animation";
@@ -49,7 +51,7 @@ export function FeatureBlock({ block }: FeatureBlockProps) {
 			className="relative py-[100px] bg-cover bg-center bg-no-repeat"
 			style={{
 				backgroundImage:
-					"url('https://cdn.prod.website-files.com/6828ea881872740b3f4a766c/6830d5b440b966d23f265b23_Features%20Bg.avif')",
+					"url('/backgrounds/features.avif')",
 			}}
 		>
 			<div className="relative z-[1] max-w-[1160px] mx-auto px-5">
@@ -74,9 +76,7 @@ export function FeatureBlock({ block }: FeatureBlockProps) {
 												className="relative z-[2] w-auto h-auto drop-shadow-[0_4.53px_7px_rgba(97,83,238,0.31)]"
 											/>
 										) : (
-											<div className="text-xl font-bold text-brand-purple">
-												✦
-											</div>
+											<Sparkles aria-hidden className="size-4 text-brand-purple" />
 										)}
 									</div>
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>

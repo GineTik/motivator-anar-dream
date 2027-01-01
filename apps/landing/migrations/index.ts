@@ -19,6 +19,7 @@ import * as migration_20270101_095910_add_mcp_api_keys from './20270101_095910_a
 import * as migration_20270101_144202_add_sky_hero_block from './20270101_144202_add_sky_hero_block';
 import * as migration_20270101_163149_add_articles_and_seo from './20270101_163149_add_articles_and_seo';
 import * as migration_20270101_170433_add_footer_variant from './20270101_170433_add_footer_variant';
+import * as migration_20270101_171618_add_tab_symbol from './20270101_171618_add_tab_symbol';
 
 export const migrations = [
   {
@@ -124,6 +125,11 @@ export const migrations = [
   {
     up: migration_20270101_170433_add_footer_variant.up,
     down: migration_20270101_170433_add_footer_variant.down,
-    name: '20270101_170433_add_footer_variant'
+    name: '20270101_170433_add_footer_variant',
+  },
+  {
+    up: migration_20270101_171618_add_tab_symbol.up,
+    down: migration_20270101_171618_add_tab_symbol.down,
+    name: '20270101_171618_add_tab_symbol'
   },
 ];

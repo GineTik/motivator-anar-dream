@@ -23,6 +23,15 @@ export const Media: CollectionConfig = {
     },
     upload: {
         staticDir: "media",
+        // Without it every picture wakes a server function on each visit.
+        // A new file gets a new name, so an old copy never hides it.
+        modifyResponseHeaders: ({ headers }) => {
+            headers.set(
+                "Cache-Control",
+                "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400",
+            );
+            return headers;
+        },
         mimeTypes: ["image/*"],
         adminThumbnail: "thumbnail",
         focalPoint: true,

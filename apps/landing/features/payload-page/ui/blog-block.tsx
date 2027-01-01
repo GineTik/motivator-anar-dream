@@ -1,5 +1,7 @@
 "use client";
 
+import { PenLine } from "lucide-react";
+
 import type { BlogBlock as BlogBlockType } from "@/payload-types";
 import {
 	useScrollAnimation,
@@ -50,9 +52,7 @@ export function BlogBlock({ block }: BlogBlockProps) {
 												className="relative z-[2] w-auto h-auto drop-shadow-[0_4.53px_7px_rgba(97,83,238,0.31)] max-md:w-[15px] max-sm:w-auto"
 											/>
 										) : (
-											<div className="text-xl font-bold text-brand-purple">
-												&#9998;
-											</div>
+											<PenLine aria-hidden className="size-4 text-brand-purple" />
 										)}
 									</div>
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>

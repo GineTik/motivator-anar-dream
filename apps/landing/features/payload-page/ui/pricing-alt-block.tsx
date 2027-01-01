@@ -1,5 +1,7 @@
 "use client";
 
+import { HandHeart, Star } from "lucide-react";
+
 import type { PricingAltBlock as PricingAltBlockType } from "@/payload-types";
 import { useState } from "react";
 import {
@@ -8,7 +10,10 @@ import {
 	fadeClass,
 } from "../lib/use-scroll-animation";
 import { useLocale } from "@/shared/lib/i18n/use-locale";
-import { Button } from "@/shared/ui/button";
+import { cn } from "@/shared/lib/utils";
+import { buttonVariants } from "@/shared/ui/button";
+import { SmartLink } from "@/shared/ui/smart-link";
+import { resolveHref } from "../lib/resolve-href";
 
 const TEXTS = {
 	en: { monthly: "Monthly", yearly: "Yearly" },
@@ -61,9 +66,7 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 												className="relative z-[2] w-auto h-auto drop-shadow-[0_4.53px_7px_rgba(97,83,238,0.31)] max-md:w-[15px] max-sm:w-auto"
 											/>
 										) : (
-											<div className="text-xl font-bold text-brand-purple">
-												&#9733;
-											</div>
+											<HandHeart aria-hidden className="size-4 text-brand-purple" />
 										)}
 									</div>
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
@@ -83,7 +86,7 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 							style={{ transitionDelay: "100ms" }}
 						>
 							<div>
-								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[52px] md:leading-[60px] font-medium text-center">
+								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[40px] xl:text-[44px] md:leading-[60px] font-medium text-center">
 									{block.heading}
 								</h2>
 							</div>
@@ -144,18 +147,25 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 
 							{/* Plan Cards */}
 							<div className="w-full mt-7 sm:mt-8 md:mt-10">
-								<div className="flex flex-col md:flex-row gap-5 sm:gap-6 md:gap-8 justify-center">
+								<div className="flex flex-col md:flex-row gap-5 sm:gap-6 md:gap-4 lg:gap-8 justify-center">
 									{plans.map((plan, index) => {
 										const planBadgeIconUrl =
 											typeof plan.badgeIcon === "object" && plan.badgeIcon?.url
 												? plan.badgeIcon.url
 												: null;
 
+										// "from $19.99": the words are smaller than the amount
+										const priceWords = (
+											(isYearly && plan.yearlyPrice) ||
+											plan.monthlyPrice
+										).split(" ");
+										const amount = priceWords.pop();
+
 										return (
 											<div
 												key={index}
 												ref={setCardRef(index)}
-												className={`flex-1 ${fadeClass(visibleCards.has(index))}`}
+												className={`flex-1 min-w-0 ${fadeClass(visibleCards.has(index))}`}
 												style={{ transitionDelay: `${index * 100}ms` }}
 											>
 												<div className="rounded-[10px] backdrop-blur-[32px] bg-brand-pricing-card-bg h-full p-1 max-md:p-[3px] overflow-hidden">
@@ -163,7 +173,7 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 														{/* Top */}
 														<div className="pt-[3px] px-[3px]">
 															<div
-																className={`rounded-[10px] p-5 sm:p-6 md:p-8 relative bg-cover bg-center bg-no-repeat ${
+																className={`rounded-[10px] p-5 sm:p-6 md:max-lg:p-4 lg:max-xl:p-5 xl:p-8 relative bg-cover bg-center bg-no-repeat ${
 																	plan.highlighted
 																		? "bg-gradient-to-b from-brand-pricing-card-gradient-from to-brand-pricing-card-gradient-to"
 																		: ""
@@ -172,51 +182,45 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 																	!plan.highlighted
 																		? {
 																				backgroundImage:
-																					"url('https://cdn.prod.website-files.com/6828ea881872740b3f4a766c/682da1907d1e927627bac0f9_Plan%20Bg.avif')",
+																					"url('/backgrounds/plan.avif')",
 																			}
 																		: undefined
 																}
 															>
-																{/* Plan Badge - positioned absolutely on desktop, static on tablet */}
-																{plan.badgeText && (
-																	<div className="lg:absolute lg:top-5 lg:right-5 mb-3 lg:mb-0 flex justify-start items-start">
-																		<div className="flex justify-center items-center p-[0.82px] rounded-full relative shadow-[2.88px_25.11px_19.72px_rgba(93,72,236,0.04)]">
-																			<div className="relative z-[1] flex gap-2 bg-white rounded-full justify-center items-center px-[14.82px] py-[3.33px] pl-[3.71px]">
-																				{planBadgeIconUrl && (
-																					<div className="rounded-full w-[33px] h-6 p-[0.82px] relative shadow-[0_4.12px_6.26px_rgba(97,83,238,0.1)]">
-																						<div className="relative z-[1] bg-white bg-gradient-to-b from-brand-badge-gradient-from to-brand-badge-gradient-to rounded-full flex justify-center items-center w-[33px] h-6 p-0">
-																							<img
-																								src={planBadgeIconUrl}
-																								loading="lazy"
-																								alt=""
-																								className="relative z-[2] w-auto h-auto drop-shadow-[0_4.53px_7px_rgba(97,83,238,0.31)]"
-																							/>
-																						</div>
-																						<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
-																					</div>
-																				)}
-																				<div className="flex">
-																					<div className="text-brand-primary tracking-[-0.03em] text-base leading-6 font-normal">
-																						{plan.badgeText}
-																					</div>
-																				</div>
-																			</div>
-																			<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-border-from to-brand-badge-border-to rounded-full absolute inset-0"></div>
+																{/* The badge stands beside the name, or above it when there is no room */}
+																<div className="flex flex-wrap-reverse items-center justify-between gap-2">
+																	<h4 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-2xl font-medium leading-8 max-md:text-[22px] max-md:leading-[30px] max-sm:text-xl max-sm:leading-7">
+																		{plan.name}
+																	</h4>
+																	{plan.badgeText && (
+																		<div className="flex items-center gap-1.5 rounded-full border border-brand-purple/15 bg-white py-1 pr-2.5 pl-2 text-sm leading-5 tracking-[-0.02em] text-brand-primary shadow-[0_8px_20px_rgba(93,72,236,0.08)]">
+																			{planBadgeIconUrl ? (
+																				<img
+																					src={planBadgeIconUrl}
+																					loading="lazy"
+																					alt=""
+																					className="size-3.5 object-contain"
+																				/>
+																			) : (
+																				<Star
+																					aria-hidden
+																					className="size-3.5 fill-brand-purple text-brand-purple"
+																				/>
+																			)}
+																			{plan.badgeText}
 																		</div>
-																	</div>
-																)}
-
-																{/* Plan Name */}
-																<h4 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-2xl font-medium leading-8 max-md:text-[22px] max-md:leading-[30px] max-sm:text-xl max-sm:leading-7">
-																	{plan.name}
-																</h4>
+																	)}
+																</div>
 
 																{/* Price */}
-																<div className="flex gap-1 items-end mt-3.5 sm:mt-5 md:mt-8">
-																	<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[52px] md:leading-[60px] font-medium">
-																		{isYearly
-																			? plan.yearlyPrice || plan.monthlyPrice
-																			: plan.monthlyPrice}
+																<div className="flex flex-wrap gap-x-1 items-end mt-3.5 sm:mt-5 md:mt-8">
+																	<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[40px] xl:text-[44px] md:leading-[60px] font-medium">
+																		{priceWords.length > 0 && (
+																			<span className="mr-1.5 text-2xl tracking-normal">
+																				{priceWords.join(" ")}
+																			</span>
+																		)}
+																		{amount}
 																	</h2>
 																	<div className="text-brand-pricing-period mb-2 text-base font-normal leading-6">
 																		{isYearly
@@ -227,19 +231,18 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 
 																{/* Button */}
 																<div className="mt-5 md:mt-[25px]">
-																	<Button
-																		href={plan.buttonLink || "#"}
-																		variant="gradient"
-																		className="w-full"
+																	<SmartLink
+																		href={resolveHref(plan.buttonLink)}
+																		className={cn(buttonVariants(), "w-full")}
 																	>
 																		{plan.buttonText}
-																	</Button>
+																	</SmartLink>
 																</div>
 															</div>
 														</div>
 
 														{/* Features */}
-														<div className="flex flex-wrap gap-x-8 gap-y-2 sm:gap-y-2.5 md:gap-y-[15px] p-5 sm:p-6 md:p-8 pt-5 sm:pt-7 md:pt-10">
+														<div className="flex flex-wrap gap-x-8 gap-y-2 sm:gap-y-2.5 md:gap-y-[15px] p-5 sm:p-6 md:max-xl:px-5 xl:p-8 pt-5 sm:pt-7 md:pt-10">
 															{(plan.features || []).map(
 																(feature, featureIndex) => (
 																	<div

@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowUpRight, Blocks } from "lucide-react";
+
 import type { IntegrationBlock as IntegrationBlockType } from "@/payload-types";
 import { useEffect, useRef, useState } from "react";
 import { useScrollAnimation, fadeClass } from "../lib/use-scroll-animation";
@@ -86,9 +88,7 @@ export function IntegrationBlock({ block }: IntegrationBlockProps) {
 												className="relative z-[2] w-auto h-auto drop-shadow-[0_4.53px_7px_rgba(97,83,238,0.31)] max-md:w-[15px]"
 											/>
 										) : (
-											<div className="text-xl font-bold text-brand-purple">
-												◇
-											</div>
+											<Blocks aria-hidden className="size-4 text-brand-purple" />
 										)}
 									</div>
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
@@ -184,18 +184,8 @@ export function IntegrationBlock({ block }: IntegrationBlockProps) {
 									</div>
 									<div className="rounded-[10px] w-5 h-5 overflow-hidden">
 										<div className="inline-flex justify-end items-start -rotate-45">
-											<img
-												src="https://cdn.prod.website-files.com/6828ea881872740b3f4a766c/682b06817d775272dd3fa1e4_arrow-up-right-01%20(1).svg"
-												loading="lazy"
-												alt=""
-												className="rotate-45 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-											/>
-											<img
-												src="https://cdn.prod.website-files.com/6828ea881872740b3f4a766c/682a3c70abff5ba066de9a30_arrow-up-right-01.svg"
-												loading="lazy"
-												alt=""
-												className="rotate-45 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-											/>
+											<ArrowUpRight aria-hidden className="size-5 shrink-0 rotate-45 text-brand-primary transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+											<ArrowUpRight aria-hidden className="size-5 shrink-0 rotate-45 text-brand-primary transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
 										</div>
 									</div>
 								</div>

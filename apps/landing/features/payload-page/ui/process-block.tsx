@@ -1,11 +1,16 @@
 "use client";
 
+import { Compass } from "lucide-react";
+
 import type { ProcessBlock as ProcessBlockType } from "@/payload-types";
+import Image from "next/image";
 import { useState } from "react";
 import { useScrollAnimation, fadeClass } from "../lib/use-scroll-animation";
+import { cn } from "@/shared/lib/utils";
 import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
 import { resolveHref } from "../lib/resolve-href";
+import { TabSymbol } from "./tab-symbol";
 
 interface ProcessBlockProps {
 	block: ProcessBlockType;
@@ -53,7 +58,7 @@ export function ProcessBlock({ block }: ProcessBlockProps) {
 												className="relative z-[2] w-auto h-auto md:w-[15px] lg:w-auto drop-shadow-[0_4.53px_7px_rgba(97,83,238,0.31)]"
 											/>
 										) : (
-											<div className="text-xl font-bold text-brand-gradient-to">!</div>
+											<Compass aria-hidden className="size-4 text-brand-purple" />
 										)}
 									</div>
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
@@ -110,34 +115,39 @@ export function ProcessBlock({ block }: ProcessBlockProps) {
 											className="bg-transparent rounded-full p-[0.82px] relative overflow-hidden cursor-pointer border-none"
 										>
 											<div className="relative z-[1] flex gap-2 bg-white rounded-full justify-start items-center px-3 py-1 md:px-[15px] md:py-[5px] lg:px-[16.44px] lg:py-[5.11px] pl-[5.11px] overflow-hidden">
-												<div className="relative z-[1] flex-none w-7 h-7 md:w-7 md:h-7 lg:w-[34px] lg:h-[34px] rounded-full p-[0.82px] overflow-hidden shadow-[0_4.12px_6.26px_rgba(97,83,238,0.1)]">
-													<div className="relative z-[1] bg-white rounded-full flex justify-center items-center w-full h-full">
-														<div className="flex justify-center items-center w-4 h-4 relative overflow-hidden">
-															{iconUrl && (
-																<img
-																	src={iconUrl}
-																	alt=""
-																	className="absolute transition-opacity duration-300"
-																	style={{
-																		opacity: isActive ? 0 : 1,
-																	}}
-																/>
-															)}
-															{iconActiveUrl && (
-																<img
-																	src={iconActiveUrl}
-																	alt=""
-																	className="absolute transition-opacity duration-300"
-																	style={{
-																		opacity: isActive ? 1 : 0,
-																	}}
-																/>
-															)}
+												{(iconUrl || tab.symbol) && (
+													<div className="relative z-[1] flex-none w-7 h-7 md:w-7 md:h-7 lg:w-[34px] lg:h-[34px] rounded-full p-[0.82px] overflow-hidden shadow-[0_4.12px_6.26px_rgba(97,83,238,0.1)]">
+														<div className="relative z-[1] bg-white rounded-full flex justify-center items-center w-full h-full">
+															<div className="flex justify-center items-center w-4 h-4 relative overflow-hidden">
+																{!iconUrl && tab.symbol && (
+																	<TabSymbol name={tab.symbol} />
+																)}
+																{iconUrl && (
+																	<img
+																		src={iconUrl}
+																		alt=""
+																		className="absolute transition-opacity duration-300"
+																		style={{
+																			opacity: isActive ? 0 : 1,
+																		}}
+																	/>
+																)}
+																{iconActiveUrl && (
+																	<img
+																		src={iconActiveUrl}
+																		alt=""
+																		className="absolute transition-opacity duration-300"
+																		style={{
+																			opacity: isActive ? 1 : 0,
+																		}}
+																	/>
+																)}
+															</div>
+															<div className="opacity-[0.17] bg-gradient-to-b from-brand-feature-icon-gradient-from to-[rgba(89,75,236,0.6)] rounded-full absolute inset-0"></div>
 														</div>
-														<div className="opacity-[0.17] bg-gradient-to-b from-brand-feature-icon-gradient-from to-[rgba(89,75,236,0.6)] rounded-full absolute inset-0"></div>
+														<div className="bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to absolute inset-0"></div>
 													</div>
-													<div className="bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to absolute inset-0"></div>
-												</div>
+												)}
 												<div className="relative z-[1] text-brand-primary tracking-[-0.01em] text-sm leading-[22px] md:text-base md:leading-6 font-medium">
 													{tab.title}
 												</div>
@@ -194,29 +204,26 @@ export function ProcessBlock({ block }: ProcessBlockProps) {
 											</div>
 										</div>
 
-										{/* Right Content - Image */}
-										<div className="w-full md:w-1/2 lg:w-[443px] h-auto md:h-[380px] lg:h-[395px] rounded-xl backdrop-blur-[25.96px] bg-brand-testimonial-border p-[3px] md:p-[3px] lg:p-[3.25px] overflow-hidden">
-											<div
-												className="border-[1.62px] border-white rounded-[10px] bg-cover bg-center bg-no-repeat flex justify-center items-center w-full h-full overflow-hidden shadow-[0_9.74px_64.91px_-8.11px_rgba(176,184,210,0.24)] p-6 md:p-8 lg:p-5"
-												style={{
-													backgroundImage:
-														"url('https://cdn.prod.website-files.com/6828ea881872740b3f4a766c/682f0e4c4ee9e7987f606b8a_Process%2002%20Bg.avif')",
-												}}
-											>
-												{typeof currentTab.image === "object" &&
-												currentTab.image?.url ? (
-													<img
-														src={currentTab.image.url}
-														alt={currentTab.heading}
-														loading="lazy"
-														className="w-full max-w-full md:max-w-full lg:max-w-[391px]"
-													/>
-												) : (
-													<div className="flex justify-center items-center w-full h-full text-brand-testimonial-tagline text-center">
-														Visual representation
-													</div>
-												)}
-											</div>
+										{/* All pictures stand ready, so a tab switches at once */}
+										<div className="relative w-full md:w-1/2 lg:w-[443px] max-md:aspect-[9/8] md:h-[380px] lg:h-[395px] shrink-0 rounded-xl border-4 border-brand-testimonial-border bg-[url(/backgrounds/clouds.avif)] bg-cover overflow-hidden shadow-[0_10px_65px_-8px_rgba(176,184,210,0.4)]">
+											{tabs.map(
+												({ id, image, heading }, index) =>
+													typeof image === "object" &&
+													image?.url && (
+														<Image
+															key={id}
+															src={image.url}
+															alt={heading}
+															aria-hidden={index !== activeTab}
+															fill
+															sizes="(min-width: 1024px) 443px, (min-width: 768px) 50vw, 100vw"
+															className={cn(
+																"object-cover transition-opacity duration-500",
+																index !== activeTab && "opacity-0",
+															)}
+														/>
+													),
+											)}
 										</div>
 									</div>
 								)}

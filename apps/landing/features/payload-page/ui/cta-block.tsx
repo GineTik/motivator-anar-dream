@@ -1,5 +1,7 @@
 "use client";
 
+import { Sparkles } from "lucide-react";
+
 import type { CtaBlock as CtaBlockType } from "@/payload-types";
 import { useScrollAnimation, fadeClass } from "../lib/use-scroll-animation";
 import { buttonVariants } from "@/shared/ui/button";
@@ -23,7 +25,7 @@ export function CtaBlock({ block }: CtaBlockProps) {
 			className="relative py-[60px] sm:py-[72px] lg:py-[80px] xl:py-[134px] pb-[60px] sm:pb-[72px] lg:pb-[80px] xl:pb-[164px] overflow-hidden bg-cover bg-center bg-no-repeat"
 			style={{
 				backgroundImage:
-					"url('https://cdn.prod.website-files.com/6828ea881872740b3f4a766c/682a458b010ce56887e3babd_9de874d21dfaa185260d680fc16bc571_Cta%20Cloud.avif')",
+					"url('/backgrounds/cta.avif')",
 			}}
 		>
 			<div className="relative z-[1] max-w-[1160px] mx-auto px-4 sm:px-5">
@@ -46,9 +48,7 @@ export function CtaBlock({ block }: CtaBlockProps) {
 											className="relative z-[2] w-auto h-auto drop-shadow-[0_4.53px_7px_rgba(97,83,238,0.31)] max-md:w-[15px] max-sm:w-auto"
 										/>
 									) : (
-										<div className="text-xl font-bold text-brand-purple">
-											&#10024;
-										</div>
+										<Sparkles aria-hidden className="size-4 text-brand-purple" />
 									)}
 								</div>
 								<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
