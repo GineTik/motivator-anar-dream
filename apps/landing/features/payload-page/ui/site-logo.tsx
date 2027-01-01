@@ -35,7 +35,7 @@ export function SiteLogo({ logo, hasName, onClick }: SiteLogoProps) {
 						"text-brand-primary tracking-[-0.02em]",
 						logoUrl
 							? "hidden sm:inline text-xl font-semibold"
-							: "text-xl sm:text-2xl font-bold",
+							: "text-lg min-[360px]:text-xl sm:text-2xl font-bold",
 					)}
 				>
 					Anara Dreams
