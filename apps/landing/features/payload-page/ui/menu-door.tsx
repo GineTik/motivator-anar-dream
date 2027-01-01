@@ -26,7 +26,8 @@ export function MenuDoor({ label, url, onClick }: MenuDoorProps) {
 			className={cn(
 				"group relative block overflow-hidden text-center text-white no-underline",
 				"h-full sm:h-[clamp(240px,calc(100svh-230px),360px)] md:h-[clamp(240px,calc(100svh-230px),440px)] lg:h-[clamp(340px,calc(100svh-230px),500px)]",
-				"rounded-3xl lg:rounded-[32px] outline-offset-4 focus-visible:outline-3 focus-visible:outline-brand-purple",
+				// Half of the card's width, so the top is a full arch at every size.
+				"rounded-t-[50cqw] rounded-b-[20px] outline-offset-4 focus-visible:outline-3 focus-visible:outline-brand-purple",
 				!isTimer && "bg-linear-to-b from-brand-primary to-[#4f37c4]",
 			)}
 		>

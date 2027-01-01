@@ -151,7 +151,7 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 									<li
 										key={id}
 										style={{ "--order": index + 2 } as CSSProperties}
-										className={cn(styles.item, "flex-1 sm:flex-none sm:w-[180px] md:w-[230px] lg:w-[300px]")}
+										className={cn(styles.item, "@container flex-1 sm:flex-none sm:w-[180px] md:w-[230px] lg:w-[300px]")}
 									>
 										<MenuDoor
 											label={label}
