@@ -47,7 +47,7 @@ export function FooterBlock({ block }: FooterBlockProps) {
 										className="w-auto max-w-50"
 									/>
 								) : (
-									<span className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-xl font-semibold">
+									<span className="text-brand-primary text-xl font-semibold">
 										Anara Dreams
 									</span>
 								)}
@@ -60,7 +60,7 @@ export function FooterBlock({ block }: FooterBlockProps) {
 							<div className="hidden sm:flex gap-5 md:gap-8 justify-between">
 								{menuGroups.map((group, index) => (
 									<div key={index}>
-										<h5 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-xl leading-[30px] font-medium">
+										<h5 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-xl leading-[30px] font-medium">
 											{group.title}
 										</h5>
 										<div className="flex flex-col gap-3.5 md:gap-4 mt-5 md:mt-6">
@@ -71,7 +71,7 @@ export function FooterBlock({ block }: FooterBlockProps) {
 														href={resolveHref(
 															link?.url,
 														)}
-														className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 no-underline transition-colors duration-300 hover:text-brand-purple"
+														className="text-brand-primary text-base font-normal leading-6 no-underline transition-colors duration-300 hover:text-brand-purple"
 													>
 														{link.label}
 													</SmartLink>
@@ -89,7 +89,7 @@ export function FooterBlock({ block }: FooterBlockProps) {
 										className="border-b border-brand-footer-border group"
 									>
 										<summary className="flex justify-between items-center py-3.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-											<span className="text-brand-primary tracking-[-0.02em] font-[family-name:var(--font-inter-tight)] text-lg leading-7 font-medium">
+											<span className="text-brand-primary tracking-[-0.02em] text-lg leading-7 font-medium">
 												{group.title}
 											</span>
 											<span className="text-brand-purple text-xl leading-none transition-transform duration-200 group-open:rotate-45">
@@ -104,7 +104,7 @@ export function FooterBlock({ block }: FooterBlockProps) {
 														href={resolveHref(
 															link?.url,
 														)}
-														className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 no-underline transition-colors duration-300 hover:text-brand-purple"
+														className="text-brand-primary text-base font-normal leading-6 no-underline transition-colors duration-300 hover:text-brand-purple"
 													>
 														{link.label}
 													</SmartLink>
@@ -124,10 +124,10 @@ export function FooterBlock({ block }: FooterBlockProps) {
 					>
 						<div className="w-full md:w-[405px] max-w-full">
 							<div className="flex flex-col gap-2.5 sm:gap-3 md:gap-3.5 items-start">
-								<h4 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-2xl font-medium leading-8 max-md:text-[22px] max-md:leading-[30px] max-sm:text-xl max-sm:leading-7">
+								<h4 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-2xl font-medium leading-8 max-md:text-[22px] max-md:leading-[30px] max-sm:text-xl max-sm:leading-7">
 									{block.newsletter?.heading}
 								</h4>
-								<div className="text-brand-primary-alpha font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6">
+								<div className="text-brand-primary-alpha text-base font-normal leading-6">
 									{block.newsletter?.subtitle}
 								</div>
 							</div>
@@ -151,7 +151,7 @@ export function FooterBlock({ block }: FooterBlockProps) {
 						className={`flex flex-col sm:flex-row flex-wrap justify-between items-center gap-4 sm:gap-6 md:gap-10 border-t border-brand-footer-border mt-10 sm:mt-12 md:mt-[52px] lg:mt-[95px] pt-6 sm:pt-[25px] ${fadeClass(isBottomVisible)}`}
 					>
 						<div className="w-full sm:w-auto max-md:mx-auto">
-							<div className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 max-sm:text-sm max-sm:leading-[22px] max-sm:text-center max-md:text-center">
+							<div className="text-brand-primary text-base font-normal leading-6 max-sm:text-sm max-sm:leading-[22px] max-sm:text-center max-md:text-center">
 								&copy; {new Date().getFullYear()} -{" "}
 								{block.copyright}
 							</div>

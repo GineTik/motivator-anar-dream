@@ -1,4 +1,5 @@
 export { HeroBlock } from "./hero-block";
+export { SkyHeroBlock } from "./sky-hero-block";
 export { ProcessBlock } from "./process-block";
 export { PricingBlock } from "./pricing-block";
 export { PricingAltBlock } from "./pricing-alt-block";

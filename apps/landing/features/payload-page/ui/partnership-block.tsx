@@ -54,7 +54,7 @@ export function PartnershipBlock({ block }: PartnershipBlockProps) {
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
 								</div>
 								<div className="flex">
-									<div className="text-brand-primary tracking-[-0.03em] font-[family-name:var(--font-inter-tight)] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
+									<div className="text-brand-primary tracking-[-0.03em] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
 										{block.badge?.text}
 									</div>
 								</div>
@@ -67,11 +67,11 @@ export function PartnershipBlock({ block }: PartnershipBlockProps) {
 							className={`mt-4 sm:mt-5 ${fadeClass(isHeaderVisible)}`}
 							style={{ transitionDelay: "100ms" }}
 						>
-							<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[52px] md:leading-[60px] font-medium">
+							<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[52px] md:leading-[60px] font-medium">
 								{block.heading}
 							</h2>
 							{block.subtitle && (
-								<div className="text-brand-primary-alpha mt-4 sm:mt-5 mb-0 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6">
+								<div className="text-brand-primary-alpha mt-4 sm:mt-5 mb-0 text-base font-normal leading-6">
 									{block.subtitle}
 								</div>
 							)}
@@ -96,7 +96,7 @@ export function PartnershipBlock({ block }: PartnershipBlockProps) {
 										className={`w-6 h-6 flex-none ${item.highlighted ? "text-brand-accent" : "text-brand-purple"}`}
 									/>
 									<div
-										className={`font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 ${item.highlighted ? "text-brand-accent font-medium" : "text-brand-primary"}`}
+										className={`text-base font-normal leading-6 ${item.highlighted ? "text-brand-accent font-medium" : "text-brand-primary"}`}
 									>
 										{item.text}
 									</div>

@@ -68,7 +68,7 @@ export function SiteHeader({ data }: SiteHeaderProps) {
 													aria-expanded={isOpen}
 													aria-haspopup="menu"
 												>
-													<span className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-[15px] font-medium leading-6 transition-colors duration-200 hover:text-brand-purple">
+													<span className="text-brand-primary text-[15px] font-medium leading-6 transition-colors duration-200 hover:text-brand-purple">
 														{link.label}
 													</span>
 													<svg
@@ -99,7 +99,7 @@ export function SiteHeader({ data }: SiteHeaderProps) {
 																		<SmartLink
 																			key={childIndex}
 																			href={resolveHref(child?.url)}
-																			className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-[15px] font-normal leading-6 no-underline transition-all duration-200 hover:text-brand-purple hover:translate-x-0.5"
+																			className="text-brand-primary text-[15px] font-normal leading-6 no-underline transition-all duration-200 hover:text-brand-purple hover:translate-x-0.5"
 																		>
 																			{child.label}
 																		</SmartLink>
@@ -112,7 +112,7 @@ export function SiteHeader({ data }: SiteHeaderProps) {
 											</div>
 										) : (
 											<SmartLink href={resolveHref(link?.url)} className="no-underline">
-												<span className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-[15px] font-medium leading-6 transition-colors duration-200 hover:text-brand-purple">
+												<span className="text-brand-primary text-[15px] font-medium leading-6 transition-colors duration-200 hover:text-brand-purple">
 													{link.label}
 												</span>
 											</SmartLink>
@@ -176,7 +176,7 @@ export function SiteHeader({ data }: SiteHeaderProps) {
 													className="flex items-center gap-1.5 bg-transparent border-none cursor-pointer p-0"
 													onClick={() => setOpenDropdown(isOpen ? null : index)}
 												>
-													<span className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-base font-medium leading-7">
+													<span className="text-brand-primary text-base font-medium leading-7">
 														{link.label}
 													</span>
 													<svg
@@ -202,7 +202,7 @@ export function SiteHeader({ data }: SiteHeaderProps) {
 															<SmartLink
 																key={childIndex}
 																href={resolveHref(child?.url)}
-																className="text-brand-primary-alpha font-[family-name:var(--font-inter-tight)] text-[15px] font-normal leading-6 no-underline transition-colors duration-200 hover:text-brand-purple"
+																className="text-brand-primary-alpha text-[15px] font-normal leading-6 no-underline transition-colors duration-200 hover:text-brand-purple"
 															>
 																{child.label}
 															</SmartLink>
@@ -213,7 +213,7 @@ export function SiteHeader({ data }: SiteHeaderProps) {
 										) : (
 											<SmartLink
 												href={resolveHref(link?.url)}
-												className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-base font-medium leading-7 no-underline transition-colors duration-200 hover:text-brand-purple"
+												className="text-brand-primary text-base font-medium leading-7 no-underline transition-colors duration-200 hover:text-brand-purple"
 											>
 												{link.label}
 											</SmartLink>

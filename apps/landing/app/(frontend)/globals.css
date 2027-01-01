@@ -61,7 +61,7 @@
         @apply border-border;
     }
     body {
-        @apply bg-background text-foreground;
+        @apply bg-background text-foreground font-normal;
     }
 }
 
@@ -121,7 +121,11 @@ html:has(dialog:modal) {
         }
     }
 
-    --font-inter-tight: "Inter Tight", Arial, sans-serif;
+    --font-sans: var(--font-raleway), Arial, sans-serif;
+    /* By default the digits of Raleway stand at different heights. */
+    --font-sans--font-feature-settings: "lnum";
+    /* Its regular weight is too thin for small text. */
+    --font-weight-normal: 500;
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);

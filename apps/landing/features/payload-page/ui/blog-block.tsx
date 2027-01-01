@@ -58,7 +58,7 @@ export function BlogBlock({ block }: BlogBlockProps) {
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
 								</div>
 								<div className="flex">
-									<div className="text-brand-primary tracking-[-0.03em] font-[family-name:var(--font-inter-tight)] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
+									<div className="text-brand-primary tracking-[-0.03em] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
 										{block.badge?.text}
 									</div>
 								</div>
@@ -72,12 +72,12 @@ export function BlogBlock({ block }: BlogBlockProps) {
 							style={{ transitionDelay: "100ms" }}
 						>
 							<div>
-								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[52px] md:leading-[60px] font-medium text-center">
+								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[52px] md:leading-[60px] font-medium text-center">
 									{block.heading}
 								</h2>
 							</div>
 							<div>
-								<div className="text-brand-primary mb-0 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 text-center">
+								<div className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">
 									{block.subtitle}
 								</div>
 							</div>
@@ -124,11 +124,11 @@ export function BlogBlock({ block }: BlogBlockProps) {
 										{/* Details */}
 										<div className="mt-4 sm:mt-[18px] md:mt-5">
 											<div>
-												<h5 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-xl leading-[30px] font-medium max-sm:text-lg max-sm:leading-7">
+												<h5 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-xl leading-[30px] font-medium max-sm:text-lg max-sm:leading-7">
 													{post.title}
 												</h5>
 												{post.description && (
-													<div className="text-brand-primary/50 mt-2.5 sm:mt-3 md:mt-4 mb-0 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6">
+													<div className="text-brand-primary/50 mt-2.5 sm:mt-3 md:mt-4 mb-0 text-base font-normal leading-6">
 														{post.description}
 													</div>
 												)}
@@ -137,7 +137,7 @@ export function BlogBlock({ block }: BlogBlockProps) {
 												<div className="flex flex-col gap-0.5 overflow-hidden">
 													<div className="flex gap-4 sm:gap-[18px] md:gap-6 items-center">
 														<div className="h-6 overflow-hidden">
-															<div className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-base font-medium leading-6 tracking-[-0.01em]">
+															<div className="text-brand-primary text-base font-medium leading-6 tracking-[-0.01em]">
 																Read More
 															</div>
 														</div>
@@ -208,11 +208,11 @@ export function BlogBlock({ block }: BlogBlockProps) {
 								</div>
 								<div>
 									<div>
-										<h4 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-2xl font-medium leading-8 max-md:text-[22px] max-md:leading-[30px] max-sm:text-xl max-sm:leading-7">
+										<h4 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-2xl font-medium leading-8 max-md:text-[22px] max-md:leading-[30px] max-sm:text-xl max-sm:leading-7">
 											{block.explore.heading}
 										</h4>
 										{block.explore.subtitle && (
-											<div className="text-brand-primary/60 mt-[6px] sm:mt-2 md:mt-2.5 mb-0 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6">
+											<div className="text-brand-primary/60 mt-[6px] sm:mt-2 md:mt-2.5 mb-0 text-base font-normal leading-6">
 												{block.explore.subtitle}
 											</div>
 										)}

@@ -114,7 +114,6 @@
 .badgeTitle {
     color: #250a63;
     letter-spacing: -0.03em;
-    font-family: "Inter Tight", Arial, sans-serif;
     font-size: 16px;
     font-weight: 400;
     line-height: 24px;
@@ -134,7 +133,6 @@
     color: #250a63;
     letter-spacing: -0.02em;
     margin: 0;
-    font-family: "Inter Tight", Arial, sans-serif;
     font-size: 62px;
     font-weight: 500;
     line-height: 70px;
@@ -149,7 +147,6 @@
 .paragraphText02 {
     color: #250a63;
     margin-bottom: 0;
-    font-family: "Inter Tight", Arial, sans-serif;
     font-size: 16px;
     font-weight: 400;
     line-height: 24px;
@@ -184,7 +181,6 @@
     height: 57px;
     margin-bottom: 0;
     padding-left: 25px;
-    font-family: "Inter Tight", Arial, sans-serif;
     font-size: 16px;
     font-weight: 500;
     line-height: 24px;
@@ -209,7 +205,6 @@
     height: 57px;
     padding-left: 34px;
     padding-right: 34px;
-    font-family: "Inter Tight", Arial, sans-serif;
     font-size: 16px;
     font-weight: 500;
     line-height: 24px;

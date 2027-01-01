@@ -16,6 +16,7 @@ import * as migration_20260307_083011_smart_link_fields from './20260307_083011_
 import * as migration_20260330_073839 from './20260330_073839';
 import * as migration_20270101_094632_add_header_style from './20270101_094632_add_header_style';
 import * as migration_20270101_095910_add_mcp_api_keys from './20270101_095910_add_mcp_api_keys';
+import * as migration_20270101_144202_add_sky_hero_block from './20270101_144202_add_sky_hero_block';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20270101_095910_add_mcp_api_keys.up,
     down: migration_20270101_095910_add_mcp_api_keys.down,
-    name: '20270101_095910_add_mcp_api_keys'
+    name: '20270101_095910_add_mcp_api_keys',
+  },
+  {
+    up: migration_20270101_144202_add_sky_hero_block.up,
+    down: migration_20270101_144202_add_sky_hero_block.down,
+    name: '20270101_144202_add_sky_hero_block'
   },
 ];

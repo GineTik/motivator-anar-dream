@@ -33,8 +33,7 @@ const TEXTS = {
 
 const DOOR_URLS = ["/blog", "/timer"];
 
-const fontClassName =
-	"text-brand-primary font-[family-name:var(--font-inter-tight)] font-medium";
+const fontClassName = "text-brand-primary font-medium";
 
 const menuButtonClassName =
 	"flex items-center gap-3 -mr-2 p-2 bg-transparent border-none cursor-pointer text-base leading-6 font-medium text-inherit rounded-lg outline-offset-2 focus-visible:outline-2 focus-visible:outline-brand-purple";

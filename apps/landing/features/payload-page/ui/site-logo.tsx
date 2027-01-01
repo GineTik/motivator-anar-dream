@@ -32,7 +32,7 @@ export function SiteLogo({ logo, hasName, onClick }: SiteLogoProps) {
 			{(!logoUrl || hasName) && (
 				<span
 					className={cn(
-						"text-brand-primary font-[family-name:var(--font-inter-tight)] tracking-[-0.02em]",
+						"text-brand-primary tracking-[-0.02em]",
 						logoUrl
 							? "hidden sm:inline text-xl font-semibold"
 							: "text-xl sm:text-2xl font-bold",

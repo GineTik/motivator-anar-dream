@@ -1,4 +1,5 @@
 import type { Block } from "payload";
+import { hiddenField } from "../fields/hidden-field";
 import { smartUrlField } from "../fields/smart-url-field";
 
 export const HeroBlock: Block = {
@@ -9,6 +10,7 @@ export const HeroBlock: Block = {
         plural: "Головні банери",
     },
     fields: [
+        hiddenField(),
         {
             name: "badge",
             type: "group",

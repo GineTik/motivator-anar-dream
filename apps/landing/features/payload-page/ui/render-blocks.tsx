@@ -1,6 +1,7 @@
 import type { Page } from "@/payload-types";
 import { toKebabCase } from "@/shared/lib/utils";
 import { HeroBlock } from "./hero-block";
+import { SkyHeroBlock } from "./sky-hero-block";
 import { ProcessBlock } from "./process-block";
 import { PricingBlock } from "./pricing-block";
 import { PricingAltBlock } from "./pricing-alt-block";
@@ -23,6 +24,8 @@ function renderBlock(block: NonNullable<Page["blocks"]>[number]) {
 	switch (block.blockType) {
 		case "hero":
 			return <HeroBlock block={block} />;
+		case "skyHero":
+			return <SkyHeroBlock block={block} />;
 		case "process":
 			return <ProcessBlock block={block} />;
 		case "pricing":
@@ -62,6 +65,8 @@ export function RenderBlocks({ blocks }: RenderBlocksProps) {
 	return (
 		<>
 			{blocks.map((block, index) => {
+				if ("isHidden" in block && block.isHidden) return null;
+
 				const content = renderBlock(block);
 				if (!content) return null;
 
