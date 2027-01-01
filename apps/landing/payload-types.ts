@@ -274,13 +274,6 @@ export interface Page {
  * via the `definition` "HeroBlock".
  */
 export interface HeroBlock {
-  badge: {
-    icon?: (number | null) | Media;
-    /**
-     * Короткий текст над заголовком секції
-     */
-    text: string;
-  };
   /**
    * Головний заголовок секції
    */
@@ -300,10 +293,6 @@ export interface HeroBlock {
      */
     openInNewTab?: boolean | null;
   };
-  /**
-   * Фото людини з прозорим фоном, обрізане вище пояса
-   */
-  personImage?: (number | null) | Media;
   id?: string | null;
   blockName?: string | null;
   blockType: 'hero';
@@ -1099,12 +1088,6 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "HeroBlock_select".
  */
 export interface HeroBlockSelect<T extends boolean = true> {
-  badge?:
-    | T
-    | {
-        icon?: T;
-        text?: T;
-      };
   heading?: T;
   subtitle?: T;
   ctaButton?:
@@ -1114,7 +1097,6 @@ export interface HeroBlockSelect<T extends boolean = true> {
         url?: T;
         openInNewTab?: T;
       };
-  personImage?: T;
   id?: T;
   blockName?: T;
 }

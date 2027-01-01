@@ -8,7 +8,7 @@ import {
 import { cn } from "@/shared/lib/utils";
 
 const buttonVariants = cva(
-	"inline-flex items-center justify-center no-underline font-[family-name:var(--font-inter-tight)] text-base font-medium leading-6 tracking-[-0.01em] cursor-pointer whitespace-nowrap",
+	"inline-flex items-center justify-center no-underline text-base font-medium leading-6 tracking-[-0.01em] cursor-pointer whitespace-nowrap",
 	{
 		variants: {
 			variant: {

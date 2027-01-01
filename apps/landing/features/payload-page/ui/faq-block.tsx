@@ -88,7 +88,7 @@ export function FaqBlock({ block }: FaqBlockProps) {
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
 								</div>
 								<div className="flex">
-									<div className="text-brand-primary tracking-[-0.03em] font-[family-name:var(--font-inter-tight)] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
+									<div className="text-brand-primary tracking-[-0.03em] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
 										{block.badge?.text}
 									</div>
 								</div>
@@ -102,12 +102,12 @@ export function FaqBlock({ block }: FaqBlockProps) {
 							style={{ transitionDelay: "100ms" }}
 						>
 							<div>
-								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-[52px] font-medium leading-[60px] text-center max-md:text-5xl max-md:leading-[56px] max-sm:text-4xl max-sm:leading-[44px]">
+								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[52px] font-medium leading-[60px] text-center max-md:text-5xl max-md:leading-[56px] max-sm:text-4xl max-sm:leading-[44px]">
 									{block.heading}
 								</h2>
 							</div>
 							<div>
-								<div className="text-brand-primary mb-0 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 text-center">
+								<div className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">
 									{block.subtitle}
 								</div>
 							</div>
@@ -160,7 +160,7 @@ export function FaqBlock({ block }: FaqBlockProps) {
 												/>
 											)}
 											<div className="w-[90%]">
-												<h4 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-2xl font-medium leading-8 max-lg:text-[22px] max-lg:leading-[30px] max-md:text-xl max-md:leading-7 max-sm:text-lg max-sm:leading-[26px]">
+												<h4 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-2xl font-medium leading-8 max-lg:text-[22px] max-lg:leading-[30px] max-md:text-xl max-md:leading-7 max-sm:text-lg max-sm:leading-[26px]">
 													{item.question}
 												</h4>
 												{/* Answer - Animated */}
@@ -175,7 +175,7 @@ export function FaqBlock({ block }: FaqBlockProps) {
 															: "0px",
 													}}
 												>
-													<div className="text-brand-primary mb-0 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 pt-5 max-lg:pt-4 max-sm:pt-[14px]">
+													<div className="text-brand-primary mb-0 text-base font-normal leading-6 pt-5 max-lg:pt-4 max-sm:pt-[14px]">
 														{item.answer}
 													</div>
 												</div>

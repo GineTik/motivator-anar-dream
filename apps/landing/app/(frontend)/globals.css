@@ -121,7 +121,7 @@ html:has(dialog:modal) {
         }
     }
 
-    --font-inter-tight: "Inter Tight", Arial, sans-serif;
+    --font-sans: var(--font-onest), Arial, sans-serif;
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);

@@ -62,7 +62,7 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
 								</div>
 								<div className="flex">
-									<div className="text-brand-primary tracking-[-0.03em] font-[family-name:var(--font-inter-tight)] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
+									<div className="text-brand-primary tracking-[-0.03em] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
 										{block.badge?.text}
 									</div>
 								</div>
@@ -76,12 +76,12 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 							style={{ transitionDelay: "100ms" }}
 						>
 							<div>
-								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[52px] md:leading-[60px] font-medium text-center">
+								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[52px] md:leading-[60px] font-medium text-center">
 									{block.heading}
 								</h2>
 							</div>
 							<div>
-								<div className="text-brand-primary mb-0 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 text-center">
+								<div className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">
 									{block.subtitle}
 								</div>
 							</div>
@@ -103,7 +103,7 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 									}`}
 								>
 									<span
-										className={`font-[family-name:var(--font-inter-tight)] text-base font-medium leading-6 tracking-[-0.01em] ${
+										className={`text-base font-medium leading-6 tracking-[-0.01em] ${
 											!isYearly ? "text-white" : "text-brand-primary"
 										}`}
 									>
@@ -117,7 +117,7 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 									}`}
 								>
 									<span
-										className={`font-[family-name:var(--font-inter-tight)] text-base font-medium leading-6 tracking-[-0.01em] ${
+										className={`text-base font-medium leading-6 tracking-[-0.01em] ${
 											isYearly ? "text-white" : "text-brand-primary"
 										}`}
 									>
@@ -125,7 +125,7 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 									</span>
 									{block.discountLabel && (
 										<span
-											className={`font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 tracking-[-0.03em] ${
+											className={`text-base font-normal leading-6 tracking-[-0.03em] ${
 												isYearly ? "text-white/80" : "text-brand-accent"
 											}`}
 										>
@@ -189,7 +189,7 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 																					</div>
 																				)}
 																				<div className="flex">
-																					<div className="text-brand-primary tracking-[-0.03em] font-[family-name:var(--font-inter-tight)] text-base leading-6 font-normal">
+																					<div className="text-brand-primary tracking-[-0.03em] text-base leading-6 font-normal">
 																						{plan.badgeText}
 																					</div>
 																				</div>
@@ -200,18 +200,18 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 																)}
 
 																{/* Plan Name */}
-																<h4 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-2xl font-medium leading-8 max-md:text-[22px] max-md:leading-[30px] max-sm:text-xl max-sm:leading-7">
+																<h4 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-2xl font-medium leading-8 max-md:text-[22px] max-md:leading-[30px] max-sm:text-xl max-sm:leading-7">
 																	{plan.name}
 																</h4>
 
 																{/* Price */}
 																<div className="flex gap-1 items-end mt-3.5 sm:mt-5 md:mt-8">
-																	<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[52px] md:leading-[60px] font-medium">
+																	<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[52px] md:leading-[60px] font-medium">
 																		{isYearly
 																			? plan.yearlyPrice || plan.monthlyPrice
 																			: plan.monthlyPrice}
 																	</h2>
-																	<div className="text-brand-pricing-period mb-2 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6">
+																	<div className="text-brand-pricing-period mb-2 text-base font-normal leading-6">
 																		{isYearly
 																			? plan.yearlyPeriod || plan.period
 																			: plan.period}
@@ -255,7 +255,7 @@ export function PricingAltBlock({ block }: PricingAltBlockProps) {
 																				strokeLinejoin="round"
 																			/>
 																		</svg>
-																		<div className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6">
+																		<div className="text-brand-primary text-base font-normal leading-6">
 																			{feature.text}
 																		</div>
 																	</div>
