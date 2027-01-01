@@ -91,7 +91,7 @@ export function SoundSelect({ sound, onSelect }: SoundSelectProps) {
 				// Keeps the focus on the button, so a press on an option does not close the list first.
 				onMouseDown={(event) => event.preventDefault()}
 				className={cn(
-					"list-none absolute z-10 bottom-full -left-3.5 m-0 mb-1 p-2 w-[212px] max-h-[calc(max(85svh,560px)-230px)] lg:max-h-[calc(max(100svh,560px)-370px)] overflow-y-auto overscroll-contain rounded-[22px] bg-[#2f1673eb] shadow-[0_20px_50px_-12px_#250a6380] text-[17px] leading-6 font-medium origin-bottom-left transition-[opacity,scale,translate,visibility] motion-reduce:transition-none",
+					"list-none absolute z-10 bottom-full -left-3.5 m-0 mb-1 p-2 w-[212px] max-h-[calc(max(85svh,560px)-330px)] lg:max-h-[calc(max(100svh,560px)-465px)] overflow-y-auto overscroll-contain rounded-[22px] bg-[#2f1673eb] shadow-[0_20px_50px_-12px_#250a6380] text-[17px] leading-6 font-medium origin-bottom-left transition-[opacity,scale,translate,visibility] motion-reduce:transition-none",
 					isOpen
 						? "duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
 						: "invisible opacity-0 scale-[0.96] translate-y-1.5 duration-150 ease-in",
