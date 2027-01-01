@@ -1,10 +1,12 @@
+import type { MouseEventHandler } from "react";
+
 import { cn } from "@/shared/lib/utils";
 import { SmartLink } from "@/shared/ui/smart-link";
 
 interface MenuDoorProps {
 	label: string;
 	url: string;
-	onClick: () => void;
+	onClick: MouseEventHandler<HTMLAnchorElement>;
 }
 
 export function MenuDoor({ label, url, onClick }: MenuDoorProps) {
@@ -13,6 +15,7 @@ export function MenuDoor({ label, url, onClick }: MenuDoorProps) {
 	return (
 		<SmartLink
 			href={url}
+			prefetch
 			onClick={onClick}
 			className={cn(
 				"group relative block overflow-hidden text-center text-white no-underline",
@@ -22,7 +25,7 @@ export function MenuDoor({ label, url, onClick }: MenuDoorProps) {
 			)}
 		>
 			<img
-				src={isTimer ? "/meditation-scene.webp" : "/lessons/day-1.svg"}
+				src={isTimer ? "/meditation-scene.avif" : "/lessons/day-1.svg"}
 				alt=""
 				className={cn(
 					"absolute top-0 left-1/2 -translate-x-1/2 h-full max-w-none transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none",

@@ -10,7 +10,7 @@ export function TimerScene({ isRunning }: { isRunning: boolean }) {
 			<div
 				className={cn(
 					styles.breath,
-					"absolute inset-0 bg-[url(/meditation-scene.webp)] bg-[length:auto_114%] bg-[position:50%_96%] lg:bg-[length:auto_152%] lg:bg-[position:49%_70%]",
+					"absolute inset-0 bg-[url(/meditation-scene.avif)] bg-[length:auto_114%] bg-[position:50%_96%] lg:bg-[length:auto_152%] lg:bg-[position:49%_70%]",
 				)}
 			/>
 			<div className={lit}>

@@ -1,6 +1,14 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useRef } from "react";
+import { usePathname } from "next/navigation";
+import {
+	type CSSProperties,
+	type MouseEvent,
+	type MouseEventHandler,
+	type ReactNode,
+	useLayoutEffect,
+	useRef,
+} from "react";
 
 import type { Header } from "@/payload-types";
 import { buttonVariants } from "@/shared/ui/button";
@@ -26,6 +34,7 @@ const menuButtonClassName =
 
 export function MinimalHeader({ data }: MinimalHeaderProps) {
 	const menuRef = useRef<HTMLDialogElement>(null);
+	const pathname = usePathname();
 	const navLinks = data.navLinks ?? [];
 	const openMenu = () => {
 		menuRef.current?.showModal();
@@ -43,6 +52,13 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 		menu.close();
 		delete menu.dataset.closing;
 	};
+	// A link to another page keeps the menu open, so the old page never shows again
+	const closeIfStaying = ({ currentTarget }: MouseEvent<HTMLAnchorElement>) => {
+		if (currentTarget.target === "_blank" || currentTarget.pathname === pathname)
+			closeMenu();
+	};
+
+	useLayoutEffect(() => menuRef.current?.close(), [pathname]);
 
 	return (
 		<header className={cn("z-10 absolute w-full", fontClassName)}>
@@ -77,7 +93,7 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 				)}
 			>
 				<div className="min-h-full flex flex-col">
-					<HeaderBar logo={data.logo} onLogoClick={closeMenu}>
+					<HeaderBar logo={data.logo} onLogoClick={closeIfStaying}>
 						<button
 							type="button"
 							className={menuButtonClassName}
@@ -112,7 +128,8 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 									>
 										<SmartLink
 											href={resolveHref(url)}
-											onClick={closeMenu}
+											prefetch
+											onClick={closeIfStaying}
 											className="inline-block lowercase first-letter:uppercase text-[42px] leading-12 lg:text-[64px] lg:leading-[72px] tracking-[-0.03em] text-inherit no-underline transition-[color,translate] duration-300 hover:text-brand-purple lg:hover:translate-x-2"
 										>
 											{label}
@@ -133,7 +150,7 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 										<MenuDoor
 											label={label}
 											url={resolveHref(url)}
-											onClick={closeMenu}
+											onClick={closeIfStaying}
 										/>
 									</li>
 								))}
@@ -142,7 +159,8 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 						<div className={styles.item} style={{ "--order": 4 } as CSSProperties}>
 							<SmartLink
 								href={resolveHref(data.url)}
-								onClick={closeMenu}
+								prefetch
+								onClick={closeIfStaying}
 								className={cn(
 									buttonVariants({ variant: "solid" }),
 									"rounded-full max-[479px]:py-4 w-full lg:w-auto",
@@ -160,7 +178,7 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 
 interface HeaderBarProps {
 	logo: Header["logo"];
-	onLogoClick?: () => void;
+	onLogoClick?: MouseEventHandler<HTMLAnchorElement>;
 	children: ReactNode;
 }
 
