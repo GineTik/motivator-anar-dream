@@ -21,7 +21,10 @@ export function localizeHref(href: string, locale: Locale): string {
 }
 
 /** Tells search engines where the same page is in the other languages. */
-export const languageAlternates = (path: string, locale: Locale) => ({
+export const languageAlternates = (
+	path: string,
+	locale: Locale,
+): { canonical: string; languages: Record<string, string> } => ({
 	canonical: localizeHref(path, locale),
 	languages: Object.fromEntries([
 		...LOCALES.map((other) => [other, localizeHref(path, other)]),

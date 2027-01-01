@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 
+import { ArticleList, findArticles } from "@/features/articles";
 import { DaySteps, LessonDoors, NextStages } from "@/features/free-lessons";
 import { TimerPreview } from "@/features/meditation-timer";
-import { languageAlternates, type Locale } from "@/shared/lib/i18n/locales";
+import type { Locale } from "@/shared/lib/i18n/locales";
+import { findSeoTexts } from "@/shared/lib/seo/find-seo-texts";
+import { pageMetadata } from "@/shared/lib/seo/page-metadata";
 import { cn } from "@/shared/lib/utils";
 import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
@@ -20,6 +23,7 @@ const TEXTS = {
 		quietText:
 			"What you read is easy to forget. Sit with it: the bowl sounds at the start and the end, and in between you can have rain, the ocean or birds.",
 		timer: "Open the timer",
+		articles: "Read on the themes of the five days",
 		care: "Good to know first",
 		careDoctor:
 			"The book does not replace a doctor or a psychotherapist. If you have ever had psychotic episodes, do not walk this path alone.",
@@ -37,6 +41,7 @@ const TEXTS = {
 		quietText:
 			"Прочитанное легко забыть. Посиди с ним: чаша прозвучит в начале и в конце, а между ними можно включить дождь, море или птиц.",
 		timer: "Открыть таймер",
+		articles: "Почитать на темы пяти дней",
 		care: "Важно знать заранее",
 		careDoctor:
 			"Книга не заменяет врача и психотерапевта. Если у тебя когда-либо были психотические эпизоды, не проходи этот путь в одиночку.",
@@ -51,8 +56,12 @@ interface BlogPageProps {
 
 export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
 	const { locale } = await params;
-	const { title, description } = TEXTS[locale];
-	return { title, description, alternates: languageAlternates("/blog", locale) };
+	return pageMetadata({
+		...(await findSeoTexts("blog", locale, TEXTS[locale])),
+		path: "/blog",
+		locale,
+		image: "/og/day-1.jpg",
+	});
 }
 
 const HEADING =
@@ -111,6 +120,8 @@ export default async function BlogPage({ params }: BlogPageProps) {
 							</SmartLink>
 						</div>
 					</section>
+
+					<ArticleList heading={texts.articles} articles={await findArticles(locale)} />
 
 					<NextStages locale={locale} />
 

@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     rewrites: async () => [
         { source: "/", destination: "/en" },
         { source: "/:page(blog|timer)", destination: "/en/:page" },
+        { source: "/blog/:slug", destination: "/en/blog/:slug" },
     ],
 };
 

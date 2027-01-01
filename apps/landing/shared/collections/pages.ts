@@ -14,6 +14,7 @@ import { BlogBlock } from "./blocks/blog-block";
 import { PartnershipBlock } from "./blocks/partnership-block";
 import { GalleryBlock } from "./blocks/gallery-block";
 import { ContactUsBlock } from "./blocks/contact-us-block";
+import { slugField } from "./fields/slug-field";
 
 export const Pages: CollectionConfig = {
     slug: "pages",
@@ -36,31 +37,7 @@ export const Pages: CollectionConfig = {
             required: true,
             localized: true,
         },
-        {
-            name: "slug",
-            type: "text",
-            label: "Адреса (slug)",
-            required: true,
-            unique: true,
-            admin: {
-                position: "sidebar",
-                description:
-                    "Унікальна адреса сторінки в URL (автоматично форматується)",
-            },
-            hooks: {
-                beforeValidate: [
-                    ({ value }) => {
-                        if (typeof value === "string") {
-                            return value
-                                .toLowerCase()
-                                .replace(/\s+/g, "-")
-                                .replace(/[^a-z0-9-]/g, "");
-                        }
-                        return value;
-                    },
-                ],
-            },
-        },
+        slugField(),
         {
             name: "blocks",
             type: "blocks",

@@ -24,7 +24,7 @@ const editParameters = {
 };
 
 const editSchema = z.object(editParameters);
-const pageEditSchema = editSchema.extend({ id: z.number().describe("Page id") });
+const documentEditSchema = editSchema.extend({ id: z.number().describe("Document id") });
 
 function applyChanges(document: object, changes: Change[]): Record<string, unknown> {
 	changes.forEach((change) => applyChange(document, change));
@@ -38,15 +38,14 @@ function toResponse(document: object) {
 	return { content: [{ type: "text" as const, text: JSON.stringify(document) }] };
 }
 
-export const updatePageTool = {
-	name: "updatePage",
-	description:
-		'Edit single values of a page; everything not mentioned is preserved. Call findPages with the id and draft: true first to see the structure. The page keeps its status: a published page changes on the live site at once, a draft stays a draft. Replace "/_status" with "draft" to save the edit as a draft beside the live version, or with "published" to publish.',
-	parameters: pageEditSchema.shape,
+const documentEditTool = (name: string, collection: "pages" | "articles", subject: string, findTool: string) => ({
+	name,
+	description: `Edit single values of ${subject}; everything not mentioned is preserved. Call ${findTool} with the id and draft: true first to see the structure. The document keeps its status: a published one changes on the live site at once, a draft stays a draft. Replace "/_status" with "draft" to save the edit as a draft beside the live version, or with "published" to publish.`,
+	parameters: documentEditSchema.shape,
 	handler: async (args: Record<string, unknown>, req: PayloadRequest) => {
-		const { id, locale, changes } = pageEditSchema.parse(args);
+		const { id, locale, changes } = documentEditSchema.parse(args);
 		const target = {
-			collection: "pages",
+			collection,
 			id,
 			depth: 0,
 			locale,
@@ -54,29 +53,28 @@ export const updatePageTool = {
 			overrideAccess: false,
 			req,
 		} as const;
-		const page = await req.payload.findByID({ ...target, draft: true });
-		// Changes are applied to the page itself, so page._status is the requested status from here on.
-		const data = applyChanges(page, changes);
+		const document = await req.payload.findByID({ ...target, draft: true });
+		// Changes are applied to the document itself, so its _status is the requested status from here on.
+		const data = applyChanges(document, changes);
 
 		return toResponse(
 			await req.payload.update({
 				...target,
-				data: { ...data, _status: page._status },
-				draft: page._status === "draft",
+				data: { ...data, _status: document._status },
+				draft: document._status === "draft",
 			}),
 		);
 	},
-};
+});
 
-export const updateHeaderTool = {
-	name: "updateHeader",
-	description:
-		"Edit single values of the site header; everything not mentioned is preserved. Call findHeader first to see the structure. Changes are live at once.",
+const globalEditTool = (name: string, slug: "header" | "seo", subject: string, findTool: string) => ({
+	name,
+	description: `Edit single values of ${subject}; everything not mentioned is preserved. Call ${findTool} first to see the structure. Changes are live at once.`,
 	parameters: editSchema.shape,
 	handler: async (args: Record<string, unknown>, req: PayloadRequest) => {
 		const { locale, changes } = editSchema.parse(args);
 		const target = {
-			slug: "header",
+			slug,
 			depth: 0,
 			locale,
 			fallbackLocale: false,
@@ -87,4 +85,11 @@ export const updateHeaderTool = {
 
 		return toResponse(await req.payload.updateGlobal({ ...target, data }));
 	},
-};
+});
+
+export const editTools = [
+	documentEditTool("updatePage", "pages", "a page", "findPages"),
+	documentEditTool("updateArticle", "articles", "a blog article", "findArticles"),
+	globalEditTool("updateHeader", "header", "the site header", "findHeader"),
+	globalEditTool("updateSeo", "seo", "the Google title and description of the blog and the timer", "findSeo"),
+];

@@ -12,6 +12,8 @@ type SmartLinkProps = ComponentProps<"a"> & {
 	openInNewTab?: boolean;
 };
 
+const PARTNER = /^https:\/\/(www\.)?omnethea\.com(\/|$)/;
+
 /** Inside the site it keeps the visitor in their language. */
 export const SmartLink = forwardRef<HTMLAnchorElement, SmartLinkProps>(
 	({ href, openInNewTab, children, ...rest }, ref) => {
@@ -24,7 +26,14 @@ export const SmartLink = forwardRef<HTMLAnchorElement, SmartLinkProps>(
 
 		if (isExternal) {
 			return (
-				<a ref={ref} href={href} {...targetProps} {...rest}>
+				<a
+					ref={ref}
+					href={href}
+					{...targetProps}
+					// Google asks to mark the links of an affiliate site to its partner.
+					rel={PARTNER.test(href) ? "sponsored noopener" : targetProps.rel}
+					{...rest}
+				>
 					{children}
 				</a>
 			);

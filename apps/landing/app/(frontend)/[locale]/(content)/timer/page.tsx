@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 import { MeditationTimer } from "@/features/meditation-timer";
-import { languageAlternates, type Locale } from "@/shared/lib/i18n/locales";
+import type { Locale } from "@/shared/lib/i18n/locales";
+import { findSeoTexts } from "@/shared/lib/seo/find-seo-texts";
+import { pageMetadata } from "@/shared/lib/seo/page-metadata";
 import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
 
@@ -46,8 +48,12 @@ interface TimerPageProps {
 
 export async function generateMetadata({ params }: TimerPageProps): Promise<Metadata> {
 	const { locale } = await params;
-	const { title, description } = TEXTS[locale];
-	return { title, description, alternates: languageAlternates("/timer", locale) };
+	return pageMetadata({
+		...(await findSeoTexts("timer", locale, TEXTS[locale])),
+		path: "/timer",
+		locale,
+		image: "/og/timer.jpg",
+	});
 }
 
 const headingClass =

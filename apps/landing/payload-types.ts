@@ -71,6 +71,7 @@ export interface Config {
     users: User;
     media: Media;
     pages: Page;
+    articles: Article;
     'payload-mcp-api-keys': PayloadMcpApiKey;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -82,6 +83,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    articles: ArticlesSelect<false> | ArticlesSelect<true>;
     'payload-mcp-api-keys': PayloadMcpApiKeysSelect<false> | PayloadMcpApiKeysSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -94,9 +96,11 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'uk' | 'ru') | ('en' | 'uk' | 'ru')[];
   globals: {
     header: Header;
+    seo: Seo;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
+    seo: SeoSelect<false> | SeoSelect<true>;
   };
   locale: 'en' | 'uk' | 'ru';
   user: User | PayloadMcpApiKey;
@@ -837,6 +841,39 @@ export interface ContactUsBlock {
   blockType: 'contactUs';
 }
 /**
+ * Статті блогу. Стоять на сторінці /blog, кожна має свою адресу /blog/<slug>
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles".
+ */
+export interface Article {
+  id: number;
+  title: string;
+  /**
+   * Унікальна адреса сторінки в URL (автоматично форматується)
+   */
+  slug: string;
+  /**
+   * 1–2 речення до 160 знаків. Їх видно під заголовком і в Google
+   */
+  description: string;
+  /**
+   * Від 1 до 5. Дає статті малюнок і посилання на цей урок у кінці
+   */
+  day: number;
+  sections: {
+    heading?: string | null;
+    /**
+     * Порожній рядок починає новий абзац
+     */
+    text: string;
+    id?: string | null;
+  }[];
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Ключі для редагування сайту через MCP (наприклад, з Claude Code). Ключ дає доступ лише до позначених дій.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -870,6 +907,20 @@ export interface PayloadMcpApiKey {
      */
     delete?: boolean | null;
   };
+  articles?: {
+    /**
+     * Allow clients to find articles.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create articles.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to delete articles.
+     */
+    delete?: boolean | null;
+  };
   media?: {
     /**
      * Allow clients to find media.
@@ -894,15 +945,29 @@ export interface PayloadMcpApiKey {
      */
     find?: boolean | null;
   };
+  seo?: {
+    /**
+     * Allow clients to find seo global.
+     */
+    find?: boolean | null;
+  };
   'payload-mcp-tool'?: {
     /**
-     * Edit single values of a page; everything not mentioned is preserved. Call findPages with the id and draft: true first to see the structure. The page keeps its status: a published page changes on the live site at once, a draft stays a draft. Replace "/_status" with "draft" to save the edit as a draft beside the live version, or with "published" to publish.
+     * Edit single values of a page; everything not mentioned is preserved. Call findPages with the id and draft: true first to see the structure. The document keeps its status: a published one changes on the live site at once, a draft stays a draft. Replace "/_status" with "draft" to save the edit as a draft beside the live version, or with "published" to publish.
      */
     updatePage?: boolean | null;
+    /**
+     * Edit single values of a blog article; everything not mentioned is preserved. Call findArticles with the id and draft: true first to see the structure. The document keeps its status: a published one changes on the live site at once, a draft stays a draft. Replace "/_status" with "draft" to save the edit as a draft beside the live version, or with "published" to publish.
+     */
+    updateArticle?: boolean | null;
     /**
      * Edit single values of the site header; everything not mentioned is preserved. Call findHeader first to see the structure. Changes are live at once.
      */
     updateHeader?: boolean | null;
+    /**
+     * Edit single values of the Google title and description of the blog and the timer; everything not mentioned is preserved. Call findSeo first to see the structure. Changes are live at once.
+     */
+    updateSeo?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -946,6 +1011,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'pages';
         value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'articles';
+        value: number | Article;
       } | null)
     | ({
         relationTo: 'payload-mcp-api-keys';
@@ -1562,6 +1631,26 @@ export interface ContactUsBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "articles_select".
+ */
+export interface ArticlesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  description?: T;
+  day?: T;
+  sections?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-mcp-api-keys_select".
  */
 export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
@@ -1569,6 +1658,13 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
   label?: T;
   description?: T;
   pages?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        delete?: T;
+      };
+  articles?:
     | T
     | {
         find?: T;
@@ -1588,11 +1684,18 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
     | {
         find?: T;
       };
+  seo?:
+    | T
+    | {
+        find?: T;
+      };
   'payload-mcp-tool'?:
     | T
     | {
         updatePage?: T;
+        updateArticle?: T;
         updateHeader?: T;
+        updateSeo?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1703,6 +1806,35 @@ export interface Header {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo".
+ */
+export interface Seo {
+  id: number;
+  blog?: {
+    /**
+     * До 60 знаків. Порожнє поле лишає стандартний текст
+     */
+    title?: string | null;
+    /**
+     * До 160 знаків. Порожнє поле лишає стандартний текст
+     */
+    description?: string | null;
+  };
+  timer?: {
+    /**
+     * До 60 знаків. Порожнє поле лишає стандартний текст
+     */
+    title?: string | null;
+    /**
+     * До 160 знаків. Порожнє поле лишає стандартний текст
+     */
+    description?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -1725,6 +1857,27 @@ export interface HeaderSelect<T extends boolean = true> {
   ctaText?: T;
   url?: T;
   ctaArrowIcon?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo_select".
+ */
+export interface SeoSelect<T extends boolean = true> {
+  blog?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  timer?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
