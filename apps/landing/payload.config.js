@@ -7,6 +7,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { Media, Pages } from "./shared/collections";
 import { Header } from "./shared/collections/globals";
+import { contentMcpPlugin, restrictKeysToMcp } from "./shared/lib/mcp/mcp-plugin";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -30,6 +31,7 @@ export default buildConfig({
         Pages,
     ],
     globals: [Header],
+    onInit: restrictKeysToMcp,
     editor: lexicalEditor({}),
     secret:
         process.env.PAYLOAD_SECRET || "your-secret-key-change-in-production",
@@ -43,6 +45,7 @@ export default buildConfig({
         push: false,
     }),
     plugins: [
+        contentMcpPlugin,
         s3Storage({
             collections: {
                 media: true,
