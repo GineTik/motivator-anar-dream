@@ -9,6 +9,21 @@ export const Header: GlobalConfig = {
 	},
 	fields: [
 		{
+			name: "style",
+			type: "select",
+			label: "Стиль шапки",
+			required: true,
+			defaultValue: "default",
+			options: [
+				{ label: "Дефолт", value: "default" },
+				{ label: "Мінімалізм", value: "minimal" },
+			],
+			admin: {
+				description:
+					"Дефолт: біла плашка з усім меню. Мінімалізм: без плашки, у меню лише посилання на окремі сторінки (напр. /blog, /timer), без секцій головної та підпунктів",
+			},
+		},
+		{
 			name: "logo",
 			type: "upload",
 			label: "Логотип",

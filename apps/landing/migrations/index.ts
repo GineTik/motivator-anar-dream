@@ -14,6 +14,7 @@ import * as migration_20260225_132615_remove_email_inputs from './20260225_13261
 import * as migration_20260227_101043_add_button_href from './20260227_101043_add_button_href';
 import * as migration_20260307_083011_smart_link_fields from './20260307_083011_smart_link_fields';
 import * as migration_20260330_073839 from './20260330_073839';
+import * as migration_20270101_094632_add_header_style from './20270101_094632_add_header_style';
 
 export const migrations = [
   {
@@ -94,6 +95,11 @@ export const migrations = [
   {
     up: migration_20260330_073839.up,
     down: migration_20260330_073839.down,
-    name: '20260330_073839'
+    name: '20260330_073839',
+  },
+  {
+    up: migration_20270101_094632_add_header_style.up,
+    down: migration_20270101_094632_add_header_style.down,
+    name: '20270101_094632_add_header_style'
   },
 ];

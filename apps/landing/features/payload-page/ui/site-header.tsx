@@ -6,6 +6,7 @@ import { buttonVariants } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
 import { SmartLink } from "@/shared/ui/smart-link";
 import { resolveHref } from "../lib/resolve-href";
+import { SiteLogo } from "./site-logo";
 
 interface SiteHeaderProps {
 	data: Header;
@@ -15,9 +16,6 @@ export function SiteHeader({ data }: SiteHeaderProps) {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 	const [openDropdown, setOpenDropdown] = useState<number | null>(null);
 	const dropdownTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-	const logoUrl =
-		typeof data.logo === "object" && data.logo?.url ? data.logo.url : null;
 
 	const navLinks = data.navLinks || [];
 
@@ -48,26 +46,7 @@ export function SiteHeader({ data }: SiteHeaderProps) {
 			<div className="max-w-[1200px] w-full mx-auto">
 				<div className="bg-white rounded-2xl ring-4 ring-white/50 px-5 sm:px-8 md:px-10 py-4 sm:py-5 flex items-center justify-between">
 					{/* Left — Logo */}
-					<div className="flex-shrink-0">
-						<a
-							href="/"
-							aria-label="home"
-							className="inline-flex items-center gap-2 no-underline"
-						>
-							{logoUrl ? (
-								<img
-									loading="lazy"
-									src={logoUrl}
-									alt=""
-									className="h-8 sm:h-9 w-auto"
-								/>
-							) : (
-								<span className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-xl sm:text-2xl font-bold tracking-[-0.02em]">
-									Anara Dreams
-								</span>
-							)}
-						</a>
-					</div>
+					<SiteLogo logo={data.logo} />
 
 					{/* Center — Desktop Navigation */}
 					<nav className="hidden lg:flex">
