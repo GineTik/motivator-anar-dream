@@ -192,6 +192,22 @@ Payload CMS інтегрований в Next.js додаток:
 
 Детальніше: [docs/02-payload-cms.md](./docs/02-payload-cms.md)
 
+### Редагування контенту через MCP
+
+Сторінки, медіа та шапку сайту можна редагувати з MCP-клієнта (наприклад, Claude Code). Адреса сервера: `/api/mcp`.
+
+1. Увійдіть в `/admin`, у розділі **MCP** відкрийте **MCP ключі** → **Create New**.
+2. Поставте **Enable API Key** (ключ згенерується), у полі **User** оберіть свого користувача, у **Label** впишіть назву.
+3. Праворуч позначте дозволені дії: `Find`, `Create`, `Update`, `Delete` для **Pages**, **Media** та **Header**. `updatePage` і `updateHeader` у блоці **Tools** увімкнені одразу.
+4. Натисніть **Save** і скопіюйте **API Key**.
+5. Підключіть сервер:
+
+```bash
+claude mcp add --transport http anar-dreams https://anardreams.guru/api/mcp --header "Authorization: Bearer YOUR_API_KEY"
+```
+
+Зміни опублікованої сторінки та шапки одразу видно на сайті. Щоб відкликати доступ, видаліть ключ. Не додавайте ключ у репозиторій.
+
 ## 🔐 Supabase
 
 Supabase клієнти налаштовані для:
