@@ -11,6 +11,8 @@ export default defineConfig({
 		globals: true,
 		setupFiles: ["./vitest.setup.ts"],
 	},
+	// Vite cannot load the string plugins Next.js expects in postcss.config.js.
+	css: { postcss: {} },
 	resolve: {
 		alias: {
 			"@": path.resolve(__dirname, "."),

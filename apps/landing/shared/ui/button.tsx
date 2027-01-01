@@ -21,6 +21,8 @@ const buttonVariants = cva(
 				].join(" "),
 				solid:
 					"bg-brand-primary text-white rounded-xl font-semibold transition-colors duration-300 hover:bg-brand-purple",
+				white:
+					"bg-white text-brand-primary rounded-full border-0 transition-colors duration-300 hover:bg-brand-shadow-overlay-end",
 				secondary:
 					"bg-brand-accent text-white rounded-full border-0 transition-colors duration-300 hover:bg-brand-primary",
 			},

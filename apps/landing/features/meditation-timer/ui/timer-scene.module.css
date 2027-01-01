@@ -1,0 +1,29 @@
+/* One breath: about five seconds in and five seconds out. */
+.breath {
+	transform-origin: 50% 60%;
+	animation: breath 5s ease-in-out infinite alternate;
+}
+
+.glow {
+	background: radial-gradient(circle at 50% 22%, rgba(255, 246, 214, 0.75), rgba(255, 236, 200, 0) 46%);
+	animation: glow 5s ease-in-out infinite alternate;
+}
+
+@keyframes breath {
+	to {
+		transform: scale(1.045);
+	}
+}
+
+@keyframes glow {
+	from {
+		opacity: 0.35;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.breath,
+	.glow {
+		animation: none;
+	}
+}
