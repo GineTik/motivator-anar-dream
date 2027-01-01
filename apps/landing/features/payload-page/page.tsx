@@ -2,7 +2,10 @@ import { notFound } from "next/navigation";
 import { getPayload } from "payload";
 
 import config from "@/payload.config";
-import { languageAlternates, type Locale } from "@/shared/lib/i18n/locales";
+import type { Locale } from "@/shared/lib/i18n/locales";
+import { pageMetadata } from "@/shared/lib/seo/page-metadata";
+import { SITE_URL } from "@/shared/lib/site-url";
+import { JsonLd } from "@/shared/ui/json-ld";
 import { RenderBlocks } from "./ui/render-blocks";
 
 interface PageProps {
@@ -26,18 +29,17 @@ export async function generateMetadata({ params }: PageProps) {
 	if (!page) return {};
 
 	return {
-		title: page.seo?.title || page.title,
-		description: page.seo?.description,
 		keywords: page.seo?.keywords,
-		alternates: languageAlternates("/", locale),
-		openGraph: {
+		...pageMetadata({
 			title: page.seo?.title || page.title,
-			description: page.seo?.description,
-			images:
+			description: page.seo?.description ?? undefined,
+			path: "/",
+			locale,
+			image:
 				typeof page.seo?.ogImage === "object" && page.seo.ogImage?.url
-					? [page.seo.ogImage.url]
-					: [],
-		},
+					? page.seo.ogImage.url
+					: undefined,
+		}),
 	};
 }
 
@@ -46,5 +48,10 @@ export default async function Page({ params }: PageProps) {
 	const page = await findHome(locale);
 	if (!page) notFound();
 
-	return <RenderBlocks blocks={page.blocks} />;
+	return (
+		<>
+			<JsonLd data={{ "@type": "WebSite", name: "Anar Dreams", url: SITE_URL }} />
+			<RenderBlocks blocks={page.blocks} />
+		</>
+	);
 }

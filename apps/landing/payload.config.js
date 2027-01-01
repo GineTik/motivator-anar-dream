@@ -5,8 +5,8 @@ import { s3Storage } from "@payloadcms/storage-s3";
 import sharp from "sharp";
 import path from "path";
 import { fileURLToPath } from "url";
-import { Media, Pages } from "./shared/collections";
-import { Header } from "./shared/collections/globals";
+import { Articles, Media, Pages } from "./shared/collections";
+import { Header, Seo } from "./shared/collections/globals";
 import { contentMcpPlugin, restrictKeysToMcp } from "./shared/lib/mcp/mcp-plugin";
 
 const filename = fileURLToPath(import.meta.url);
@@ -29,8 +29,9 @@ export default buildConfig({
         },
         Media,
         Pages,
+        Articles,
     ],
-    globals: [Header],
+    globals: [Header, Seo],
     onInit: restrictKeysToMcp,
     editor: lexicalEditor({}),
     secret:

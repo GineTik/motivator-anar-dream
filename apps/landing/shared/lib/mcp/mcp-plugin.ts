@@ -1,7 +1,7 @@
 import { mcpPlugin } from "@payloadcms/plugin-mcp";
 import type { Payload } from "payload";
 import { Pages } from "../../collections/pages";
-import { updateHeaderTool, updatePageTool } from "./edit-tools";
+import { editTools } from "./edit-tools";
 
 const blockTypes = Pages.fields.flatMap((field) =>
 	field.type === "blocks" ? field.blocks.map(({ slug }) => slug) : [],
@@ -14,6 +14,11 @@ export const contentMcpPlugin = mcpPlugin({
 			enabled: { find: true, create: true, delete: true },
 			description: `Pages of the site. The home page has the slug "home". New pages are drafts unless _status is "published". Each item of blocks needs a blockType, one of: ${blockTypes.join(", ")}. Most texts have defaults, so a block added with only its blockType shows its fields in the response.`,
 		},
+		articles: {
+			enabled: { find: true, create: true, delete: true },
+			description:
+				"Blog articles, each at /blog/<slug>. New articles are drafts unless _status is \"published\". A create call fills one language; add the others with updateArticle, one call per language.",
+		},
 		media: {
 			enabled: true,
 			description:
@@ -22,8 +27,13 @@ export const contentMcpPlugin = mcpPlugin({
 	},
 	globals: {
 		header: { enabled: { find: true }, description: "Site header: logo, navigation, button." },
+		seo: {
+			enabled: { find: true },
+			description:
+				"Google title and description of the blog and the timer. An empty one keeps the default text. The home page has its own in the seo field of the page.",
+		},
 	},
-	mcp: { tools: [updatePageTool, updateHeaderTool] },
+	mcp: { tools: editTools },
 	overrideAuth: async (req, getDefaultMcpAccessSettings) => {
 		const settings = await getDefaultMcpAccessSettings();
 		// Custom tools only receive the request, and the plugin leaves its user empty.
