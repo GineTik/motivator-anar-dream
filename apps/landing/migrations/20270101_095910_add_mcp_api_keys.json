@@ -15345,6 +15345,14 @@
           "primaryKey": true,
           "notNull": true
         },
+        "style": {
+          "name": "style",
+          "type": "enum_header_style",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'default'"
+        },
         "logo_id": {
           "name": "logo_id",
           "type": "integer",
@@ -15618,6 +15626,14 @@
         "uk",
         "ru"
       ]
+    },
+    "public.enum_header_style": {
+      "name": "enum_header_style",
+      "schema": "public",
+      "values": [
+        "default",
+        "minimal"
+      ]
     }
   },
   "schemas": {},
@@ -15630,6 +15646,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "60328730-ce21-43c3-933c-b0274d38082a",
+  "id": "5f644971-7121-461f-aff4-97afaecdeeb5",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

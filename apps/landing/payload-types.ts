@@ -1596,6 +1596,10 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Header {
   id: number;
   /**
+   * Дефолт: біла плашка з усім меню. Мінімалізм: без плашки, у меню лише посилання на окремі сторінки (напр. /blog, /timer), без секцій головної та підпунктів
+   */
+  style: 'default' | 'minimal';
+  /**
    * Логотип який відображається у верхній частині сайту
    */
   logo?: (number | null) | Media;
@@ -1651,6 +1655,7 @@ export interface Header {
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
+  style?: T;
   logo?: T;
   navLinks?:
     | T
