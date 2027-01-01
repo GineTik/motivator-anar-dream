@@ -1,4 +1,5 @@
 import type { Block } from "payload";
+import { hiddenField } from "../fields/hidden-field";
 import { smartUrlField } from "../fields/smart-url-field";
 
 export const HeroBlock: Block = {
@@ -9,6 +10,32 @@ export const HeroBlock: Block = {
         plural: "Головні банери",
     },
     fields: [
+        hiddenField(),
+        {
+            name: "badge",
+            type: "group",
+            label: "Бейдж",
+            fields: [
+                {
+                    name: "icon",
+                    type: "upload",
+                    label: "Іконка бейджу",
+                    relationTo: "media",
+                    required: false,
+                },
+                {
+                    name: "text",
+                    type: "text",
+                    label: "Текст бейджу",
+                    required: true,
+                    localized: true,
+                    defaultValue: "Space for inner awakening",
+                    admin: {
+                        description: "Короткий текст над заголовком секції",
+                    },
+                },
+            ],
+        },
         {
             name: "heading",
             type: "text",
@@ -57,6 +84,17 @@ export const HeroBlock: Block = {
                     },
                 },
             ],
+        },
+        {
+            name: "personImage",
+            type: "upload",
+            label: "Зображення людини",
+            relationTo: "media",
+            required: false,
+            admin: {
+                description:
+                    "Фото людини з прозорим фоном, обрізане вище пояса",
+            },
         },
     ],
 };

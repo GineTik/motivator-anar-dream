@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { HeroBlock } from "./blocks/hero-block";
+import { SkyHeroBlock } from "./blocks/sky-hero-block";
 import { ProcessBlock } from "./blocks/process-block";
 import { PricingBlock } from "./blocks/pricing-block";
 import { PricingAltBlock } from "./blocks/pricing-alt-block";
@@ -66,6 +67,7 @@ export const Pages: CollectionConfig = {
             label: "Блоки сторінки",
             blocks: [
                 HeroBlock,
+                SkyHeroBlock,
                 ProcessBlock,
                 PricingBlock,
                 PricingAltBlock,

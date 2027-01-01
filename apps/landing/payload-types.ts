@@ -238,6 +238,7 @@ export interface Page {
    */
   blocks: (
     | HeroBlock
+    | SkyHeroBlock
     | ProcessBlock
     | PricingBlock
     | PricingAltBlock
@@ -275,6 +276,17 @@ export interface Page {
  */
 export interface HeroBlock {
   /**
+   * Секція лишається тут з усіма текстами, але на сайті її не видно
+   */
+  isHidden?: boolean | null;
+  badge: {
+    icon?: (number | null) | Media;
+    /**
+     * Короткий текст над заголовком секції
+     */
+    text: string;
+  };
+  /**
    * Головний заголовок секції
    */
   heading: string;
@@ -293,9 +305,39 @@ export interface HeroBlock {
      */
     openInNewTab?: boolean | null;
   };
+  /**
+   * Фото людини з прозорим фоном, обрізане вище пояса
+   */
+  personImage?: (number | null) | Media;
   id?: string | null;
   blockName?: string | null;
   blockType: 'hero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SkyHeroBlock".
+ */
+export interface SkyHeroBlock {
+  /**
+   * Секція лишається тут з усіма текстами, але на сайті її не видно
+   */
+  isHidden?: boolean | null;
+  /**
+   * Великий напис у небі, найкраще до п'яти слів
+   */
+  heading: string;
+  subtitle: string;
+  ctaButton: {
+    text: string;
+    /**
+     * Введіть зовнішнє посилання або оберіть сторінку/секцію зі списку
+     */
+    url?: string | null;
+    openInNewTab?: boolean | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'skyHero';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1056,6 +1098,7 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         hero?: T | HeroBlockSelect<T>;
+        skyHero?: T | SkyHeroBlockSelect<T>;
         process?: T | ProcessBlockSelect<T>;
         pricing?: T | PricingBlockSelect<T>;
         pricingAlt?: T | PricingAltBlockSelect<T>;
@@ -1088,6 +1131,32 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "HeroBlock_select".
  */
 export interface HeroBlockSelect<T extends boolean = true> {
+  isHidden?: T;
+  badge?:
+    | T
+    | {
+        icon?: T;
+        text?: T;
+      };
+  heading?: T;
+  subtitle?: T;
+  ctaButton?:
+    | T
+    | {
+        text?: T;
+        url?: T;
+        openInNewTab?: T;
+      };
+  personImage?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SkyHeroBlock_select".
+ */
+export interface SkyHeroBlockSelect<T extends boolean = true> {
+  isHidden?: T;
   heading?: T;
   subtitle?: T;
   ctaButton?:
