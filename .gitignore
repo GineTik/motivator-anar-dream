@@ -40,3 +40,6 @@ Thumbs.db
 *.pem
 *.tsbuildinfo
 .vercel
+
+# Sumi design canvases
+.sumi/
