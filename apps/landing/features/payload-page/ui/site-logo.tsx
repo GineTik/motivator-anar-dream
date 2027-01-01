@@ -1,25 +1,40 @@
 import type { Header } from "@/payload-types";
+import { cn } from "@/shared/lib/utils";
 
 interface SiteLogoProps {
 	logo: Header["logo"];
+	/** Shows the site's name beside the logo image on wide screens. */
+	hasName?: boolean;
+	onClick?: () => void;
 }
 
-export function SiteLogo({ logo }: SiteLogoProps) {
+export function SiteLogo({ logo, hasName, onClick }: SiteLogoProps) {
+	const logoUrl = typeof logo === "object" && logo?.url;
+
 	return (
 		<a
 			href="/"
 			aria-label="home"
-			className="inline-flex flex-shrink-0 items-center gap-2 no-underline"
+			onClick={onClick}
+			className="inline-flex flex-shrink-0 items-center gap-3 no-underline"
 		>
-			{typeof logo === "object" && logo?.url ? (
+			{logoUrl && (
 				<img
 					loading="lazy"
-					src={logo.url}
+					src={logoUrl}
 					alt=""
 					className="h-8 sm:h-9 w-auto"
 				/>
-			) : (
-				<span className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-xl sm:text-2xl font-bold tracking-[-0.02em]">
+			)}
+			{(!logoUrl || hasName) && (
+				<span
+					className={cn(
+						"text-brand-primary font-[family-name:var(--font-inter-tight)] tracking-[-0.02em]",
+						logoUrl
+							? "hidden sm:inline text-xl font-semibold"
+							: "text-xl sm:text-2xl font-bold",
+					)}
+				>
 					Anara Dreams
 				</span>
 			)}
