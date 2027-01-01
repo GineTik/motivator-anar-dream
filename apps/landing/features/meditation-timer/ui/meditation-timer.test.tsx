@@ -61,10 +61,8 @@ const press = async (name: string) => {
 };
 
 const pick = async (name: string) => {
-	const option = screen.getByRole<HTMLOptionElement>("option", { name });
-	fireEvent.change(screen.getByRole("combobox", { name: "Звук" }), {
-		target: { value: option.value },
-	});
+	fireEvent.click(screen.getByRole("combobox", { name: "Звук" }));
+	fireEvent.click(screen.getByRole("option", { name }));
 	await loadSounds();
 };
 
@@ -144,6 +142,22 @@ describe("MeditationTimer", () => {
 		expect(playing("ocean")).toHaveLength(1);
 		expect(playing("birds")[1].stop).toHaveBeenCalledTimes(2);
 		expect(bellTimes()).toEqual([0, 300, 304]);
+	});
+
+	it("chooses a sound from the keyboard, and Escape keeps the current one", async () => {
+		const select = screen.getByRole("combobox", { name: "Звук" });
+		fireEvent.keyDown(select, { key: "ArrowDown" });
+		fireEvent.keyDown(select, { key: "ArrowDown" });
+		fireEvent.click(select);
+		await loadSounds();
+		expect(select.textContent).toBe("Птицы");
+		expect(playing("birds")).toHaveLength(1);
+
+		fireEvent.keyDown(select, { key: "ArrowDown" });
+		fireEvent.keyDown(select, { key: "End" });
+		fireEvent.keyDown(select, { key: "Escape" });
+		expect(select.getAttribute("aria-expanded")).toBe("false");
+		expect(select.textContent).toBe("Птицы");
 	});
 
 	it("silences the bells too when no sound is chosen", async () => {
