@@ -94,7 +94,7 @@ export function IntegrationBlock({ block }: IntegrationBlockProps) {
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
 								</div>
 								<div className="flex">
-									<div className="text-brand-primary tracking-[-0.03em] font-[family-name:var(--font-inter-tight)] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
+									<div className="text-brand-primary tracking-[-0.03em] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
 										{block.badge?.text}
 									</div>
 								</div>
@@ -108,7 +108,7 @@ export function IntegrationBlock({ block }: IntegrationBlockProps) {
 							style={{ transitionDelay: "100ms" }}
 						>
 							<div>
-								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-[52px] font-medium leading-[60px] text-center max-md:text-5xl max-md:leading-[56px] max-sm:text-4xl max-sm:leading-[44px]">
+								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[52px] font-medium leading-[60px] text-center max-md:text-5xl max-md:leading-[56px] max-sm:text-4xl max-sm:leading-[44px]">
 									{block.heading}
 								</h2>
 							</div>
@@ -162,7 +162,7 @@ export function IntegrationBlock({ block }: IntegrationBlockProps) {
 								}
               `}
 						>
-							<div className="text-brand-primary mb-0 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 text-center">
+							<div className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">
 								{block.description}
 							</div>
 
@@ -174,10 +174,10 @@ export function IntegrationBlock({ block }: IntegrationBlockProps) {
 								<div className="flex gap-6 justify-start items-center max-md:gap-[18px] max-sm:gap-[14px]">
 									<div className="h-6 overflow-hidden">
 										<div className="flex flex-col transition-transform duration-300 group-hover:-translate-y-6">
-											<div className="text-brand-primary tracking-[-0.01em] font-[family-name:var(--font-inter-tight)] text-base font-medium leading-6">
+											<div className="text-brand-primary tracking-[-0.01em] text-base font-medium leading-6">
 												{block.linkText}
 											</div>
-											<div className="bg-gradient-to-r from-brand-gradient-from to-brand-gradient-to bg-clip-text text-transparent tracking-[-0.01em] font-[family-name:var(--font-inter-tight)] text-base font-medium leading-6">
+											<div className="bg-gradient-to-r from-brand-gradient-from to-brand-gradient-to bg-clip-text text-transparent tracking-[-0.01em] text-base font-medium leading-6">
 												{block.linkText}
 											</div>
 										</div>

@@ -54,7 +54,7 @@ export function CtaBlock({ block }: CtaBlockProps) {
 								<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
 							</div>
 							<div className="flex">
-								<div className="text-brand-primary tracking-[-0.03em] font-[family-name:var(--font-inter-tight)] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
+								<div className="text-brand-primary tracking-[-0.03em] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
 									{block.badge?.text}
 								</div>
 							</div>
@@ -68,12 +68,12 @@ export function CtaBlock({ block }: CtaBlockProps) {
 						style={{ transitionDelay: "100ms" }}
 					>
 						<div className="max-w-[697px] mx-auto">
-							<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-[42px] leading-[50px] sm:text-[52px] sm:leading-[60px] lg:text-[56px] lg:leading-[64px] xl:text-[62px] xl:leading-[70px] font-medium text-center">
+							<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[42px] leading-[50px] sm:text-[52px] sm:leading-[60px] lg:text-[56px] lg:leading-[64px] xl:text-[62px] xl:leading-[70px] font-medium text-center">
 								{block.heading}
 							</h2>
 						</div>
 						<div className="max-w-[600px] mx-auto mt-4 sm:mt-5">
-							<div className="text-brand-primary mb-0 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 text-center">
+							<div className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">
 								{block.subtitle}
 							</div>
 						</div>

@@ -77,7 +77,7 @@ export function TestimonialBlock({ block }: TestimonialBlockProps) {
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
 								</div>
 								<div className="flex">
-									<div className="text-brand-primary tracking-[-0.03em] font-[family-name:var(--font-inter-tight)] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
+									<div className="text-brand-primary tracking-[-0.03em] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
 										{block.badge?.text}
 									</div>
 								</div>
@@ -91,12 +91,12 @@ export function TestimonialBlock({ block }: TestimonialBlockProps) {
 							style={{ transitionDelay: "100ms" }}
 						>
 							<div>
-								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-[52px] font-medium leading-[60px] text-center max-md:text-5xl max-md:leading-[56px] max-sm:text-4xl max-sm:leading-[44px]">
+								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[52px] font-medium leading-[60px] text-center max-md:text-5xl max-md:leading-[56px] max-sm:text-4xl max-sm:leading-[44px]">
 									{block.heading}
 								</h2>
 							</div>
 							<div>
-								<div className="text-brand-primary mb-0 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 text-center">
+								<div className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">
 									{block.subtitle}
 								</div>
 							</div>
@@ -165,7 +165,7 @@ export function TestimonialBlock({ block }: TestimonialBlockProps) {
 											)}
 											{!logoUrl && (
 												<div
-													className={`font-[family-name:var(--font-inter-tight)] text-xl leading-[30px] font-normal ${
+													className={`text-xl leading-[30px] font-normal ${
 														isHighlighted ? "text-white" : "text-brand-primary"
 													} max-md:text-lg max-md:leading-7 max-sm:text-lg max-sm:leading-7`}
 												>
@@ -178,7 +178,7 @@ export function TestimonialBlock({ block }: TestimonialBlockProps) {
 										<div className="flex flex-col gap-[14px]">
 											{logoUrl && (
 												<div
-													className={`font-[family-name:var(--font-inter-tight)] text-xl leading-[30px] font-normal ${
+													className={`text-xl leading-[30px] font-normal ${
 														isHighlighted ? "text-white" : "text-brand-primary"
 													} max-md:text-lg max-md:leading-7 max-sm:text-lg max-sm:leading-7`}
 												>
@@ -190,7 +190,7 @@ export function TestimonialBlock({ block }: TestimonialBlockProps) {
 											<div className="flex gap-[10px] justify-between items-center">
 												<div className="flex flex-col">
 													<div
-														className={`tracking-[-0.01em] font-[family-name:var(--font-inter-tight)] text-base font-medium leading-6 ${
+														className={`tracking-[-0.01em] text-base font-medium leading-6 ${
 															isHighlighted
 																? "text-white"
 																: "text-brand-primary"
@@ -199,7 +199,7 @@ export function TestimonialBlock({ block }: TestimonialBlockProps) {
 														{testimonial.authorName}
 													</div>
 													<div
-														className={`tracking-[-0.03em] font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 mt-[2px] ${
+														className={`tracking-[-0.03em] text-base font-normal leading-6 mt-[2px] ${
 															isHighlighted
 																? "text-brand-testimonial-tagline-white"
 																: "text-brand-testimonial-tagline"

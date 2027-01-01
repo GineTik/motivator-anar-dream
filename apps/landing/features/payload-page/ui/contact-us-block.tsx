@@ -137,7 +137,7 @@ export function ContactUsBlock({ block }: ContactUsBlockProps) {
 								<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
 							</div>
 							<div className="flex">
-								<div className="text-brand-primary tracking-[-0.03em] font-[family-name:var(--font-inter-tight)] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
+								<div className="text-brand-primary tracking-[-0.03em] text-base leading-6 font-normal max-sm:text-sm max-sm:leading-[22px]">
 									{block.badge?.text}
 								</div>
 							</div>
@@ -150,7 +150,7 @@ export function ContactUsBlock({ block }: ContactUsBlockProps) {
 						className={`w-full mt-3 sm:mt-4 md:mt-5 ${fadeClass(isVisible)}`}
 						style={{ transitionDelay: "100ms" }}
 					>
-						<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-[42px] leading-[50px] sm:text-[52px] sm:leading-[60px] font-medium text-center max-sm:text-4xl max-sm:leading-[44px]">
+						<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[42px] leading-[50px] sm:text-[52px] sm:leading-[60px] font-medium text-center max-sm:text-4xl max-sm:leading-[44px]">
 							{block.heading}
 						</h2>
 					</div>
@@ -160,7 +160,7 @@ export function ContactUsBlock({ block }: ContactUsBlockProps) {
 						className={`max-w-[600px] mx-auto mt-4 sm:mt-5 ${fadeClass(isVisible)}`}
 						style={{ transitionDelay: "150ms" }}
 					>
-						<p className="text-brand-primary-alpha mb-0 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 text-center">
+						<p className="text-brand-primary-alpha mb-0 text-base font-normal leading-6 text-center">
 							{block.subtitle}
 						</p>
 					</div>
@@ -174,10 +174,10 @@ export function ContactUsBlock({ block }: ContactUsBlockProps) {
 					<div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
 						{/* Left: Contact Info */}
 						<div className="flex flex-col">
-							<h3 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-2xl sm:text-[28px] font-medium leading-8 sm:leading-9">
+							<h3 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-2xl sm:text-[28px] font-medium leading-8 sm:leading-9">
 								{block.cardHeading}
 							</h3>
-							<p className="text-brand-primary-alpha mb-0 mt-3 sm:mt-4 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6">
+							<p className="text-brand-primary-alpha mb-0 mt-3 sm:mt-4 text-base font-normal leading-6">
 								{block.cardDescription}
 							</p>
 
@@ -197,7 +197,7 @@ export function ContactUsBlock({ block }: ContactUsBlockProps) {
 										<div className="flex-shrink-0 w-12 h-12 rounded-full bg-brand-contact-icon-bg flex items-center justify-center text-brand-purple">
 											<ContactIcon type={item.type || "email"} />
 										</div>
-										<span className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-base sm:text-lg font-medium leading-6">
+										<span className="text-brand-primary text-base sm:text-lg font-medium leading-6">
 											{item.value}
 										</span>
 									</div>
@@ -213,61 +213,61 @@ export function ContactUsBlock({ block }: ContactUsBlockProps) {
 							<form className="flex flex-col gap-5" onSubmit={(e) => e.preventDefault()}>
 								{/* Name */}
 								<div className="flex flex-col gap-1.5">
-									<label className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-sm sm:text-base font-medium leading-6">
+									<label className="text-brand-primary text-sm sm:text-base font-medium leading-6">
 										{block.formFields?.nameLabel}
 									</label>
 									<input
 										type="text"
 										placeholder={block.formFields?.namePlaceholder || "Enter your Name"}
-										className="border border-brand-contact-input-border bg-white text-brand-primary rounded-xl h-12 sm:h-[52px] px-4 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 focus:border-brand-purple-light focus:outline-none placeholder:text-brand-contact-input-placeholder placeholder:font-[family-name:var(--font-inter-tight)] placeholder:text-base placeholder:font-normal"
+										className="border border-brand-contact-input-border bg-white text-brand-primary rounded-xl h-12 sm:h-[52px] px-4 text-base font-normal leading-6 focus:border-brand-purple-light focus:outline-none placeholder:text-brand-contact-input-placeholder placeholder:text-base placeholder:font-normal"
 									/>
 								</div>
 
 								{/* Email */}
 								<div className="flex flex-col gap-1.5">
-									<label className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-sm sm:text-base font-medium leading-6">
+									<label className="text-brand-primary text-sm sm:text-base font-medium leading-6">
 										{block.formFields?.emailLabel}
 									</label>
 									<input
 										type="email"
 										placeholder={block.formFields?.emailPlaceholder || "Enter your email"}
-										className="border border-brand-contact-input-border bg-white text-brand-primary rounded-xl h-12 sm:h-[52px] px-4 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 focus:border-brand-purple-light focus:outline-none placeholder:text-brand-contact-input-placeholder placeholder:font-[family-name:var(--font-inter-tight)] placeholder:text-base placeholder:font-normal"
+										className="border border-brand-contact-input-border bg-white text-brand-primary rounded-xl h-12 sm:h-[52px] px-4 text-base font-normal leading-6 focus:border-brand-purple-light focus:outline-none placeholder:text-brand-contact-input-placeholder placeholder:text-base placeholder:font-normal"
 									/>
 								</div>
 
 								{/* Phone */}
 								<div className="flex flex-col gap-1.5">
-									<label className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-sm sm:text-base font-medium leading-6">
+									<label className="text-brand-primary text-sm sm:text-base font-medium leading-6">
 										{block.formFields?.phoneLabel}
 									</label>
 									<input
 										type="tel"
 										placeholder={block.formFields?.phonePlaceholder || "(+123)"}
-										className="border border-brand-contact-input-border bg-white text-brand-primary rounded-xl h-12 sm:h-[52px] px-4 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 focus:border-brand-purple-light focus:outline-none placeholder:text-brand-contact-input-placeholder placeholder:font-[family-name:var(--font-inter-tight)] placeholder:text-base placeholder:font-normal"
+										className="border border-brand-contact-input-border bg-white text-brand-primary rounded-xl h-12 sm:h-[52px] px-4 text-base font-normal leading-6 focus:border-brand-purple-light focus:outline-none placeholder:text-brand-contact-input-placeholder placeholder:text-base placeholder:font-normal"
 									/>
 								</div>
 
 								{/* Company Name */}
 								<div className="flex flex-col gap-1.5">
-									<label className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-sm sm:text-base font-medium leading-6">
+									<label className="text-brand-primary text-sm sm:text-base font-medium leading-6">
 										{block.formFields?.companyLabel}
 									</label>
 									<input
 										type="text"
 										placeholder={block.formFields?.companyPlaceholder || "Enter your company name"}
-										className="border border-brand-contact-input-border bg-white text-brand-primary rounded-xl h-12 sm:h-[52px] px-4 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 focus:border-brand-purple-light focus:outline-none placeholder:text-brand-contact-input-placeholder placeholder:font-[family-name:var(--font-inter-tight)] placeholder:text-base placeholder:font-normal"
+										className="border border-brand-contact-input-border bg-white text-brand-primary rounded-xl h-12 sm:h-[52px] px-4 text-base font-normal leading-6 focus:border-brand-purple-light focus:outline-none placeholder:text-brand-contact-input-placeholder placeholder:text-base placeholder:font-normal"
 									/>
 								</div>
 
 								{/* Message */}
 								<div className="flex flex-col gap-1.5">
-									<label className="text-brand-primary font-[family-name:var(--font-inter-tight)] text-sm sm:text-base font-medium leading-6">
+									<label className="text-brand-primary text-sm sm:text-base font-medium leading-6">
 										{block.formFields?.messageLabel}
 									</label>
 									<textarea
 										placeholder={block.formFields?.messagePlaceholder || "Message here"}
 										rows={4}
-										className="border border-brand-contact-input-border bg-white text-brand-primary rounded-xl p-4 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 focus:border-brand-purple-light focus:outline-none resize-y placeholder:text-brand-contact-input-placeholder placeholder:font-[family-name:var(--font-inter-tight)] placeholder:text-base placeholder:font-normal"
+										className="border border-brand-contact-input-border bg-white text-brand-primary rounded-xl p-4 text-base font-normal leading-6 focus:border-brand-purple-light focus:outline-none resize-y placeholder:text-brand-contact-input-placeholder placeholder:text-base placeholder:font-normal"
 									/>
 								</div>
 

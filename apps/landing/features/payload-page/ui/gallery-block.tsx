@@ -149,7 +149,7 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 									<div className="opacity-[0.14] bg-gradient-to-b from-brand-badge-outline-from to-brand-badge-outline-to rounded-full absolute inset-0"></div>
 								</div>
 								<div className="flex">
-									<div className="text-brand-primary tracking-[-0.03em] font-[family-name:var(--font-inter-tight)] text-base leading-6 font-normal">
+									<div className="text-brand-primary tracking-[-0.03em] text-base leading-6 font-normal">
 										{block.badge?.text}
 									</div>
 								</div>
@@ -162,10 +162,10 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 							className={`flex flex-col gap-5 justify-start items-center w-full mt-5 ${fadeClass(isHeaderVisible)}`}
 							style={{ transitionDelay: "100ms" }}
 						>
-							<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 font-[family-name:var(--font-inter-tight)] text-[52px] font-medium leading-[60px] text-center max-md:text-5xl max-md:leading-[56px] max-sm:text-4xl max-sm:leading-[44px]">
+							<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[52px] font-medium leading-[60px] text-center max-md:text-5xl max-md:leading-[56px] max-sm:text-4xl max-sm:leading-[44px]">
 								{block.heading}
 							</h2>
-							<p className="text-brand-primary mb-0 font-[family-name:var(--font-inter-tight)] text-base font-normal leading-6 text-center">
+							<p className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">
 								{block.subtitle}
 							</p>
 						</div>
@@ -201,7 +201,7 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 									>
 										{isFallback ? (
 											<div className="aspect-[4/3] flex items-center justify-center">
-												<div className="text-brand-testimonial-tagline font-[family-name:var(--font-inter-tight)] text-base font-medium text-center">
+												<div className="text-brand-testimonial-tagline text-base font-medium text-center">
 													Visual representation
 												</div>
 											</div>
@@ -358,7 +358,7 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 										className="w-full h-[70vh] bg-cover bg-center flex items-center justify-center"
 										style={{ backgroundImage: `url('${FALLBACK_BG}')` }}
 									>
-										<div className="text-brand-testimonial-tagline font-[family-name:var(--font-inter-tight)] text-xs font-medium text-center">
+										<div className="text-brand-testimonial-tagline text-xs font-medium text-center">
 											Visual representation
 										</div>
 									</div>
@@ -380,7 +380,7 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 									className="w-full h-[70vh] bg-cover bg-center flex items-center justify-center"
 									style={{ backgroundImage: `url('${FALLBACK_BG}')` }}
 								>
-									<div className="text-brand-testimonial-tagline font-[family-name:var(--font-inter-tight)] text-lg font-medium text-center">
+									<div className="text-brand-testimonial-tagline text-lg font-medium text-center">
 										Visual representation
 									</div>
 								</div>
@@ -404,7 +404,7 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 										className="w-full h-[70vh] bg-cover bg-center flex items-center justify-center"
 										style={{ backgroundImage: `url('${FALLBACK_BG}')` }}
 									>
-										<div className="text-brand-testimonial-tagline font-[family-name:var(--font-inter-tight)] text-xs font-medium text-center">
+										<div className="text-brand-testimonial-tagline text-xs font-medium text-center">
 											Visual representation
 										</div>
 									</div>
@@ -423,7 +423,7 @@ export function GalleryBlock({ block }: GalleryBlockProps) {
 					{/* Image counter */}
 					<div
 						className={`
-							absolute bottom-6 left-1/2 -translate-x-1/2 z-[60] text-white/70 text-sm font-[family-name:var(--font-inter-tight)]
+							absolute bottom-6 left-1/2 -translate-x-1/2 z-[60] text-white/70 text-sm 
 							transition-all duration-300
 							${lightboxVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
 						`}
