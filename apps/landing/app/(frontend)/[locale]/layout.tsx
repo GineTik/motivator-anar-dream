@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Onest } from "next/font/google";
+import { Raleway } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getPayload } from "payload";
 import config from "@/payload.config";
@@ -10,7 +10,7 @@ import { isLocale } from "@/shared/lib/i18n/locales";
 import { cn } from "@/shared/lib/utils";
 import "../globals.css";
 
-const onest = Onest({ subsets: ["latin", "cyrillic"], variable: "--font-onest" });
+const raleway = Raleway({ subsets: ["latin", "cyrillic"], variable: "--font-raleway" });
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://anardreams.guru"),
@@ -34,7 +34,7 @@ export default async function RootLayout({
 	return (
 		<html
 			lang={locale}
-			className={cn(onest.variable, "scroll-smooth")}
+			className={cn(raleway.variable, "scroll-smooth")}
 			data-scroll-behavior="smooth"
 		>
 			<body>

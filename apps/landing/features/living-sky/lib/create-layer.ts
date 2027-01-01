@@ -8,6 +8,8 @@ export interface Scene {
 	/** From -1 to 1, where the viewer looks from. */
 	camera: { x: number; y: number };
 	seconds: number;
+	/** Which part of the photo stays on a narrower screen, from 0 (left) to 1 (right). */
+	focus: number;
 }
 
 async function loadImage(src: string) {
@@ -58,6 +60,7 @@ export async function createLayer(
 
 	const size = gl.getUniformLocation(program, "size");
 	const camera = gl.getUniformLocation(program, "camera");
+	const focus = gl.getUniformLocation(program, "focus");
 	const time = gl.getUniformLocation(program, "time");
 
 	return (scene: Scene) => {
@@ -70,6 +73,7 @@ export async function createLayer(
 		}
 		gl.uniform2f(size, scene.width, scene.height);
 		gl.uniform2f(camera, scene.camera.x, scene.camera.y);
+		gl.uniform1f(focus, scene.focus);
 		gl.uniform1f(time, scene.seconds);
 		gl.drawArrays(gl.TRIANGLES, 0, 3);
 	};

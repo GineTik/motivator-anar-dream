@@ -2,14 +2,34 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    background: #b4d2fb;
+    background: #95c6fb;
+}
+
+/* On small screens the text stands above the peak, so the whole photo goes down and the sky above it is painted. */
+.upperSky {
+    display: none;
+}
+
+@media (max-width: 1023px) {
+    .scene {
+        --lower: 13%;
+    }
+
+    .upperSky {
+        display: block;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(#95c6fb var(--lower), #95c6fb00 calc(var(--lower) + 110px));
+        pointer-events: none;
+    }
 }
 
 .photo,
 .clouds,
 .cliffs {
     position: absolute;
-    inset: 0;
+    top: var(--lower, 0);
+    left: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
@@ -18,6 +38,13 @@
 .photo {
     object-fit: cover;
     object-position: 50% 0;
+}
+
+/* On narrow and tall screens the peak moves to the left, away from the text beside it. */
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 1024px) and (max-aspect-ratio: 4/3) {
+    .photo {
+        object-position: 85% 0;
+    }
 }
 
 .clouds,
@@ -40,18 +67,20 @@
 @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
         .clouds,
+        .upperSky,
         .behindCliffs {
             animation: sink linear both;
             animation-timeline: scroll(root);
             animation-range: 0 100vh;
         }
 
-        .clouds {
+        .clouds,
+        .upperSky {
             --depth: 30vh;
         }
 
         .behindCliffs {
-            --depth: 62vh;
+            --depth: 45vh;
         }
     }
 }

@@ -6,6 +6,7 @@ const FRAMES_TO_MEASURE = 60;
 
 /** Runs until the signal stops it, and rests while the scene is off the screen. */
 export async function startLivingSky(
+	photo: HTMLImageElement,
 	clouds: HTMLCanvasElement,
 	cliffs: HTMLCanvasElement,
 	signal: AbortSignal,
@@ -15,6 +16,11 @@ export async function startLivingSky(
 		createLayer(cliffs, CLIFFS_SHADER, "/hero/cliffs.webp"),
 	]);
 	if (!drawClouds || !drawCliffs || signal.aborted) return;
+
+	// The still photo under the canvases is cut by CSS; the scene follows it.
+	const readFocus = () => Number.parseFloat(getComputedStyle(photo).objectPosition) / 100;
+	let focus = readFocus();
+	window.addEventListener("resize", () => (focus = readFocus()), { signal });
 
 	const camera = { x: 0, y: 0 };
 	let pointer: { x: number; y: number } | undefined;
@@ -55,6 +61,7 @@ export async function startLivingSky(
 			density,
 			camera,
 			seconds,
+			focus,
 		};
 		drawClouds(scene);
 		drawCliffs(scene);

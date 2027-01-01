@@ -5,6 +5,8 @@ varying vec2 screen;
 uniform sampler2D picture;
 uniform vec2 size;
 uniform vec2 camera;
+// Which part of the photo stays when the screen is narrower, from 0 (left) to 1 (right)
+uniform float focus;
 uniform float time;
 
 float hash(vec2 p) {
@@ -40,7 +42,7 @@ vec2 toPhoto(vec2 p) {
 	float ratio = size.x / size.y / 1.5006;
 	vec2 part = ratio > 1.0 ? vec2(1.0, 1.0 / ratio) : vec2(ratio, 1.0);
 	vec2 middle = vec2(0.5, 0.33);
-	return (p * part + vec2(0.5 * (1.0 - part.x), 0.0) - middle) / 1.05 + middle;
+	return (p * part + vec2(focus * (1.0 - part.x), 0.0) - middle) / 1.05 + middle;
 }
 `;
 
@@ -115,10 +117,6 @@ void main() {
 	float puffs = smoke(wind + smoke(wind * 1.3 - time * 0.02) * 0.6);
 	float valley = smoothstep(0.6, 0.96, p.y) * smoothstep(0.12, 0.5, p.x) + smoothstep(0.76, 1.0, p.y) * 0.45;
 	float mist = clamp(smoothstep(0.3, 0.72, puffs) * valley * 1.5, 0.0, 0.9);
-
-	// A calm bright place under the text on wide screens.
-	vec2 fromText = (screen - vec2(1, 0.8)) * vec2(2.4, 2.2);
-	if (size.x >= 768.0) mist = max(mist, 0.62 * exp(-1.6 * dot(fromText, fromText)));
 
 	vec3 mistColor = mix(vec3(0.72, 0.8, 0.985), vec3(0.93, 0.9, 1), puffs);
 	gl_FragColor = vec4(mistColor * mist + stone.rgb * (1.0 - mist), mist + stone.a * (1.0 - mist));
