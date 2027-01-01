@@ -82,6 +82,13 @@ export const Pages: CollectionConfig = {
             ],
             required: true,
             minRows: 1,
+            // The MCP plugin turns "oneOf" into a check that rejects every block.
+            typescriptSchema: [
+                ({ jsonSchema }) => ({
+                    ...jsonSchema,
+                    items: { anyOf: [jsonSchema.items].flat()[0]?.oneOf },
+                }),
+            ],
             admin: {
                 initCollapsed: true,
                 description:
