@@ -9,6 +9,7 @@ import {
 	fadeClass,
 } from "../lib/use-scroll-animation";
 import { Button } from "@/shared/ui/button";
+import { SectionHeading } from "./section-heading";
 
 interface ContactUsBlockProps {
 	block: ContactUsBlockType;
@@ -150,9 +151,7 @@ export function ContactUsBlock({ block }: ContactUsBlockProps) {
 						className={`w-full mt-3 sm:mt-4 md:mt-5 ${fadeClass(isVisible)}`}
 						style={{ transitionDelay: "100ms" }}
 					>
-						<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[42px] leading-[50px] sm:text-[52px] sm:leading-[60px] font-medium text-center max-sm:text-4xl max-sm:leading-[44px]">
-							{block.heading}
-						</h2>
+						<SectionHeading>{block.heading}</SectionHeading>
 					</div>
 
 					{/* Subtitle */}

@@ -5,6 +5,7 @@ import { Sparkles } from "lucide-react";
 import type { FeatureBlock as FeatureBlockType } from "@/payload-types";
 import { useEffect, useRef, useState } from "react";
 import { useScrollAnimation, fadeClass } from "../lib/use-scroll-animation";
+import { SectionHeading } from "./section-heading";
 
 interface FeatureBlockProps {
 	block: FeatureBlockType;
@@ -59,7 +60,7 @@ export function FeatureBlock({ block }: FeatureBlockProps) {
 					{/* Header Content */}
 					<div
 						ref={headerRef}
-						className="flex flex-col justify-start items-center max-w-[657px] mx-auto"
+						className="flex flex-col justify-start items-center max-w-[820px] mx-auto"
 					>
 						{/* Badge */}
 						<div
@@ -96,12 +97,10 @@ export function FeatureBlock({ block }: FeatureBlockProps) {
 							style={{ transitionDelay: "100ms" }}
 						>
 							<div>
-								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[52px] font-medium leading-[60px] text-center max-md:text-5xl max-md:leading-[56px] max-sm:text-4xl max-sm:leading-[44px]">
-									{block.heading}
-								</h2>
+								<SectionHeading>{block.heading}</SectionHeading>
 							</div>
 							<div>
-								<div className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">
+								<div className="max-w-[657px] text-brand-primary mb-0 text-base font-normal leading-6 text-center">
 									{block.subtitle}
 								</div>
 							</div>

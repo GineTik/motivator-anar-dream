@@ -4,6 +4,7 @@ import type { PricingBlock as PricingBlockType } from "@/payload-types";
 import { CircleCheck, Tag } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/shared/ui/button";
+import { SectionHeading } from "./section-heading";
 
 interface PricingBlockProps {
 	block: PricingBlockType;
@@ -199,9 +200,7 @@ export function PricingBlock({ block }: PricingBlockProps) {
 							{/* Heading and Subtitle */}
 							<div className="flex flex-col gap-5 md:gap-5 max-[479px]:gap-4 justify-start items-center w-full mt-5 max-[479px]:mt-4">
 								<div>
-									<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[52px] font-medium leading-[60px] text-center md:text-5xl md:leading-[56px] max-[767px]:text-5xl max-[767px]:leading-[56px] max-[479px]:text-4xl max-[479px]:leading-[44px]">
-										{block.heading}
-									</h2>
+									<SectionHeading>{block.heading}</SectionHeading>
 								</div>
 								<div>
 									<div className="text-brand-primary-alpha mb-0 text-base leading-6 text-center">

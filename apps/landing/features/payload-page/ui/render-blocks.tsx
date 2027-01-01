@@ -20,10 +20,10 @@ interface RenderBlocksProps {
 	blocks: Page["blocks"];
 }
 
-function renderBlock(block: NonNullable<Page["blocks"]>[number]) {
+function renderBlock(block: NonNullable<Page["blocks"]>[number], isFirst: boolean) {
 	switch (block.blockType) {
 		case "hero":
-			return <HeroBlock block={block} />;
+			return <HeroBlock block={block} isFirst={isFirst} />;
 		case "skyHero":
 			return <SkyHeroBlock block={block} />;
 		case "process":
@@ -62,12 +62,12 @@ export function RenderBlocks({ blocks }: RenderBlocksProps) {
 		return null;
 	}
 
+	const visibleBlocks = blocks.filter((block) => !("isHidden" in block && block.isHidden));
+
 	return (
 		<>
-			{blocks.map((block, index) => {
-				if ("isHidden" in block && block.isHidden) return null;
-
-				const content = renderBlock(block);
+			{visibleBlocks.map((block, index) => {
+				const content = renderBlock(block, index === 0);
 				if (!content) return null;
 
 				const sectionId = toKebabCase(block.blockType);

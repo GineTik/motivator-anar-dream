@@ -9,6 +9,7 @@ import {
 	fadeClass,
 } from "../lib/use-scroll-animation";
 import { Button } from "@/shared/ui/button";
+import { SectionHeading } from "./section-heading";
 
 interface BlogBlockProps {
 	block: BlogBlockType;
@@ -72,9 +73,7 @@ export function BlogBlock({ block }: BlogBlockProps) {
 							style={{ transitionDelay: "100ms" }}
 						>
 							<div>
-								<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[52px] md:leading-[60px] font-medium text-center">
-									{block.heading}
-								</h2>
+								<SectionHeading>{block.heading}</SectionHeading>
 							</div>
 							<div>
 								<div className="text-brand-primary mb-0 text-base font-normal leading-6 text-center">
