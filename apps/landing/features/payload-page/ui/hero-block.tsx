@@ -1,141 +1,72 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
+
+import { LivingSky } from "@/features/living-sky/ui/living-sky";
 import type { HeroBlock as HeroBlockType } from "@/payload-types";
+import { useLocale } from "@/shared/lib/i18n/use-locale";
+import { cn } from "@/shared/lib/utils";
 import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
-import { useScrollAnimation, fadeInUp } from "../lib/use-scroll-animation";
+
 import { resolveHref } from "../lib/resolve-href";
-import styles from "./hero-block.module.css";
 
 interface HeroBlockProps {
 	block: HeroBlockType;
 }
 
+const TEXTS = {
+	en: { free: "Free to start:", lessons: "five lessons", timer: "meditation timer" },
+	ru: { free: "Бесплатно:", lessons: "пять уроков", timer: "таймер медитации" },
+};
+
+const containerClassName = "relative mx-auto h-full w-full max-w-[1240px] px-4 sm:px-5";
+const quietLinkClassName =
+	"font-medium text-inherit whitespace-nowrap underline underline-offset-[5px] decoration-1";
+
 export function HeroBlock({ block }: HeroBlockProps) {
-	const badgeIconUrl =
-		typeof block.badge?.icon === "object" && block.badge.icon?.url
-			? block.badge.icon.url
-			: null;
-
-	const personImageUrl =
-		typeof block.personImage === "object" && block.personImage?.url
-			? block.personImage.url
-			: null;
-
-	const { ref: sectionRef, isVisible } = useScrollAnimation<HTMLElement>(0.05);
+	const texts = TEXTS[useLocale()];
 
 	return (
-		<section ref={sectionRef} className={styles.hero}>
-			<div className={styles.container}>
-				<div className={styles.heroWrap}>
-					<div className={styles.heroContentWrap}>
-						<div className={styles.heroHeaderWrap}>
-							<div
-								className={`${fadeInUp.transition} ${isVisible ? fadeInUp.visible : fadeInUp.hidden}`}
-								style={{ transitionDelay: "0ms" }}
-							>
-								<div className={styles.sectionBadge}>
-									<div className={styles.sectionBadgeWrap}>
-										<div className={styles.sectionBadgeIconWrap}>
-											<div className={styles.sectionBadgeIconBox}>
-												{badgeIconUrl ? (
-													<img
-														src={badgeIconUrl}
-														loading="lazy"
-														alt=""
-														className={styles.sectionBadgeIcon}
-													/>
-												) : (
-													<div className={styles.iconFallback}>!</div>
-												)}
-											</div>
-											<div className={styles.sectionBadgeOutline}></div>
-										</div>
-										<div className={styles.sectionBadgeTextWrap}>
-											<div className={styles.badgeTitle}>
-												{block.badge?.text}
-											</div>
-										</div>
-									</div>
-									<div className={styles.sectionBadgeOutline}></div>
-								</div>
-							</div>
-							<div className={styles.heroTextWrap}>
-								<div
-									className={`${fadeInUp.transition} ${isVisible ? fadeInUp.visible : fadeInUp.hidden}`}
-									style={{ transitionDelay: "100ms" }}
-								>
-									<div className={styles.heroHeadingWrap}>
-										<h1 className={styles.h1}>{block.heading}</h1>
-									</div>
-								</div>
-								<div
-									className={`${fadeInUp.transition} ${isVisible ? fadeInUp.visible : fadeInUp.hidden}`}
-									style={{ transitionDelay: "200ms" }}
-								>
-									<div className={styles.heroSubtitleWrap}>
-										<div className={styles.paragraphText02}>
-											{block.subtitle}
-										</div>
-									</div>
-								</div>
-							</div>
-							<div
-								className={`${fadeInUp.transition} ${isVisible ? fadeInUp.visible : fadeInUp.hidden}`}
-								style={{ transitionDelay: "300ms" }}
-							>
-								<div className={styles.heroFormWrap}>
-									<SmartLink
-										href={resolveHref(block.ctaButton?.url)}
-										openInNewTab={block.ctaButton?.openInNewTab ?? false}
-										className={buttonVariants({ variant: "gradient", size: "lg" })}
-									>
-										{block.ctaButton?.text}
-									</SmartLink>
-								</div>
-							</div>
-						</div>
-						<div
-							className={`${fadeInUp.transition} ${isVisible ? fadeInUp.visible : fadeInUp.hidden}`}
-							style={{ transitionDelay: "400ms" }}
+		<section className="relative isolate h-svh min-h-[640px] text-brand-primary antialiased">
+			<LivingSky>
+				<div className={containerClassName}>
+					<h1 className="animate-rise m-0 pt-[100px] md:pt-[clamp(108px,15vh,170px)] md:-ml-1.5 text-[52px] min-[360px]:text-[58px] md:text-[clamp(64px,min(8.7vw,16vh),126px)] leading-[0.98] font-medium tracking-[-0.045em] text-balance">
+						{block.heading}
+					</h1>
+				</div>
+			</LivingSky>
+			<div
+				aria-hidden
+				className="md:hidden absolute inset-x-0 bottom-0 h-[62%] bg-[linear-gradient(#250a6300,#250a63d9_50%,#250a63)]"
+			/>
+			<div className="absolute inset-x-0 bottom-0">
+				<div className={containerClassName}>
+					<div className="animate-rise [animation-delay:0.15s] pb-7 md:pb-[clamp(40px,8vh,96px)] md:ml-auto md:w-[400px] text-white md:text-brand-primary text-center md:text-left">
+						<p className="m-0 text-xl leading-7 md:text-2xl md:leading-[33px] tracking-[-0.012em] text-pretty">
+							{block.subtitle}
+						</p>
+						<SmartLink
+							href={resolveHref(block.ctaButton?.url)}
+							openInNewTab={block.ctaButton?.openInNewTab ?? false}
+							className={cn(
+								buttonVariants({ variant: "solid" }),
+								"w-full md:w-auto h-[60px] md:h-16 mt-[22px] mb-4 md:mt-7 md:mb-[22px] md:px-[30px] gap-3.5 rounded-full text-xl font-medium max-md:bg-white max-md:text-brand-primary",
+							)}
 						>
-							<div className={styles.heroPersonWrap}>
-								{personImageUrl ? (
-									<img
-										src={personImageUrl}
-										loading="lazy"
-										alt="Person"
-										className={styles.heroPerson}
-									/>
-								) : (
-									<div className={styles.personFallback}>
-										<div className={styles.personSilhouette}>
-											<svg
-												viewBox="0 0 200 300"
-												fill="none"
-												xmlns="http://www.w3.org/2000/svg"
-												className={styles.personSvg}
-											>
-												<ellipse
-													cx="100"
-													cy="60"
-													rx="40"
-													ry="45"
-													fill="currentColor"
-												/>
-												<ellipse
-													cx="100"
-													cy="180"
-													rx="70"
-													ry="100"
-													fill="currentColor"
-												/>
-											</svg>
-										</div>
-									</div>
-								)}
-							</div>
-						</div>
+							{block.ctaButton?.text}
+							<ArrowUpRight aria-hidden className="size-[22px]" />
+						</SmartLink>
+						<p className="m-0 text-[17px] leading-7 md:text-lg">
+							{texts.free}{" "}
+							<SmartLink href="/blog" className={quietLinkClassName}>
+								{texts.lessons}
+							</SmartLink>
+							,{" "}
+							<SmartLink href="/timer" className={quietLinkClassName}>
+								{texts.timer}
+							</SmartLink>
+						</p>
 					</div>
 				</div>
 			</div>
