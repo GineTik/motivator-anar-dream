@@ -70,6 +70,36 @@ html:has(dialog:modal) {
     overflow: hidden;
 }
 
+/* Between pages: the old page leaves, the sky is alone for a moment, the new page comes out of it. */
+::view-transition {
+    background: #eaf1fc url(/sky.avif) center / cover;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+    animation: page-leave 0.24s ease-in both;
+}
+::view-transition-new(root) {
+    animation: page-come 0.4s 0.28s ease-out both;
+}
+/* The old header stays until the same one of the new page has come in under it. */
+::view-transition-old(site-header) {
+    mix-blend-mode: normal;
+    animation: page-leave 0.2s 0.5s ease-in both;
+}
+@keyframes page-leave {
+    to {
+        opacity: 0;
+    }
+}
+@keyframes page-come {
+    from {
+        opacity: 0;
+    }
+}
+
 /* Rises as it scrolls into view; browsers without scroll timelines just show it. */
 @utility animate-reveal {
     @supports (animation-timeline: view()) {

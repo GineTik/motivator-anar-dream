@@ -1,17 +1,21 @@
+"use client";
+
 import Link from "next/link";
 import { type ComponentProps, forwardRef } from "react";
 
+import { localizeHref } from "@/shared/lib/i18n/locales";
+import { useLocale } from "@/shared/lib/i18n/use-locale";
 import { isExternalHref } from "@/shared/lib/utils";
 
 type SmartLinkProps = ComponentProps<"a"> & {
 	href: string;
 	openInNewTab?: boolean;
-	/** Loads the whole page in advance, for links that must open at once. */
-	prefetch?: boolean;
 };
 
+/** Inside the site it keeps the visitor in their language. */
 export const SmartLink = forwardRef<HTMLAnchorElement, SmartLinkProps>(
-	({ href, openInNewTab, prefetch, children, ...rest }, ref) => {
+	({ href, openInNewTab, children, ...rest }, ref) => {
+		const locale = useLocale();
 		const isExternal = isExternalHref(href);
 		const targetProps =
 			isExternal || openInNewTab
@@ -26,8 +30,9 @@ export const SmartLink = forwardRef<HTMLAnchorElement, SmartLinkProps>(
 			);
 		}
 
+		// Loads the whole page in advance, so it opens at once
 		return (
-			<Link ref={ref} href={href} prefetch={prefetch} {...targetProps} {...rest}>
+			<Link ref={ref} href={localizeHref(href, locale)} prefetch {...targetProps} {...rest}>
 				{children}
 			</Link>
 		);

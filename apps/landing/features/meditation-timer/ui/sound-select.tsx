@@ -1,8 +1,11 @@
 import { Check, ChevronDown, Volume2, VolumeOff } from "lucide-react";
 import { type KeyboardEvent, type MouseEvent, useId, useRef, useState } from "react";
 
+import { useLocale } from "@/shared/lib/i18n/use-locale";
 import { cn } from "@/shared/lib/utils";
 import { SOUNDS, type Sound } from "../model/sounds";
+
+const LABELS = { en: "Sound", ru: "Звук" };
 
 interface SoundSelectProps {
 	sound: Sound;
@@ -11,6 +14,7 @@ interface SoundSelectProps {
 
 /** Not a native select: Safari always draws the list of one in the system's style. */
 export function SoundSelect({ sound, onSelect }: SoundSelectProps) {
+	const locale = useLocale();
 	const [isOpen, setIsOpen] = useState(false);
 	const [activeIndex, setActiveIndex] = useState(0);
 	const listRef = useRef<HTMLUListElement>(null);
@@ -64,7 +68,7 @@ export function SoundSelect({ sound, onSelect }: SoundSelectProps) {
 			<button
 				type="button"
 				role="combobox"
-				aria-label="Звук"
+				aria-label={LABELS[locale]}
 				aria-expanded={isOpen}
 				aria-controls={listId}
 				aria-activedescendant={isOpen ? `${listId}-${activeIndex}` : undefined}
@@ -74,7 +78,7 @@ export function SoundSelect({ sound, onSelect }: SoundSelectProps) {
 				className="h-11 flex items-center gap-2.5 rounded-lg text-xl font-medium cursor-pointer outline-offset-4 focus-visible:outline-2 focus-visible:outline-white"
 			>
 				<SoundIcon aria-hidden className="size-5" />
-				{sound.label}
+				{sound.label[locale]}
 				<ChevronDown
 					aria-hidden
 					className={cn(
@@ -87,7 +91,7 @@ export function SoundSelect({ sound, onSelect }: SoundSelectProps) {
 				ref={listRef}
 				id={listId}
 				role="listbox"
-				aria-label="Звук"
+				aria-label={LABELS[locale]}
 				// Keeps the focus on the button, so a press on an option does not close the list first.
 				onMouseDown={(event) => event.preventDefault()}
 				className={cn(
@@ -113,7 +117,7 @@ export function SoundSelect({ sound, onSelect }: SoundSelectProps) {
 								"relative mt-[13px] before:absolute before:inset-x-3.5 before:-top-[7px] before:h-px before:bg-white/20",
 						)}
 					>
-						{option.label}
+						{option.label[locale]}
 						{option === sound && <Check aria-hidden className="size-4" />}
 					</li>
 				))}

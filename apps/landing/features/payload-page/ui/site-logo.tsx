@@ -1,8 +1,8 @@
-import Link from "next/link";
 import type { MouseEventHandler } from "react";
 
 import type { Header } from "@/payload-types";
 import { cn } from "@/shared/lib/utils";
+import { SmartLink } from "@/shared/ui/smart-link";
 
 interface SiteLogoProps {
 	logo: Header["logo"];
@@ -15,7 +15,7 @@ export function SiteLogo({ logo, hasName, onClick }: SiteLogoProps) {
 	const logoUrl = typeof logo === "object" && logo?.url;
 
 	return (
-		<Link
+		<SmartLink
 			href="/"
 			aria-label="home"
 			onClick={onClick}
@@ -41,6 +41,6 @@ export function SiteLogo({ logo, hasName, onClick }: SiteLogoProps) {
 					Anara Dreams
 				</span>
 			)}
-		</Link>
+		</SmartLink>
 	);
 }

@@ -10,7 +10,9 @@ import {
 	useRef,
 } from "react";
 
+import { LanguageSelect } from "@/features/language-select/ui/language-select";
 import type { Header } from "@/payload-types";
+import { useLocale } from "@/shared/lib/i18n/use-locale";
 import { buttonVariants } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
 import { SmartLink } from "@/shared/ui/smart-link";
@@ -24,6 +26,11 @@ interface MinimalHeaderProps {
 	data: Header;
 }
 
+const TEXTS = {
+	en: { menu: "Menu", close: "Close" },
+	ru: { menu: "Меню", close: "Закрыть" },
+};
+
 const DOOR_URLS = ["/blog", "/timer"];
 
 const fontClassName =
@@ -35,6 +42,7 @@ const menuButtonClassName =
 export function MinimalHeader({ data }: MinimalHeaderProps) {
 	const menuRef = useRef<HTMLDialogElement>(null);
 	const pathname = usePathname();
+	const texts = TEXTS[useLocale()];
 	const navLinks = data.navLinks ?? [];
 	const openMenu = () => {
 		menuRef.current?.showModal();
@@ -69,7 +77,7 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 					className={cn(menuButtonClassName, "group")}
 					onClick={openMenu}
 				>
-					Menu
+					{texts.menu}
 					<span aria-hidden className="flex flex-col gap-[7px]">
 						<span className="h-0.5 w-[22px] rounded-full bg-current transition-transform duration-300 group-hover:translate-y-[2px]" />
 						<span className="h-0.5 w-[22px] rounded-full bg-current transition-transform duration-300 group-hover:-translate-y-[2px]" />
@@ -80,7 +88,7 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 			<dialog
 				ref={menuRef}
 				tabIndex={-1}
-				aria-label="Menu"
+				aria-label={texts.menu}
 				onCancel={(event) => {
 					event.preventDefault();
 					closeMenu();
@@ -99,7 +107,7 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 							className={menuButtonClassName}
 							onClick={closeMenu}
 						>
-							Close
+							{texts.close}
 							<svg
 								aria-hidden
 								width="22"
@@ -128,7 +136,6 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 									>
 										<SmartLink
 											href={resolveHref(url)}
-											prefetch
 											onClick={closeIfStaying}
 											className="inline-block lowercase first-letter:uppercase text-[42px] leading-12 lg:text-[64px] lg:leading-[72px] tracking-[-0.03em] text-inherit no-underline transition-[color,translate] duration-300 hover:text-brand-purple lg:hover:translate-x-2"
 										>
@@ -159,7 +166,6 @@ export function MinimalHeader({ data }: MinimalHeaderProps) {
 						<div className={styles.item} style={{ "--order": 4 } as CSSProperties}>
 							<SmartLink
 								href={resolveHref(data.url)}
-								prefetch
 								onClick={closeIfStaying}
 								className={cn(
 									buttonVariants({ variant: "solid" }),
@@ -185,9 +191,15 @@ interface HeaderBarProps {
 /** Drawn on the page and again in the open menu, at the same place. */
 function HeaderBar({ logo, onLogoClick, children }: HeaderBarProps) {
 	return (
-		<div className="mx-auto w-full max-w-[1240px] py-5 md:py-8 px-4 sm:px-5 flex items-center justify-between gap-6">
+		<div
+			data-site-bar
+			className="mx-auto w-full max-w-[1240px] py-5 md:py-8 px-4 sm:px-5 flex items-center justify-between gap-3 sm:gap-6"
+		>
 			<SiteLogo logo={logo} hasName onClick={onLogoClick} />
-			{children}
+			<div className="flex items-center min-[360px]:gap-3 sm:gap-6">
+				<LanguageSelect />
+				{children}
+			</div>
 		</div>
 	);
 }

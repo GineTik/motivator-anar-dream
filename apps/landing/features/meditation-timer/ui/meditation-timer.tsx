@@ -2,10 +2,11 @@
 
 import { type ReactNode, useRef } from "react";
 
+import { useLocale } from "@/shared/lib/i18n/use-locale";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { formatTime } from "../lib/format-time";
-import { minuteForm, minutesInWords } from "../lib/minutes-in-words";
+import { isSingular, minutesInWords } from "../lib/minutes-in-words";
 import { useIsOnScreen } from "../model/use-is-on-screen";
 import { useMeditationTimer } from "../model/use-meditation-timer";
 import { MinutesRuler } from "./minutes-ruler";
@@ -13,7 +14,28 @@ import { SessionTimeline } from "./session-timeline";
 import { SoundSelect } from "./sound-select";
 import { TimerScene } from "./timer-scene";
 
-const ACTION_LABELS = { idle: "Начать", running: "Стоп", finished: "Ещё раз" };
+const TEXTS = {
+	en: {
+		name: "Meditation timer",
+		actions: { idle: "Start", running: "Stop", finished: "Again" },
+		finished: "Practice complete",
+		heading: (minutes: number) =>
+			`What ${minutesInWords(minutes, "en")} ${isSingular(minutes, "en") ? "looks" : "look"} like`,
+		intro: "A free meditation timer, with no sign-up.",
+		keepOpen:
+			"Keep this page open while you practice: on a locked phone the last sound may play only when you come back.",
+	},
+	ru: {
+		name: "Таймер для медитации",
+		actions: { idle: "Начать", running: "Стоп", finished: "Ещё раз" },
+		finished: "Практика завершена",
+		heading: (minutes: number) =>
+			`Как ${isSingular(minutes, "ru") ? "проходит" : "проходят"} ${minutesInWords(minutes, "ru")}`,
+		intro: "Бесплатный таймер для медитации, без регистрации.",
+		keepOpen:
+			"Не закрывай страницу во время практики: на заблокированном телефоне последний звук может прозвучать, только когда ты вернёшься.",
+	},
+};
 
 interface MeditationTimerProps {
 	/** Page sections that follow the session timeline. */
@@ -31,6 +53,7 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 		selectMinutes,
 		selectSound,
 	} = useMeditationTimer();
+	const texts = TEXTS[useLocale()];
 	const controlsRef = useRef<HTMLDivElement>(null);
 	const areControlsOnScreen = useIsOnScreen(controlsRef);
 
@@ -42,7 +65,7 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 	return (
 		<div className="grid lg:grid-cols-2 bg-[#f5f2ff] text-lg leading-7">
 			<section
-				aria-label="Таймер для медитации"
+				aria-label={texts.name}
 				className="relative lg:sticky lg:top-0 h-[85svh] min-h-[560px] lg:h-svh flex flex-col justify-end px-6 pb-5 sm:px-10 lg:px-[60px] lg:pb-14 text-white overflow-hidden"
 			>
 				<TimerScene isRunning={isRunning} />
@@ -54,7 +77,7 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 							status !== "finished" && "invisible opacity-0 translate-y-2",
 						)}
 					>
-						Практика завершена
+						{texts.finished}
 					</div>
 					<SoundSelect sound={sound} onSelect={selectSound} />
 					<div
@@ -77,7 +100,7 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 								key={status}
 								className="transition-opacity duration-500 starting:opacity-0"
 							>
-								{ACTION_LABELS[status]}
+								{texts.actions[status]}
 							</span>
 						</Button>
 					</div>
@@ -108,7 +131,7 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 						className="h-[46px] text-lg"
 						onClick={toggle}
 					>
-						{ACTION_LABELS[status]}
+						{texts.actions[status]}
 					</Button>
 				</div>
 				<div className="mt-3">
@@ -125,21 +148,17 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 				<div className="max-w-[520px] flex flex-col gap-14 animate-rise [animation-delay:150ms] motion-reduce:animate-none">
 					<section>
 						<h1 className="m-0 mb-3.5 text-4xl leading-[39px] lg:text-[60px] lg:leading-[62px] font-medium tracking-[-0.03em] text-balance">
-							{minuteForm(minutes) === "минута" ? "Как проходит" : "Как проходят"}{" "}
-							{minutesInWords(minutes)}
+							{texts.heading(minutes)}
 						</h1>
 						<p className="mt-0 mb-8 text-brand-primary-alpha">
-							Бесплатный таймер для медитации, без регистрации.
+							{texts.intro}
 						</p>
 						<SessionTimeline
 							totalSeconds={minutes * 60}
 							elapsedSeconds={elapsedSeconds}
 							isRunning={isRunning}
 						/>
-						<p className="mt-9 mb-0 text-brand-primary-alpha">
-							Не закрывай страницу во время практики: на заблокированном телефоне
-							последний звук может прозвучать, только когда ты вернёшься.
-						</p>
+						<p className="mt-9 mb-0 text-brand-primary-alpha">{texts.keepOpen}</p>
 					</section>
 					{children}
 				</div>

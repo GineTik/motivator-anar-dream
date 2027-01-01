@@ -1,3 +1,5 @@
+import type { Locale } from "@/shared/lib/i18n/locales";
+import { useLocale } from "@/shared/lib/i18n/use-locale";
 import { cn } from "@/shared/lib/utils";
 import { formatTime } from "../lib/format-time";
 
@@ -8,33 +10,49 @@ const DOT_CLASSES = {
 	moment: "bg-white",
 };
 
-interface TimelineEvent {
-	at: number;
-	dot: keyof typeof DOT_CLASSES;
+interface EventText {
 	title: string;
 	text: string;
 }
 
-const MOMENTS: TimelineEvent[] = [
-	{
-		at: 0,
-		dot: "oneBell",
-		title: "Один удар чаши",
-		text: "Сядь или ляг так, как удобно. Глаза можно закрыть или оставить открытыми.",
+const TEXTS: Record<Locale, Record<"start" | "drift" | "back" | "end", EventText>> = {
+	en: {
+		start: {
+			title: "One strike of the bowl",
+			text: "Sit or lie down, whatever is comfortable. Your eyes can be closed or open.",
+		},
+		drift: {
+			title: "Thoughts carry you away",
+			text: "It happens to everyone, and more than once. Just notice the thought.",
+		},
+		back: {
+			title: "You come back",
+			text: "To your breath, to your feet on the floor, to the sounds around you. Every return is the practice.",
+		},
+		end: {
+			title: "Two strikes of the bowl",
+			text: "That’s all. Stay like this a little longer before you get up.",
+		},
 	},
-	{
-		at: 30,
-		dot: "moment",
-		title: "Мысли уводят",
-		text: "Так бывает у всех, и не один раз. Просто заметь мысль.",
+	ru: {
+		start: {
+			title: "Один удар чаши",
+			text: "Сядь или ляг так, как удобно. Глаза можно закрыть или оставить открытыми.",
+		},
+		drift: {
+			title: "Мысли уводят",
+			text: "Так бывает у всех, и не один раз. Просто заметь мысль.",
+		},
+		back: {
+			title: "Ты возвращаешься",
+			text: "К дыханию, к стопам на полу, к звукам вокруг. Каждое возвращение и есть практика.",
+		},
+		end: {
+			title: "Два удара чаши",
+			text: "Вот и всё. Побудь так ещё немного, прежде чем встать.",
+		},
 	},
-	{
-		at: 31,
-		dot: "moment",
-		title: "Ты возвращаешься",
-		text: "К дыханию, к стопам на полу, к звукам вокруг. Каждое возвращение и есть практика.",
-	},
-];
+};
 
 interface SessionTimelineProps {
 	totalSeconds: number;
@@ -47,14 +65,12 @@ export function SessionTimeline({
 	elapsedSeconds,
 	isRunning,
 }: SessionTimelineProps) {
-	const events: TimelineEvent[] = [
-		...MOMENTS,
-		{
-			at: totalSeconds,
-			dot: "twoBells",
-			title: "Два удара чаши",
-			text: "Вот и всё. Побудь так ещё немного, прежде чем встать.",
-		},
+	const { start, drift, back, end } = TEXTS[useLocale()];
+	const events: (EventText & { at: number; dot: keyof typeof DOT_CLASSES })[] = [
+		{ at: 0, dot: "oneBell", ...start },
+		{ at: 30, dot: "moment", ...drift },
+		{ at: 31, dot: "moment", ...back },
+		{ at: totalSeconds, dot: "twoBells", ...end },
 	];
 
 	return (

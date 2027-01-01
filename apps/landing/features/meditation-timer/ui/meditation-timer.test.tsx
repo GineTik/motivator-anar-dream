@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MeditationTimer } from "./meditation-timer";
 
+vi.mock("next/navigation", () => ({ useParams: () => ({ locale: "ru" }) }));
+
 interface FakeSource {
 	buffer: string | null;
 	start: ReturnType<typeof vi.fn>;
