@@ -1,3 +1,6 @@
+import Link from "next/link";
+import type { MouseEventHandler } from "react";
+
 import type { Header } from "@/payload-types";
 import { cn } from "@/shared/lib/utils";
 
@@ -5,14 +8,14 @@ interface SiteLogoProps {
 	logo: Header["logo"];
 	/** Shows the site's name beside the logo image on wide screens. */
 	hasName?: boolean;
-	onClick?: () => void;
+	onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
 export function SiteLogo({ logo, hasName, onClick }: SiteLogoProps) {
 	const logoUrl = typeof logo === "object" && logo?.url;
 
 	return (
-		<a
+		<Link
 			href="/"
 			aria-label="home"
 			onClick={onClick}
@@ -38,6 +41,6 @@ export function SiteLogo({ logo, hasName, onClick }: SiteLogoProps) {
 					Anara Dreams
 				</span>
 			)}
-		</a>
+		</Link>
 	);
 }

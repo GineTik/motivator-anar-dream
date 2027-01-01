@@ -1,10 +1,12 @@
+import type { MouseEventHandler } from "react";
+
 import { cn } from "@/shared/lib/utils";
 import { SmartLink } from "@/shared/ui/smart-link";
 
 interface MenuDoorProps {
 	label: string;
 	url: string;
-	onClick: () => void;
+	onClick: MouseEventHandler<HTMLAnchorElement>;
 }
 
 export function MenuDoor({ label, url, onClick }: MenuDoorProps) {
@@ -13,6 +15,7 @@ export function MenuDoor({ label, url, onClick }: MenuDoorProps) {
 	return (
 		<SmartLink
 			href={url}
+			prefetch
 			onClick={onClick}
 			className={cn(
 				"group relative block overflow-hidden text-center text-white no-underline",
