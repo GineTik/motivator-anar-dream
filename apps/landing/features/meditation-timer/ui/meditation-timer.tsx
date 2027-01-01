@@ -5,10 +5,10 @@ import { type ReactNode, useRef } from "react";
 import { useLocale } from "@/shared/lib/i18n/use-locale";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
-import { formatTime } from "../lib/format-time";
 import { isSingular, minutesInWords } from "../lib/minutes-in-words";
 import { useIsOnScreen } from "../model/use-is-on-screen";
 import { useMeditationTimer } from "../model/use-meditation-timer";
+import { ClockDigits } from "./clock-digits";
 import { MinutesRuler } from "./minutes-ruler";
 import { SessionTimeline } from "./session-timeline";
 import { SoundSelect } from "./sound-select";
@@ -86,9 +86,9 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 					>
 						<div
 							role="timer"
-							className="-ml-1 text-[min(84px,calc(36vw-56px))] sm:text-[120px] lg:text-[min(156px,10.8vw)] leading-none tabular-nums tracking-[-0.05em]"
+							className="-ml-1 text-[min(84px,calc(36vw-56px))] sm:text-[120px] lg:text-[min(156px,10.8vw)] leading-none tracking-[-0.05em]"
 						>
-							{formatTime(secondsLeft)}
+							<ClockDigits seconds={secondsLeft} />
 						</div>
 						<Button
 							type="button"
@@ -122,8 +122,8 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 				)}
 			>
 				<div className="flex items-start justify-between">
-					<div className="-ml-0.5 text-[56px] leading-none tabular-nums tracking-[-0.05em]">
-						{formatTime(secondsLeft)}
+					<div className="-ml-0.5 text-[56px] leading-none tracking-[-0.05em]">
+						<ClockDigits seconds={secondsLeft} />
 					</div>
 					<Button
 						type="button"

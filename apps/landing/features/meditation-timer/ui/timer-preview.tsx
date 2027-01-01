@@ -1,6 +1,6 @@
 "use client";
 
-import { formatTime } from "../lib/format-time";
+import { ClockDigits } from "./clock-digits";
 import { MinutesRuler } from "./minutes-ruler";
 import { TimerScene } from "./timer-scene";
 
@@ -15,8 +15,8 @@ export function TimerPreview() {
 		>
 			<TimerScene isRunning={false} />
 			<div className="relative">
-				<div className="-ml-1 mb-4 sm:mb-5 text-[92px] sm:text-[136px] leading-none tabular-nums tracking-[-0.05em]">
-					{formatTime(MINUTES * 60)}
+				<div className="-ml-1 mb-4 sm:mb-5 text-[92px] sm:text-[136px] leading-none tracking-[-0.05em]">
+					<ClockDigits seconds={MINUTES * 60} />
 				</div>
 				<MinutesRuler minutes={MINUTES} minutesLeft={MINUTES} isRunning={false} />
 			</div>
