@@ -1,15 +1,4 @@
-/** The photo is 1.5 times wider than tall. The cliffs picture is its lower left part. */
-const SHARED = `
-precision highp float;
-varying vec2 screen;
-uniform sampler2D picture;
-uniform vec2 size;
-uniform vec2 camera;
-// Which part of the photo stays when the screen is narrower, from 0 (left) to 1 (right)
-uniform float focus;
-uniform float time;
-
-float hash(vec2 p) {
+const NOISE = `float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
 	p += dot(p, p + 45.32);
 	return fract(p.x * p.y);
@@ -24,7 +13,20 @@ float noise(vec2 p) {
 		mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x),
 		f.y
 	);
-}
+}`;
+
+/** The photo is 1.5 times wider than tall. The cliffs picture is its lower left part. */
+const SHARED = `
+precision highp float;
+varying vec2 screen;
+uniform sampler2D picture;
+uniform vec2 size;
+uniform vec2 camera;
+// Which part of the photo stays when the screen is narrower, from 0 (left) to 1 (right)
+uniform float focus;
+uniform float time;
+
+${NOISE}
 
 float smoke(vec2 p) {
 	float sum = 0.0;
@@ -120,5 +122,78 @@ void main() {
 
 	vec3 mistColor = mix(vec3(0.72, 0.8, 0.985), vec3(0.93, 0.9, 1), puffs);
 	gl_FragColor = vec4(mistColor * mist + stone.rgb * (1.0 - mist), mist + stone.a * (1.0 - mist));
+}
+`;
+
+/**
+ * A sky picture whose own clouds drift with the wind. `emptySky` is the same picture without the clouds.
+ * `cloudMask` keeps the near clouds in red and the distant ones in green: in its upper half how solid
+ * a cloud is, in its lower half the zone around the cloud that moves with it.
+ */
+export const DRIFT_SHADER = `
+precision highp float;
+varying vec2 screen;
+uniform sampler2D picture;
+uniform sampler2D emptySky;
+uniform sampler2D cloudMask;
+uniform vec2 size;
+uniform float time;
+
+const float RATIO = 2560.0 / 2023.0;
+// The last cloud on the right is cut by the edge of the picture, so it leaves and does not come back.
+const float CUT_CLOUD = 0.925;
+
+${NOISE}
+
+float smoke(vec2 p) {
+	return 0.5 * noise(p) + 0.3 * noise(p * 2.1 + 3.0) + 0.2 * noise(p * 4.3 + 9.0);
+}
+
+vec2 solid(vec2 p) {
+	return texture2D(cloudMask, vec2(p.x, clamp(p.y, 0.001, 0.999) * 0.5)).rg;
+}
+
+vec2 around(vec2 p) {
+	return texture2D(cloudMask, vec2(p.x, 0.5 + clamp(p.y, 0.001, 0.999) * 0.5)).rg;
+}
+
+// What one layer of clouds adds to the sky. Before the wind starts it is exactly what the picture has there.
+vec3 clouds(vec3 sky, vec2 p, vec2 layer, float moved, float period, float start) {
+	vec2 from = vec2(mod(p.x - moved, period), p.y);
+	from += (vec2(smoke(from * 9.0 + time * 0.05), smoke(from * 9.0 + 20.0 - time * 0.045)) - 0.5) * 0.011 * start;
+	if (from.x < 0.0 || from.x > 1.0) return vec3(0);
+	if (layer.x > 0.5 && from.x > CUT_CLOUD && p.x < moved) return vec3(0);
+
+	// Clouds cut by the edge of the picture get a soft torn edge as soon as they move away from it.
+	float torn = smoke(from * vec2(14, 26)) * 1.1;
+	float edges = smoothstep(0.0, 0.45, from.x / 0.06 - torn) * smoothstep(0.0, 0.45, (1.0 - from.x) / 0.035 - torn);
+	float kept = mix(1.0, edges, smoothstep(0.0, 0.03, moved));
+
+	vec3 behind = texture2D(emptySky, from).rgb;
+	vec3 cloud = dot(solid(from), layer) * (behind - sky);
+	return kept * (cloud + dot(around(from), layer) * (texture2D(picture, from).rgb - behind));
+}
+
+void main() {
+	// Like background-size: cover in the middle
+	float ratio = size.x / size.y / RATIO;
+	vec2 part = ratio > 1.0 ? vec2(1.0, 1.0 / ratio) : vec2(ratio, 1.0);
+	vec2 p = (screen - 0.5) * part + 0.5;
+
+	float start = smoothstep(0.0, 12.0, time);
+	vec2 flow = vec2(
+		sin(time * 0.11 + p.y * 4.0) + 0.6 * sin(time * 0.07 + p.x * 5.0),
+		cos(time * 0.09 + p.x * 4.0) + 0.6 * sin(time * 0.06 + p.y * 5.0)
+	) * 0.035 * start;
+	vec3 sky = texture2D(emptySky, clamp(p + flow, 0.002, 0.998)).rgb;
+
+	// Fine grain of the picture outside the clouds stays in its place.
+	vec2 zone = around(p);
+	vec3 color = sky + (1.0 - zone.r - zone.g) * (texture2D(picture, p).rgb - texture2D(emptySky, p).rgb);
+	color += clouds(sky, p, vec2(0, 1), time * 0.0062, 1.3, start);
+	color += clouds(sky, p, vec2(1, 0), time * 0.0095, 1.16, start);
+
+	// Noise too weak to see hides the steps of the smooth gradient.
+	gl_FragColor = vec4(color + (hash(screen * 917.0 + fract(time)) - 0.5) / 255.0 * start, 1);
 }
 `;

@@ -2,7 +2,9 @@
 
 import { Sunrise } from "lucide-react";
 
+import { DriftingSky } from "@/features/living-sky/ui/drifting-sky";
 import type { HeroBlock as HeroBlockType } from "@/payload-types";
+import { cn } from "@/shared/lib/utils";
 import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
 import { useScrollAnimation, fadeInUp } from "../lib/use-scroll-animation";
@@ -27,10 +29,26 @@ export function HeroBlock({ block, isFirst }: HeroBlockProps) {
 			? block.personImage.url
 			: null;
 
+	const hasOwnImage = block.picture === "ownImage";
+
 	const { ref: sectionRef, isVisible } = useScrollAnimation<HTMLElement>(0.05);
 
 	return (
-		<section ref={sectionRef} className={styles.hero}>
+		<section
+			ref={sectionRef}
+			className={cn(styles.hero, hasOwnImage || styles.heroAboveWater)}
+		>
+			<DriftingSky />
+			{hasOwnImage || (
+				// Photo: pexels.com/photo/13865935, free for commercial use. Its sea fades into the sky behind it.
+				<img
+					src="/drifting-sky/above-the-water-2000.webp"
+					srcSet="/drifting-sky/above-the-water-1200.webp 1200w, /drifting-sky/above-the-water-2000.webp 2000w"
+					sizes="(max-width: 640px) 800px, (max-width: 991px) 125vw, 85vw"
+					alt=""
+					className={styles.aboveWater}
+				/>
+			)}
 			<div className={styles.container}>
 				<div className={styles.heroWrap}>
 					<div className={styles.heroContentWrap}>
@@ -104,47 +122,49 @@ export function HeroBlock({ block, isFirst }: HeroBlockProps) {
 								</div>
 							</div>
 						</div>
-						<div
-							className={`${fadeInUp.transition} ${isVisible ? fadeInUp.visible : fadeInUp.hidden}`}
-							style={{ transitionDelay: "400ms" }}
-						>
-							<div className={styles.heroPersonWrap}>
-								{personImageUrl ? (
-									<img
-										src={personImageUrl}
-										loading="lazy"
-										alt="Person"
-										className={styles.heroPerson}
-									/>
-								) : (
-									<div className={styles.personFallback}>
-										<div className={styles.personSilhouette}>
-											<svg
-												viewBox="0 0 200 300"
-												fill="none"
-												xmlns="http://www.w3.org/2000/svg"
-												className={styles.personSvg}
-											>
-												<ellipse
-													cx="100"
-													cy="60"
-													rx="40"
-													ry="45"
-													fill="currentColor"
-												/>
-												<ellipse
-													cx="100"
-													cy="180"
-													rx="70"
-													ry="100"
-													fill="currentColor"
-												/>
-											</svg>
+						{hasOwnImage && (
+							<div
+								className={`${fadeInUp.transition} ${isVisible ? fadeInUp.visible : fadeInUp.hidden}`}
+								style={{ transitionDelay: "400ms" }}
+							>
+								<div className={styles.heroPersonWrap}>
+									{personImageUrl ? (
+										<img
+											src={personImageUrl}
+											loading="lazy"
+											alt="Person"
+											className={styles.heroPerson}
+										/>
+									) : (
+										<div className={styles.personFallback}>
+											<div className={styles.personSilhouette}>
+												<svg
+													viewBox="0 0 200 300"
+													fill="none"
+													xmlns="http://www.w3.org/2000/svg"
+													className={styles.personSvg}
+												>
+													<ellipse
+														cx="100"
+														cy="60"
+														rx="40"
+														ry="45"
+														fill="currentColor"
+													/>
+													<ellipse
+														cx="100"
+														cy="180"
+														rx="70"
+														ry="100"
+														fill="currentColor"
+													/>
+												</svg>
+											</div>
 										</div>
-									</div>
-								)}
+									)}
+								</div>
 							</div>
-						</div>
+						)}
 					</div>
 				</div>
 			</div>

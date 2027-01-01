@@ -1,10 +1,20 @@
 /* Hero Section Styles */
 .hero {
-    background-image: url("/backgrounds/hero.avif");
-    background-position: 50%;
-    background-repeat: no-repeat;
-    background-size: cover;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
     min-height: 100vh;
+}
+
+/* It stands on the right edge at every width: the hill must never end before the screen does. */
+.aboveWater {
+    position: absolute;
+    right: -70px;
+    bottom: 0;
+    width: clamp(900px, 85vw, 145vh);
+    max-width: none;
+    height: auto;
+    pointer-events: none;
 }
 
 .container {
@@ -258,6 +268,17 @@
 
 /* Responsive Styles */
 @media screen and (max-width: 991px) {
+    .heroAboveWater {
+        --photo-width: max(800px, 125vw);
+        /* Keeps the text above the head of the woman */
+        padding-bottom: calc(var(--photo-width) / 2);
+    }
+
+    .aboveWater {
+        right: -105px;
+        width: var(--photo-width);
+    }
+
     .heroContentWrap {
         grid-template-columns: 1fr;
         gap: 40px;
