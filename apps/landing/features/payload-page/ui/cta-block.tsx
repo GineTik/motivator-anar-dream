@@ -68,7 +68,7 @@ export function CtaBlock({ block }: CtaBlockProps) {
 						style={{ transitionDelay: "100ms" }}
 					>
 						<div className="max-w-[697px] mx-auto">
-							<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-[42px] leading-[50px] sm:text-[52px] sm:leading-[60px] lg:text-[56px] lg:leading-[64px] xl:text-[62px] xl:leading-[70px] font-medium text-center">
+							<h2 className="text-brand-primary tracking-[-0.02em] mt-0 mb-0 text-4xl leading-[44px] sm:text-5xl sm:leading-[56px] md:text-[40px] md:leading-[48px] xl:text-[44px] xl:leading-[52px] font-medium text-center text-balance">
 								{block.heading}
 							</h2>
 						</div>
