@@ -22,7 +22,15 @@ export default async function RootLayout({
 		<html lang="uk" className="scroll-smooth">
 			<body>
 				{headerData.style === "minimal" ? (
-					<MinimalHeader data={headerData} />
+					<>
+						{/* The theme names this font, but only the content pages load it */}
+						<link
+							rel="stylesheet"
+							precedence="default"
+							href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap"
+						/>
+						<MinimalHeader data={headerData} />
+					</>
 				) : (
 					<SiteHeader data={headerData} />
 				)}
