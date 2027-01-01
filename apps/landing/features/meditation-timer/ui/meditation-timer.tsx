@@ -94,7 +94,7 @@ export function MeditationTimer({ children }: MeditationTimerProps) {
 				aria-hidden={!isPinned}
 				inert={!isPinned}
 				className={cn(
-					"lg:hidden fixed z-20 inset-x-0 top-0 h-[132px] px-6 pt-3 text-white bg-[linear-gradient(#250a6340,#250a63d9),url(/meditation-scene.webp)] bg-cover bg-[position:50%_40%] transition-[translate,visibility] duration-500 ease-out motion-reduce:transition-none",
+					"lg:hidden fixed z-20 inset-x-0 top-0 h-[132px] px-6 pt-3 text-white bg-[linear-gradient(#250a6340,#250a63d9),url(/meditation-scene.avif)] bg-cover bg-[position:50%_40%] transition-[translate,visibility] duration-500 ease-out motion-reduce:transition-none",
 					!isPinned && "invisible -translate-y-full",
 				)}
 			>

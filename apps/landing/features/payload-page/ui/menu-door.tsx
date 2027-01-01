@@ -22,7 +22,7 @@ export function MenuDoor({ label, url, onClick }: MenuDoorProps) {
 			)}
 		>
 			<img
-				src={isTimer ? "/meditation-scene.webp" : "/lessons/day-1.svg"}
+				src={isTimer ? "/meditation-scene.avif" : "/lessons/day-1.svg"}
 				alt=""
 				className={cn(
 					"absolute top-0 left-1/2 -translate-x-1/2 h-full max-w-none transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none",
