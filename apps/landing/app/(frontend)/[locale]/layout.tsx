@@ -7,6 +7,7 @@ import { PageTransition } from "@/features/page-transition/ui/page-transition";
 import { MinimalHeader } from "@/features/payload-page/ui/minimal-header";
 import { SiteHeader } from "@/features/payload-page/ui/site-header";
 import { isLocale } from "@/shared/lib/i18n/locales";
+import { LocaleProvider } from "@/shared/lib/i18n/use-locale";
 import { SITE_URL } from "@/shared/lib/site-url";
 import { cn } from "@/shared/lib/utils";
 import "../globals.css";
@@ -38,17 +39,19 @@ export default async function RootLayout({
 			data-scroll-behavior="smooth"
 		>
 			<body>
-				{headerData.style === "minimal" ? (
-					<>
-						{/* The menu's background; without this it would appear late on the first opening */}
-						<link rel="preload" as="image" href="/sky.avif" />
-						<MinimalHeader data={headerData} />
-					</>
-				) : (
-					<SiteHeader data={headerData} />
-				)}
-				{children}
-				<PageTransition />
+				<LocaleProvider locale={locale}>
+					{headerData.style === "minimal" ? (
+						<>
+							{/* The menu's background; without this it would appear late on the first opening */}
+							<link rel="preload" as="image" href="/sky.avif" />
+							<MinimalHeader data={headerData} />
+						</>
+					) : (
+						<SiteHeader data={headerData} />
+					)}
+					{children}
+					<PageTransition />
+				</LocaleProvider>
 			</body>
 		</html>
 	);
