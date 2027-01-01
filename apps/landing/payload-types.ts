@@ -310,6 +310,10 @@ export interface HeroBlock {
     openInNewTab?: boolean | null;
   };
   /**
+   * Небо з хмарами рухається з обома. Перемикати можна будь-коли
+   */
+  picture: 'aboveWater' | 'ownImage';
+  /**
    * Фото людини з прозорим фоном, обрізане вище пояса
    */
   personImage?: (number | null) | Media;
@@ -1230,6 +1234,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
         url?: T;
         openInNewTab?: T;
       };
+  picture?: T;
   personImage?: T;
   id?: T;
   blockName?: T;

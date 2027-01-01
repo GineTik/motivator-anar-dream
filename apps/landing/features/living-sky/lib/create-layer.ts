@@ -6,10 +6,10 @@ export interface Scene {
 	/** Canvas pixels in one CSS pixel. */
 	density: number;
 	/** From -1 to 1, where the viewer looks from. */
-	camera: { x: number; y: number };
+	camera?: { x: number; y: number };
 	seconds: number;
 	/** Which part of the photo stays on a narrower screen, from 0 (left) to 1 (right). */
-	focus: number;
+	focus?: number;
 }
 
 async function loadImage(src: string) {
@@ -19,11 +19,11 @@ async function loadImage(src: string) {
 	return image;
 }
 
-/** Prepares a canvas that draws one picture through a shader; null where WebGL is off. */
+/** Prepares a canvas that draws pictures, named as in the shader, through it; null where WebGL is off. */
 export async function createLayer(
 	canvas: HTMLCanvasElement,
 	fragmentShader: string,
-	src: string,
+	pictures: Record<string, string>,
 ) {
 	const gl = canvas.getContext("webgl", { antialias: false });
 	const program = gl?.createProgram();
@@ -50,13 +50,17 @@ export async function createLayer(
 	gl.enableVertexAttribArray(corner);
 	gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
 
-	const image = await loadImage(src);
+	const images = await Promise.all(Object.values(pictures).map(loadImage));
 	gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-	gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-	gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+	for (const [index, name] of Object.keys(pictures).entries()) {
+		gl.activeTexture(gl.TEXTURE0 + index);
+		gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, images[index]);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+		gl.uniform1i(gl.getUniformLocation(program, name), index);
+	}
 
 	const size = gl.getUniformLocation(program, "size");
 	const camera = gl.getUniformLocation(program, "camera");
@@ -72,8 +76,8 @@ export async function createLayer(
 			gl.viewport(0, 0, width, height);
 		}
 		gl.uniform2f(size, scene.width, scene.height);
-		gl.uniform2f(camera, scene.camera.x, scene.camera.y);
-		gl.uniform1f(focus, scene.focus);
+		if (scene.camera) gl.uniform2f(camera, scene.camera.x, scene.camera.y);
+		if (scene.focus !== undefined) gl.uniform1f(focus, scene.focus);
 		gl.uniform1f(time, scene.seconds);
 		gl.drawArrays(gl.TRIANGLES, 0, 3);
 	};

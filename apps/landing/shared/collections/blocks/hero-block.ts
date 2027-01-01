@@ -86,14 +86,30 @@ export const HeroBlock: Block = {
             ],
         },
         {
+            name: "picture",
+            type: "select",
+            label: "Картинка праворуч",
+            required: true,
+            defaultValue: "aboveWater",
+            options: [
+                { label: "Жінка над водою (нова)", value: "aboveWater" },
+                { label: "Своє зображення (стара)", value: "ownImage" },
+            ],
+            admin: {
+                description:
+                    "Небо з хмарами рухається з обома. Перемикати можна будь-коли",
+            },
+        },
+        {
             name: "personImage",
             type: "upload",
-            label: "Зображення людини",
+            label: "Своє зображення",
             relationTo: "media",
             required: false,
             admin: {
                 description:
                     "Фото людини з прозорим фоном, обрізане вище пояса",
+                condition: (_, block) => block?.picture === "ownImage",
             },
         },
     ],
