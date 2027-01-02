@@ -87,7 +87,7 @@ export default async function TimerPage({ params }: TimerPageProps) {
 			<section>
 				<h2 className={headingClass}>{texts.whereToBegin}</h2>
 				<SmartLink
-					href="/blog"
+					href="https://omnethea.com/?ref=824232938579"
 					className={buttonVariants({ className: "mt-5 text-lg" })}
 				>
 					{texts.lessons}
