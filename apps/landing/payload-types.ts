@@ -97,10 +97,12 @@ export interface Config {
   globals: {
     header: Header;
     seo: Seo;
+    'timer-page': TimerPage;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     seo: SeoSelect<false> | SeoSelect<true>;
+    'timer-page': TimerPageSelect<false> | TimerPageSelect<true>;
   };
   locale: 'en' | 'uk' | 'ru';
   user: User | PayloadMcpApiKey;
@@ -1860,6 +1862,29 @@ export interface Seo {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "timer-page".
+ */
+export interface TimerPage {
+  id: number;
+  invitation: {
+    /**
+     * Порожнє поле лишає стандартний текст: «Not sure where to begin?» / «Не знаешь, с чего начать?»
+     */
+    heading?: string | null;
+    /**
+     * Порожнє поле лишає стандартний текст: «Five free days» / «Пять бесплатных дней»
+     */
+    buttonText?: string | null;
+    /**
+     * Введіть зовнішнє посилання або оберіть сторінку/секцію зі списку
+     */
+    url: string;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -1903,6 +1928,22 @@ export interface SeoSelect<T extends boolean = true> {
     | {
         title?: T;
         description?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "timer-page_select".
+ */
+export interface TimerPageSelect<T extends boolean = true> {
+  invitation?:
+    | T
+    | {
+        heading?: T;
+        buttonText?: T;
+        url?: T;
       };
   updatedAt?: T;
   createdAt?: T;

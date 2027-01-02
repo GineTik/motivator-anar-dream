@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { getPayload } from "payload";
 
 import { MeditationTimer } from "@/features/meditation-timer";
+import config from "@/payload.config";
 import type { Locale } from "@/shared/lib/i18n/locales";
 import { findSeoTexts } from "@/shared/lib/seo/find-seo-texts";
 import { pageMetadata } from "@/shared/lib/seo/page-metadata";
@@ -62,6 +64,12 @@ const headingClass =
 export default async function TimerPage({ params }: TimerPageProps) {
 	const { locale } = await params;
 	const texts = TEXTS[locale];
+	const payload = await getPayload({ config });
+	const { invitation } = await payload.findGlobal({
+		slug: "timer-page",
+		locale,
+		fallbackLocale: false,
+	});
 
 	return (
 		<MeditationTimer>
@@ -85,12 +93,12 @@ export default async function TimerPage({ params }: TimerPageProps) {
 			</section>
 
 			<section>
-				<h2 className={headingClass}>{texts.whereToBegin}</h2>
+				<h2 className={headingClass}>{invitation.heading || texts.whereToBegin}</h2>
 				<SmartLink
-					href="/blog"
+					href={invitation.url}
 					className={buttonVariants({ className: "mt-5 text-lg" })}
 				>
-					{texts.lessons}
+					{invitation.buttonText || texts.lessons}
 				</SmartLink>
 			</section>
 		</MeditationTimer>
