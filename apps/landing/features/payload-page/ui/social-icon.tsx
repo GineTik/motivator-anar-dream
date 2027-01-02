@@ -24,6 +24,11 @@ const NETWORKS: { name: string; domain: string; drawing: ReactNode }[] = [
 		domain: "tiktok.com",
 		drawing: <path d="M10 11.2a5 5 0 1 0 4.5 5V3a5.5 5.5 0 0 0 5 5.3" />,
 	},
+	{
+		name: "Telegram",
+		domain: "t.me",
+		drawing: <path d="M15 10l-4 4 6 6 4-16-18 7 4 2 2 6 3-4" />,
+	},
 ];
 
 export const findNetwork = (href: string) =>
