@@ -23,8 +23,6 @@ const TEXTS = {
 		],
 		whenToStop: "When to stop",
 		care: "If anxiety grows day after day once you practice, take a break and talk to someone close or to a specialist. The timer does not replace medical or psychological help.",
-		whereToBegin: "Not sure where to begin?",
-		lessons: "Five free days",
 	},
 	ru: {
 		title: "Таймер для медитации | Anar Dreams",
@@ -39,8 +37,6 @@ const TEXTS = {
 		],
 		whenToStop: "Когда остановиться",
 		care: "Если после практик тревога нарастает день ото дня, сделай перерыв и поговори с близким человеком или со специалистом. Таймер не заменяет медицинскую и психологическую помощь.",
-		whereToBegin: "Не знаешь, с чего начать?",
-		lessons: "Пять бесплатных дней",
 	},
 };
 
@@ -93,12 +89,12 @@ export default async function TimerPage({ params }: TimerPageProps) {
 			</section>
 
 			<section>
-				<h2 className={headingClass}>{invitation.heading || texts.whereToBegin}</h2>
+				<h2 className={headingClass}>{invitation.heading}</h2>
 				<SmartLink
 					href={invitation.url}
 					className={buttonVariants({ className: "mt-5 text-lg" })}
 				>
-					{invitation.buttonText || texts.lessons}
+					{invitation.buttonText}
 				</SmartLink>
 			</section>
 		</MeditationTimer>

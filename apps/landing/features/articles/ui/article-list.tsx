@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 
-import { LESSONS } from "@/features/free-lessons";
+import { DOOR_CLASSES } from "@/features/free-lessons";
 import type { Article } from "@/payload-types";
 import { cn } from "@/shared/lib/utils";
 import { SmartLink } from "@/shared/ui/smart-link";
@@ -51,7 +51,7 @@ export function ArticleArch({ day, className }: { day: number; className?: strin
 			aria-hidden
 			className={cn(
 				"relative block shrink-0 overflow-hidden bg-linear-to-b",
-				LESSONS[day - 1].doorClass,
+				DOOR_CLASSES[day - 1],
 				className,
 			)}
 		>

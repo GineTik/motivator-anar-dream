@@ -1,4 +1,5 @@
 import type { GlobalConfig } from "payload";
+import { localizedTextField } from "../fields/localized-text-field";
 import { smartUrlField } from "../fields/smart-url-field";
 
 export const TimerPage: GlobalConfig = {
@@ -11,26 +12,16 @@ export const TimerPage: GlobalConfig = {
 			type: "group",
 			label: "Запрошення внизу сторінки",
 			fields: [
-				{
+				localizedTextField({
 					name: "heading",
-					type: "text",
 					label: "Заголовок",
-					localized: true,
-					admin: {
-						description:
-							"Порожнє поле лишає стандартний текст: «Not sure where to begin?» / «Не знаешь, с чего начать?»",
-					},
-				},
-				{
+					defaults: { en: "Not sure where to begin?", ru: "Не знаешь, с чего начать?" },
+				}),
+				localizedTextField({
 					name: "buttonText",
-					type: "text",
 					label: "Текст кнопки",
-					localized: true,
-					admin: {
-						description:
-							"Порожнє поле лишає стандартний текст: «Five free days» / «Пять бесплатных дней»",
-					},
-				},
+					defaults: { en: "Five free days", ru: "Пять бесплатных дней" },
+				}),
 				smartUrlField({
 					label: "Посилання кнопки",
 					required: true,
