@@ -23,6 +23,7 @@ import * as migration_20270101_171618_add_tab_symbol from './20270101_171618_add
 import * as migration_20270101_195236_add_header_logo_text from './20270101_195236_add_header_logo_text';
 import * as migration_20270101_205512_add_hero_picture from './20270101_205512_add_hero_picture';
 import * as migration_20270102_162123_add_timer_page from './20270102_162123_add_timer_page';
+import * as migration_20270102_163049_editable_blog_buttons_and_icons from './20270102_163049_editable_blog_buttons_and_icons';
 
 export const migrations = [
   {
@@ -148,6 +149,11 @@ export const migrations = [
   {
     up: migration_20270102_162123_add_timer_page.up,
     down: migration_20270102_162123_add_timer_page.down,
-    name: '20270102_162123_add_timer_page'
+    name: '20270102_162123_add_timer_page',
+  },
+  {
+    up: migration_20270102_163049_editable_blog_buttons_and_icons.up,
+    down: migration_20270102_163049_editable_blog_buttons_and_icons.down,
+    name: '20270102_163049_editable_blog_buttons_and_icons'
   },
 ];

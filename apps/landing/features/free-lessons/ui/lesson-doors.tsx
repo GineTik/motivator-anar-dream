@@ -2,27 +2,28 @@
 
 import { useState } from "react";
 
+import type { BlogPage } from "@/payload-types";
 import { useLocale } from "@/shared/lib/i18n/use-locale";
 import { cn } from "@/shared/lib/utils";
 import { buttonVariants } from "@/shared/ui/button";
 import { SmartLink } from "@/shared/ui/smart-link";
-import { LESSONS, lessonUrl } from "../model/lessons";
+import { DOOR_CLASSES } from "../model/door-classes";
 
 const DAY = { en: "Day", ru: "День" };
 
 /** Wide screens open one door at a time; smaller ones swipe through open doors. */
-export function LessonDoors() {
+export function LessonDoors({ lessons }: { lessons: BlogPage["day1"][] }) {
 	const locale = useLocale();
 	const [openIndex, setOpenIndex] = useState(0);
 
 	return (
 		<ol className="list-none mt-9 sm:mt-11 mb-0 -mx-4 sm:-mx-5 px-4 sm:px-5 xl:mx-0 xl:px-0 flex gap-3 xl:gap-[15px] overflow-x-auto xl:overflow-visible snap-x snap-mandatory scroll-px-4 sm:scroll-px-5 [scrollbar-width:none]">
-			{LESSONS.map(({ slug, doorClass, [locale]: { title, text, linkText } }, index) => {
+			{lessons.map(({ title, text, buttonText, url }, index) => {
 				const isOpen = index === openIndex;
 
 				return (
 					<li
-						key={slug}
+						key={index}
 						style={{ animationDelay: `${index * 90}ms` }}
 						className={cn(
 							"animate-rise motion-reduce:animate-none shrink-0 snap-start w-[300px] sm:w-[360px] xl:shrink xl:min-w-0 xl:transition-[width] xl:duration-500 xl:ease-out motion-reduce:transition-none",
@@ -30,13 +31,13 @@ export function LessonDoors() {
 						)}
 					>
 						<SmartLink
-							href={lessonUrl(locale, slug)}
+							href={url}
 							onMouseEnter={() => setOpenIndex(index)}
 							onFocus={() => setOpenIndex(index)}
 							className={cn(
 								"group relative block h-[560px] overflow-hidden no-underline bg-linear-to-b rounded-b-[20px] rounded-t-[150px] sm:rounded-t-[180px] xl:transition-[border-radius] xl:duration-500 xl:ease-out motion-reduce:transition-none outline-offset-4 focus-visible:outline-3 focus-visible:outline-brand-purple",
 								isOpen ? "xl:rounded-t-[220px]" : "xl:rounded-t-[88px]",
-								doorClass,
+								DOOR_CLASSES[index],
 							)}
 						>
 							{/* Drawn at one size: a wider door shows more of it, down to where the text begins. */}
@@ -72,7 +73,7 @@ export function LessonDoors() {
 											"group-hover:bg-brand-shadow-overlay-end max-[479px]:py-3 md:py-3 md:px-7 text-lg",
 									})}
 								>
-									{linkText}
+									{buttonText}
 								</span>
 							</div>
 							{!isOpen && (

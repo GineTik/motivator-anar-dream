@@ -97,11 +97,13 @@ export interface Config {
   globals: {
     header: Header;
     seo: Seo;
+    'blog-page': BlogPage;
     'timer-page': TimerPage;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     seo: SeoSelect<false> | SeoSelect<true>;
+    'blog-page': BlogPageSelect<false> | BlogPageSelect<true>;
     'timer-page': TimerPageSelect<false> | TimerPageSelect<true>;
   };
   locale: 'en' | 'uk' | 'ru';
@@ -742,9 +744,13 @@ export interface FooterBlock {
   socialLinks?:
     | {
         /**
-         * У футері «Небо» іконки Instagram, Facebook і TikTok сайт малює сам
+         * У футері «Небо» показується, коли нижче обрано «Завантажена» або сайт не має свого малюнка
          */
         icon?: (number | null) | Media;
+        /**
+         * Сайт має малюнки для Instagram, Facebook, TikTok і Telegram та обирає їх за посиланням
+         */
+        iconStyle?: ('drawn' | 'uploaded') | null;
         href: string;
         /**
          * Наприклад: Instagram, Telegram, Facebook
@@ -965,6 +971,18 @@ export interface PayloadMcpApiKey {
      */
     find?: boolean | null;
   };
+  blogPage?: {
+    /**
+     * Allow clients to find blog-page global.
+     */
+    find?: boolean | null;
+  };
+  timerPage?: {
+    /**
+     * Allow clients to find timer-page global.
+     */
+    find?: boolean | null;
+  };
   seo?: {
     /**
      * Allow clients to find seo global.
@@ -988,6 +1006,14 @@ export interface PayloadMcpApiKey {
      * Edit single values of the Google title and description of the blog and the timer; everything not mentioned is preserved. Call findSeo first to see the structure. Changes are live at once.
      */
     updateSeo?: boolean | null;
+    /**
+     * Edit single values of the blog page: the cards of the five days and the invitations to the timer and the book; everything not mentioned is preserved. Call findBlogPage first to see the structure. Changes are live at once.
+     */
+    updateBlogPage?: boolean | null;
+    /**
+     * Edit single values of the invitation at the bottom of the timer page; everything not mentioned is preserved. Call findTimerPage first to see the structure. Changes are live at once.
+     */
+    updateTimerPage?: boolean | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -1556,6 +1582,7 @@ export interface FooterBlockSelect<T extends boolean = true> {
     | T
     | {
         icon?: T;
+        iconStyle?: T;
         href?: T;
         label?: T;
         id?: T;
@@ -1707,6 +1734,16 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
     | {
         find?: T;
       };
+  blogPage?:
+    | T
+    | {
+        find?: T;
+      };
+  timerPage?:
+    | T
+    | {
+        find?: T;
+      };
   seo?:
     | T
     | {
@@ -1719,6 +1756,8 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
         updateArticle?: T;
         updateHeader?: T;
         updateSeo?: T;
+        updateBlogPage?: T;
+        updateTimerPage?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1862,19 +1901,85 @@ export interface Seo {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-page".
+ */
+export interface BlogPage {
+  id: number;
+  day1: {
+    title: string;
+    text: string;
+    buttonText: string;
+    /**
+     * Введіть зовнішнє посилання або оберіть сторінку/секцію зі списку
+     */
+    url: string;
+  };
+  day2: {
+    title: string;
+    text: string;
+    buttonText: string;
+    /**
+     * Введіть зовнішнє посилання або оберіть сторінку/секцію зі списку
+     */
+    url: string;
+  };
+  day3: {
+    title: string;
+    text: string;
+    buttonText: string;
+    /**
+     * Введіть зовнішнє посилання або оберіть сторінку/секцію зі списку
+     */
+    url: string;
+  };
+  day4: {
+    title: string;
+    text: string;
+    buttonText: string;
+    /**
+     * Введіть зовнішнє посилання або оберіть сторінку/секцію зі списку
+     */
+    url: string;
+  };
+  day5: {
+    title: string;
+    text: string;
+    buttonText: string;
+    /**
+     * Введіть зовнішнє посилання або оберіть сторінку/секцію зі списку
+     */
+    url: string;
+  };
+  timer: {
+    heading: string;
+    text: string;
+    buttonText: string;
+    /**
+     * Введіть зовнішнє посилання або оберіть сторінку/секцію зі списку
+     */
+    url: string;
+  };
+  book: {
+    heading: string;
+    text: string;
+    buttonText: string;
+    /**
+     * Введіть зовнішнє посилання або оберіть сторінку/секцію зі списку
+     */
+    url: string;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "timer-page".
  */
 export interface TimerPage {
   id: number;
   invitation: {
-    /**
-     * Порожнє поле лишає стандартний текст: «Not sure where to begin?» / «Не знаешь, с чего начать?»
-     */
-    heading?: string | null;
-    /**
-     * Порожнє поле лишає стандартний текст: «Five free days» / «Пять бесплатных дней»
-     */
-    buttonText?: string | null;
+    heading: string;
+    buttonText: string;
     /**
      * Введіть зовнішнє посилання або оберіть сторінку/секцію зі списку
      */
@@ -1928,6 +2033,71 @@ export interface SeoSelect<T extends boolean = true> {
     | {
         title?: T;
         description?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-page_select".
+ */
+export interface BlogPageSelect<T extends boolean = true> {
+  day1?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        buttonText?: T;
+        url?: T;
+      };
+  day2?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        buttonText?: T;
+        url?: T;
+      };
+  day3?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        buttonText?: T;
+        url?: T;
+      };
+  day4?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        buttonText?: T;
+        url?: T;
+      };
+  day5?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        buttonText?: T;
+        url?: T;
+      };
+  timer?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        buttonText?: T;
+        url?: T;
+      };
+  book?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        buttonText?: T;
+        url?: T;
       };
   updatedAt?: T;
   createdAt?: T;

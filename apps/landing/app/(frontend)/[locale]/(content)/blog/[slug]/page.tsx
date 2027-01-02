@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ArticleArch, ArticleList, findArticle, findArticles } from "@/features/articles";
-import { LESSONS, lessonUrl } from "@/features/free-lessons";
+import { findBlogPage } from "@/shared/lib/find-blog-page";
 import { localizeHref, type Locale } from "@/shared/lib/i18n/locales";
 import { pageMetadata } from "@/shared/lib/seo/page-metadata";
 import { SITE_URL } from "@/shared/lib/site-url";
@@ -54,7 +54,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 	if (!article) notFound();
 
 	const texts = TEXTS[locale];
-	const lesson = LESSONS[article.day - 1];
+	const { lessons } = await findBlogPage(locale);
+	const lesson = lessons[article.day - 1];
 	const otherArticles = (await findArticles(locale)).filter(({ id }) => id !== article.id);
 
 	return (
@@ -117,15 +118,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
 				<aside className="max-w-[680px] mx-auto rounded-[28px] bg-[#f5f2ff] px-6 py-7 lg:px-10 lg:py-9">
 					<h2 className="m-0 text-2xl leading-8 lg:text-[28px] lg:leading-9 font-medium tracking-[-0.025em]">
-						{texts.lesson}: {lesson[locale].title}
+						{texts.lesson}: {lesson.title}
 					</h2>
 					<p className="mt-2 mb-5">{texts.lessonText}</p>
 					<div className="flex flex-wrap items-center gap-x-7 gap-y-4">
 						<SmartLink
-							href={lessonUrl(locale, lesson.slug)}
+							href={lesson.url}
 							className={buttonVariants({ className: "text-lg" })}
 						>
-							{lesson[locale].linkText}
+							{lesson.buttonText}
 						</SmartLink>
 						<SmartLink
 							href="/timer"

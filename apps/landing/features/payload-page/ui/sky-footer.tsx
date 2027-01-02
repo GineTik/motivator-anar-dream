@@ -97,8 +97,10 @@ export function SkyFooter({ block }: SkyFooterProps) {
 						&copy; {new Date().getFullYear()} {block.copyright}
 					</p>
 					<ul className="m-0 flex list-none gap-2.5 p-0">
-						{block.socialLinks?.map(({ id, href, label, icon }) => {
+						{block.socialLinks?.map(({ id, href, label, icon, iconStyle }) => {
 							const network = findNetwork(href);
+							const uploadedUrl = typeof icon === "object" ? icon?.url : null;
+							const isUploaded = uploadedUrl && (iconStyle === "uploaded" || !network);
 
 							return (
 								<li key={id}>
@@ -112,9 +114,11 @@ export function SkyFooter({ block }: SkyFooterProps) {
 											"grid size-12 place-items-center rounded-full border-[1.5px] border-white/35 text-white transition-colors duration-300 hover:bg-white hover:text-brand-primary",
 										)}
 									>
-										{network && <SocialIcon>{network.drawing}</SocialIcon>}
-										{!network && typeof icon === "object" && icon?.url && (
-											<img src={icon.url} alt="" className="size-[22px]" />
+										{isUploaded && (
+											<img src={uploadedUrl} alt="" className="size-[22px]" />
+										)}
+										{!isUploaded && network && (
+											<SocialIcon>{network.drawing}</SocialIcon>
 										)}
 									</a>
 								</li>

@@ -67,7 +67,7 @@ const documentEditTool = (name: string, collection: "pages" | "articles", subjec
 	},
 });
 
-const globalEditTool = (name: string, slug: "header" | "seo", subject: string, findTool: string) => ({
+const globalEditTool = (name: string, slug: "header" | "seo" | "blog-page" | "timer-page", subject: string, findTool: string) => ({
 	name,
 	description: `Edit single values of ${subject}; everything not mentioned is preserved. Call ${findTool} first to see the structure. Changes are live at once.`,
 	parameters: editSchema.shape,
@@ -92,4 +92,6 @@ export const editTools = [
 	documentEditTool("updateArticle", "articles", "a blog article", "findArticles"),
 	globalEditTool("updateHeader", "header", "the site header", "findHeader"),
 	globalEditTool("updateSeo", "seo", "the Google title and description of the blog and the timer", "findSeo"),
+	globalEditTool("updateBlogPage", "blog-page", "the blog page: the cards of the five days and the invitations to the timer and the book", "findBlogPage"),
+	globalEditTool("updateTimerPage", "timer-page", "the invitation at the bottom of the timer page", "findTimerPage"),
 ];

@@ -27,6 +27,15 @@ export const contentMcpPlugin = mcpPlugin({
 	},
 	globals: {
 		header: { enabled: { find: true }, description: "Site header: logo, navigation, button." },
+		"blog-page": {
+			enabled: { find: true },
+			description:
+				"Blog page: texts, buttons and links of the five days (day1 to day5), the timer invitation and the book invitation.",
+		},
+		"timer-page": {
+			enabled: { find: true },
+			description: "Timer page: heading, button and link of the invitation at the bottom.",
+		},
 		seo: {
 			enabled: { find: true },
 			description:

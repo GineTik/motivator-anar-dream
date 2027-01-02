@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArticleList, findArticles } from "@/features/articles";
 import { DaySteps, LessonDoors, NextStages } from "@/features/free-lessons";
 import { TimerPreview } from "@/features/meditation-timer";
+import { findBlogPage } from "@/shared/lib/find-blog-page";
 import type { Locale } from "@/shared/lib/i18n/locales";
 import { findSeoTexts } from "@/shared/lib/seo/find-seo-texts";
 import { pageMetadata } from "@/shared/lib/seo/page-metadata";
@@ -19,10 +20,6 @@ const TEXTS = {
 		intro:
 			"The beginning of the book “Truth”, one part a day. Read it free on OmneThea, with no sign-up.",
 		day: "How one day goes",
-		quiet: "Five quiet minutes after reading",
-		quietText:
-			"What you read is easy to forget. Sit with it: the bowl sounds at the start and the end, and in between you can have rain, the ocean or birds.",
-		timer: "Open the timer",
 		articles: "Read on the themes of the five days",
 		care: "Good to know first",
 		careDoctor:
@@ -37,10 +34,6 @@ const TEXTS = {
 		intro:
 			"Начало книги «Истина», по одной части в день. Читай бесплатно на OmneThea, без регистрации.",
 		day: "Как проходит один день",
-		quiet: "Пять тихих минут после чтения",
-		quietText:
-			"Прочитанное легко забыть. Посиди с ним: чаша прозвучит в начале и в конце, а между ними можно включить дождь, море или птиц.",
-		timer: "Открыть таймер",
 		articles: "Почитать на темы пяти дней",
 		care: "Важно знать заранее",
 		careDoctor:
@@ -70,6 +63,7 @@ const HEADING =
 export default async function BlogPage({ params }: BlogPageProps) {
 	const { locale } = await params;
 	const texts = TEXTS[locale];
+	const { lessons, timer, book } = await findBlogPage(locale);
 
 	return (
 		<div className="relative overflow-clip px-4 sm:px-5 pt-32 sm:pt-[164px] pb-16 sm:pb-24 text-lg leading-7">
@@ -89,7 +83,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
 					</p>
 				</header>
 
-				<LessonDoors />
+				<LessonDoors lessons={lessons} />
 
 				<div className="mt-[72px] lg:mt-[120px] flex flex-col gap-[72px] lg:gap-[120px]">
 					<section className="grid md:grid-cols-2 gap-7 md:gap-10 lg:gap-20 items-center">
@@ -103,7 +97,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
 					<section className="grid md:grid-cols-2 gap-7 md:gap-10 lg:gap-20 items-center">
 						{/* The same link as the button below, so only a pointer needs it. */}
 						<SmartLink
-							href="/timer"
+							href={timer.url}
 							tabIndex={-1}
 							aria-hidden
 							className="animate-reveal block aspect-square rounded-[32px] overflow-hidden md:order-1"
@@ -111,19 +105,19 @@ export default async function BlogPage({ params }: BlogPageProps) {
 							<TimerPreview />
 						</SmartLink>
 						<div className="animate-reveal">
-							<h2 className={HEADING}>{texts.quiet}</h2>
+							<h2 className={HEADING}>{timer.heading}</h2>
 							<p className="max-w-[480px] mt-[18px] mb-7 text-brand-primary-alpha text-pretty">
-								{texts.quietText}
+								{timer.text}
 							</p>
-							<SmartLink href="/timer" className={buttonVariants({ className: "text-lg" })}>
-								{texts.timer}
+							<SmartLink href={timer.url} className={buttonVariants({ className: "text-lg" })}>
+								{timer.buttonText}
 							</SmartLink>
 						</div>
 					</section>
 
 					<ArticleList heading={texts.articles} articles={await findArticles(locale)} />
 
-					<NextStages locale={locale} />
+					<NextStages {...book} />
 
 					<section className="animate-reveal grid lg:grid-cols-3 gap-3 lg:gap-12 rounded-[28px] bg-[#f5f2ff] px-6 py-7 lg:px-11 lg:py-10 text-[17px] leading-[26px] text-brand-primary-alpha">
 						<h2 className="m-0 text-2xl leading-8 lg:text-[26px] font-medium tracking-[-0.025em] text-brand-primary">

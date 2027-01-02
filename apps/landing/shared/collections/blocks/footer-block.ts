@@ -166,7 +166,21 @@ export const FooterBlock: Block = {
 					required: false,
 					admin: {
 						description:
-							"У футері «Небо» іконки Instagram, Facebook і TikTok сайт малює сам",
+							"У футері «Небо» показується, коли нижче обрано «Завантажена» або сайт не має свого малюнка",
+					},
+				},
+				{
+					name: "iconStyle",
+					type: "select",
+					label: "Вигляд іконки у футері «Небо»",
+					defaultValue: "drawn",
+					options: [
+						{ label: "Намальована, у стилі сайту", value: "drawn" },
+						{ label: "Завантажена", value: "uploaded" },
+					],
+					admin: {
+						description:
+							"Сайт має малюнки для Instagram, Facebook, TikTok і Telegram та обирає їх за посиланням",
 					},
 				},
 				{
