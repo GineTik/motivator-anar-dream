@@ -6,7 +6,7 @@ import sharp from "sharp";
 import path from "path";
 import { fileURLToPath } from "url";
 import { Articles, Media, Pages } from "./shared/collections";
-import { Header, Seo } from "./shared/collections/globals";
+import { Header, Seo, TimerPage } from "./shared/collections/globals";
 import { contentMcpPlugin, restrictKeysToMcp } from "./shared/lib/mcp/mcp-plugin";
 
 const filename = fileURLToPath(import.meta.url);
@@ -31,7 +31,7 @@ export default buildConfig({
         Pages,
         Articles,
     ],
-    globals: [Header, Seo],
+    globals: [Header, Seo, TimerPage],
     onInit: restrictKeysToMcp,
     editor: lexicalEditor({}),
     secret:

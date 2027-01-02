@@ -1,6 +1,6 @@
 import type { Field, TextField } from "payload";
 
-type SmartUrlFieldOverrides = Partial<Pick<TextField, "name" | "label" | "required">>;
+type SmartUrlFieldOverrides = Partial<Pick<TextField, "name" | "label" | "required" | "defaultValue">>;
 
 export function smartUrlField(overrides?: SmartUrlFieldOverrides): Field {
 	return {
